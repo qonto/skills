@@ -1,0 +1,13 @@
+{
+  "name": "mpp-fin-exercice",
+  "displayName": "Year-end tax prep",
+  "version": "0.2.0",
+  "description": "For a French company at corporate tax (SAS, SASU, SARL, EURL), a few weeks before the fiscal year ends: estimates the year's result from Qonto, computes the corporate tax with official rates, then ranks the legal levers still open before closing (director pay vs dividends, current account interest, mileage allowance, equipment, cut-off), each with the amount at stake, the rule, its source and a date. Read-only on Qonto.",
+  "author": {
+    "name": "Ma Ptite Paperasse",
+    "url": "https://github.com/maptitepaperasse"
+  },
+  "homepage": "https://maptitepaperasse.fr",
+  "license": "MIT",
+  "keywords": ["france", "year-end", "closing", "corporate-tax", "dividends", "cloture", "impot-societes"]
+}
