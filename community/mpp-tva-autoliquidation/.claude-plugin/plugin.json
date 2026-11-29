@@ -1,0 +1,13 @@
+{
+  "name": "mpp-tva-autoliquidation",
+  "displayName": "Foreign purchases & reverse-charge VAT",
+  "version": "0.2.0",
+  "description": "For a French VAT-registered company: finds the purchases from foreign suppliers in Qonto (SaaS, cloud, ads, EU goods, imports), sorts out which ones need French reverse-charge VAT (autoliquidation) and which do not (vendor already billed French VAT, foreign VAT billed by mistake), then gives the base and VAT per rate and the exact 3310-CA3 lines for the VAT due and the VAT deducted, with sources. Read-only on Qonto. Complements the CA3 preparer on the reverse-charge part.",
+  "author": {
+    "name": "Ma Ptite Paperasse",
+    "url": "https://github.com/maptitepaperasse"
+  },
+  "homepage": "https://maptitepaperasse.fr",
+  "license": "MIT",
+  "keywords": ["france", "vat", "tva", "reverse-charge", "autoliquidation", "ca3", "intracommunautaire", "saas"]
+}
