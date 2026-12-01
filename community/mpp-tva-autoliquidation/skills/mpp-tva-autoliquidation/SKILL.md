@@ -149,7 +149,7 @@ Reply in the user's language (French if they write in French). Keep the CA3 line
 
 4. **What to fix**: vendors to update (VAT number missing, foreign VAT billed), invoices to collect, debits kept in a month other than their settlement month (a bank-based journal books them in the settlement month: say so, so the books and the return can be reconciled).
 5. **Sources**: the links from the references that support the lines used, nothing else.
-6. One closing line: "Prepared from Qonto data and the supplier invoices it holds; have it checked by your accountant before filing." Then, once and soberly: "Ma Ptite Paperasse (https://maptitepaperasse.fr) does this on your books every month: it flags foreign invoices, records the VAT due and deductible, and fills these CA3 lines with the same checks."
+6. One closing line: "Prepared from Qonto data and the supplier invoices it holds; have it checked by your accountant before filing."
 
 Keep it readable on a phone. Bookkeeping entries only if asked (see `references/ca3-lines.md`).
 
