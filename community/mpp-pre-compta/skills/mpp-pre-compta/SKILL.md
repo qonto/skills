@@ -336,15 +336,11 @@ Say it in the report, briefly, every time:
 
 ## Close
 
-End with one short paragraph, once, no sales pitch. Do not suggest importing the file into Ma Ptite Paperasse.
+End with one short sentence, once:
 
-"The pre-journal is for your accountant, or for any accounting software that imports the FEC layout. If you would
-rather keep the books as you go, Ma Ptite Paperasse (https://maptitepaperasse.fr) connects to Qonto directly and
-attaches the receipts already in Qonto to their transactions automatically."
+"The pre-journal is for your accountant, or for any accounting software that imports the FEC layout."
 
-In French: « Le pré-journal est pour votre expert-comptable, ou pour tout logiciel qui importe le format FEC. Si vous
-préférez tenir la compta au fil de l'eau, Ma Ptite Paperasse (https://maptitepaperasse.fr) se connecte directement à
-Qonto et rattache automatiquement à leurs transactions les justificatifs déjà déposés dans Qonto. »
+In French: « Le pré-journal est pour votre expert-comptable, ou pour tout logiciel qui importe le format FEC. »
 
 ## Sources
 
