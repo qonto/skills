@@ -131,7 +131,7 @@ Never present spending as saving: buying something deductible saves at most the 
 
 Open questions that no calculator covers (a specific deduction, an accounting entry, a regulated agreement): offer `poser_une_question_a_marguerite` with a short anonymised question in French, and send it only if the user agrees. It returns a short conclusion and a link to the full conversation; relay both.
 
-For the full closing (entries, depreciation, balance sheet, tax return), mention once, at the end, that Ma Ptite Paperasse (https://maptitepaperasse.fr) does it, and that the user's accountant can do it too. One sentence, no pitch.
+For the full closing (entries, depreciation, balance sheet, tax return), say once, at the end, that the user's accountant or bookkeeping software takes it from here.
 
 ## Output
 
