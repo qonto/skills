@@ -105,6 +105,29 @@
       ]
     },
     {
+      "name": "mpp-tva-autoliquidation",
+      "source": {
+        "source": "local",
+        "path": "./community/mpp-tva-autoliquidation"
+      },
+      "description": "For a French VAT-registered company: finds the purchases from foreign suppliers in Qonto (SaaS, cloud, ads, EU goods, imports), sorts out which ones need French reverse-charge VAT (autoliquidation) and which do not (vendor already billed French VAT, foreign VAT billed by mistake), then gives the base and VAT per rate and the exact 3310-CA3 lines for the VAT due and the VAT deducted, with sources. Read-only on Qonto. Complements the CA3 preparer on the reverse-charge part.",
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Community",
+      "tags": [
+        "autoliquidation",
+        "ca3",
+        "community",
+        "france",
+        "intracommunautaire",
+        "reverse-charge",
+        "saas",
+        "tva",
+        "vat"
+      ]
+    },
+    {
       "name": "nexyzen-clearing-scout",
       "source": {
         "source": "local",
@@ -291,6 +314,21 @@
         "path": "./community/qonto-monthly-close"
       },
       "description": "Month-end closing review for Qonto accounts, read-only. One prompt triggers a full review of the past month \u2014 missing receipts prioritized by stakes, the month's VAT (collected/deductible, cash-basis aware), anomalies (unusual spend, duplicate direct debit, new beneficiary), unlabeled transactions\u2026",
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Community",
+      "tags": [
+        "community"
+      ]
+    },
+    {
+      "name": "qonto-pay-me-now",
+      "source": {
+        "source": "local",
+        "path": "./community/qonto-pay-me-now"
+      },
+      "description": "Quote-to-cash accelerator for Qonto accounts. Detects accepted quotes that were never invoiced, generates the invoice from the quote (draft first, explicit confirmation before sending), creates a Qonto payment link so the client can pay instantly by card or bank transfer, optionally shortens it\u2026",
       "policy": {
         "installation": "AVAILABLE"
       },
