@@ -107,6 +107,30 @@
       "license": "MIT"
     },
     {
+      "name": "mpp-tva-autoliquidation",
+      "source": "./community/mpp-tva-autoliquidation",
+      "description": "For a French VAT-registered company: finds the purchases from foreign suppliers in Qonto (SaaS, cloud, ads, EU goods, imports), sorts out which ones need French reverse-charge VAT (autoliquidation) and which do not (vendor already billed French VAT, foreign VAT billed by mistake), then gives the base and VAT per rate and the exact 3310-CA3 lines for the VAT due and the VAT deducted, with sources. Read-only on Qonto. Complements the CA3 preparer on the reverse-charge part.",
+      "version": "0.2.0",
+      "category": "Community",
+      "tags": [
+        "autoliquidation",
+        "ca3",
+        "community",
+        "france",
+        "intracommunautaire",
+        "reverse-charge",
+        "saas",
+        "tva",
+        "vat"
+      ],
+      "author": {
+        "name": "Ma Ptite Paperasse",
+        "url": "https://github.com/maptitepaperasse"
+      },
+      "homepage": "https://maptitepaperasse.fr",
+      "license": "MIT"
+    },
+    {
       "name": "nexyzen-clearing-scout",
       "source": "./community/nexyzen-clearing-scout",
       "description": "Find money frozen in unpaid invoices and settle it without bank transfers. Builds a clearing ledger from Qonto client and supplier invoices, detects bilateral set-off opportunities (counterparties that are both client and supplier), previews multilateral clearing cycles across the network, and\u2026",
@@ -290,6 +314,21 @@
       "name": "qonto-monthly-close",
       "source": "./community/qonto-monthly-close",
       "description": "Month-end closing review for Qonto accounts, read-only. One prompt triggers a full review of the past month \u2014 missing receipts prioritized by stakes, the month's VAT (collected/deductible, cash-basis aware), anomalies (unusual spend, duplicate direct debit, new beneficiary), unlabeled transactions\u2026",
+      "version": "0.1.0",
+      "category": "Community",
+      "tags": [
+        "community"
+      ],
+      "author": {
+        "name": "seb",
+        "url": "https://github.com/SebDeNoocode"
+      },
+      "license": "MIT"
+    },
+    {
+      "name": "qonto-pay-me-now",
+      "source": "./community/qonto-pay-me-now",
+      "description": "Quote-to-cash accelerator for Qonto accounts. Detects accepted quotes that were never invoiced, generates the invoice from the quote (draft first, explicit confirmation before sending), creates a Qonto payment link so the client can pay instantly by card or bank transfer, optionally shortens it\u2026",
       "version": "0.1.0",
       "category": "Community",
       "tags": [
