@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "maptitepaperasse": {
+      "type": "http",
+      "url": "https://app.maptitepaperasse.fr/api/mcp/public"
+    }
+  }
+}
