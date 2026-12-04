@@ -104,6 +104,7 @@ project. Needs Node.js 22.20 or later.
 | [`nexyzen-clearing-scout`](./community/nexyzen-clearing-scout) | Invoice set-off finder | Find money frozen in unpaid invoices and settle it without bank transfers. | [pepinfor](https://github.com/fpagano) | community |
 | [`qonto-asset-registry`](./community/qonto-asset-registry) | Fixed-asset register | Read-only fixed-asset register and insurance inventory built from Qonto transactions and supplier invoices. | [seb](https://github.com/SebDeNoocode) | community |
 | [`qonto-board-pack`](./community/qonto-board-pack) | Monthly investor update | Monthly investor and banker update generator for Qonto accounts. | [seb](https://github.com/SebDeNoocode) | community |
+| [`qonto-brand-shield`](./community/qonto-brand-shield) | Brand protection check | Brand protection radar for Qonto accounts. | [seb](https://github.com/SebDeNoocode) | community |
 | [`qonto-carbon-ledger`](./community/qonto-carbon-ledger) | Carbon footprint estimate | Spend-based carbon footprint estimator for Qonto accounts. | [seb](https://github.com/SebDeNoocode) | community |
 | [`qonto-ceo-cockpit`](./community/qonto-ceo-cockpit) | Company dashboard | One-prompt CEO cockpit for Qonto accounts. | [seb](https://github.com/SebDeNoocode) | community |
 | [`qonto-chargeback-defender`](./community/qonto-chargeback-defender) | Chargeback defense | End-to-end payment dispute handling for Qonto accounts. | [seb](https://github.com/SebDeNoocode) | community |
