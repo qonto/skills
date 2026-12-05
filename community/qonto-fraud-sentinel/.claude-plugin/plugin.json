@@ -1,7 +1,8 @@
 {
   "name": "qonto-fraud-sentinel",
+  "displayName": "Unusual transaction watch",
   "version": "0.1.0",
-  "description": "Morning bodyguard for Qonto accounts. Screens the latest transactions against a numbered baseline built from 3–6 months of history and flags what's unusual — never-seen beneficiary, amount 3×+ the counterparty's average, duplicate direct debit, odd hour or channel, bursts of small card debits…",
+  "description": "Morning bodyguard for Qonto accounts. Screens the latest transactions against a numbered baseline built from 3–6 months of history and flags what's unusual — never-seen beneficiary, amount 3×+ the counterparty's average, duplicate direct debit, odd hour or channel, bursts of small card debits… Optional: a Gmail draft of the daily digest.",
   "author": {
     "name": "seb",
     "url": "https://github.com/SebDeNoocode"
