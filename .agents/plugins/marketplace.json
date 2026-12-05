@@ -173,6 +173,21 @@
       ]
     },
     {
+      "name": "qonto-brand-shield",
+      "source": {
+        "source": "local",
+        "path": "./community/qonto-brand-shield"
+      },
+      "description": "Brand protection radar for Qonto accounts. Detects brand-building spend in real transactions (designers & logo work, domain names, advertising, packaging, print), totals it per brand (\"you invested \u20acX in brand [Name]\"), then cross-checks intellectual property \u2014 is the brand registered at INPI, by\u2026",
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Community",
+      "tags": [
+        "community"
+      ]
+    },
+    {
       "name": "qonto-carbon-ledger",
       "source": {
         "source": "local",
@@ -404,6 +419,21 @@
         "path": "./community/qonto-sector-benchmark"
       },
       "description": "Sector health check-up for Qonto accounts. Computes the company's real ratios from transactions and invoices (fixed-cost share, software subscription weight, observed client payment delay, revenue seasonality, cash in days of expenses) and compares them against official French sector statistics\u2026",
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Community",
+      "tags": [
+        "community"
+      ]
+    },
+    {
+      "name": "qonto-shopify-bridge",
+      "source": {
+        "source": "local",
+        "path": "./community/qonto-shopify-bridge"
+      },
+      "description": "E-commerce payout reconciliation for Qonto accounts. Matches Shopify/Stripe/PayPal payouts against the money that actually lands on the Qonto account \u2014 missing or late payouts, effective fee rate vs announced, refunds and chargebacks not passed through, and the true net margin per period. Works\u2026",
       "policy": {
         "installation": "AVAILABLE"
       },
