@@ -104,6 +104,7 @@ project. Needs Node.js 22.20 or later.
 | [`nexyzen-clearing-scout`](./community/nexyzen-clearing-scout) | Invoice set-off finder | Find money frozen in unpaid invoices and settle it without bank transfers. | [pepinfor](https://github.com/fpagano) | community |
 | [`qonto-asset-registry`](./community/qonto-asset-registry) | Fixed-asset register | Read-only fixed-asset register and insurance inventory built from Qonto transactions and supplier invoices. | [seb](https://github.com/SebDeNoocode) | community |
 | [`qonto-board-pack`](./community/qonto-board-pack) | Monthly investor update | Monthly investor and banker update generator for Qonto accounts. | [seb](https://github.com/SebDeNoocode) | community |
+| [`qonto-brand-shield`](./community/qonto-brand-shield) | Brand protection check | Brand protection radar for Qonto accounts. | [seb](https://github.com/SebDeNoocode) | community |
 | [`qonto-carbon-ledger`](./community/qonto-carbon-ledger) | Carbon footprint estimate | Spend-based carbon footprint estimator for Qonto accounts. | [seb](https://github.com/SebDeNoocode) | community |
 | [`qonto-ceo-cockpit`](./community/qonto-ceo-cockpit) | Company dashboard | One-prompt CEO cockpit for Qonto accounts. | [seb](https://github.com/SebDeNoocode) | community |
 | [`qonto-chargeback-defender`](./community/qonto-chargeback-defender) | Chargeback defense | End-to-end payment dispute handling for Qonto accounts. | [seb](https://github.com/SebDeNoocode) | community |
@@ -120,6 +121,7 @@ project. Needs Node.js 22.20 or later.
 | [`qonto-reimburse-batch`](./community/qonto-reimburse-batch) |  | Batch expense reimbursement for teams on Qonto. | [seb](https://github.com/SebDeNoocode) | community |
 | [`qonto-rgpd-register`](./community/qonto-rgpd-register) | GDPR processing register | GDPR Article 30 register drafted from a Qonto account's spending. | [seb](https://github.com/SebDeNoocode) | community |
 | [`qonto-sector-benchmark`](./community/qonto-sector-benchmark) | Sector benchmark | Sector health check-up for Qonto accounts. | [seb](https://github.com/SebDeNoocode) | community |
+| [`qonto-shopify-bridge`](./community/qonto-shopify-bridge) |  | E-commerce payout reconciliation for Qonto accounts. | [seb](https://github.com/SebDeNoocode) | community |
 | [`qonto-subscription-audit`](./community/qonto-subscription-audit) | Subscription audit | Complete recurring-spend audit for Qonto accounts. | [seb](https://github.com/SebDeNoocode) | community |
 | [`qonto-supplier-detective`](./community/qonto-supplier-detective) | Supplier payment audit | Forensic audit of supplier invoices and payments on a Qonto account. | [seb](https://github.com/SebDeNoocode) | community |
 | [`qonto-support-cashdesk`](./community/qonto-support-cashdesk) | Customer billing support | Customer-support billing desk for Qonto accounts. | [seb](https://github.com/SebDeNoocode) | community |
