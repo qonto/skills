@@ -69,6 +69,48 @@
       ]
     },
     {
+      "name": "argentier-client-portfolio",
+      "source": {
+        "source": "local",
+        "path": "./community/argentier-client-portfolio"
+      },
+      "description": "Share of revenue of the top client and top 3, clients paying later and later or buying less, a risk score for the top 10 and the actions to take before it hits cash. Read-only.",
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Community",
+      "tags": [
+        "argentier",
+        "clients",
+        "community",
+        "concentration",
+        "payment delays",
+        "qonto",
+        "risk"
+      ]
+    },
+    {
+      "name": "argentier-client-referrals",
+      "source": {
+        "source": "local",
+        "path": "./community/argentier-client-referrals"
+      },
+      "description": "Ranks the clients who paid last month, then writes a thank-you and a referral ask for the best ones, a review request for every client of the month, and an anonymous post about the month's work. Read-only, nothing is sent.",
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Community",
+      "tags": [
+        "argentier",
+        "clients",
+        "community",
+        "marketing",
+        "qonto",
+        "referrals",
+        "reviews"
+      ]
+    },
+    {
       "name": "argentier-founder-pay",
       "source": {
         "source": "local",
@@ -87,6 +129,69 @@
         "qonto",
         "remuneration",
         "salary"
+      ]
+    },
+    {
+      "name": "argentier-price-update",
+      "source": {
+        "source": "local",
+        "path": "./community/argentier-price-update"
+      },
+      "description": "Margin lost to rising direct costs over 12 months, excluding VAT on both sides, the suppliers driving it, the price increase that restores it in four options from new quotes only to targeted, and the announcement letter. Read-only.",
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Community",
+      "tags": [
+        "argentier",
+        "community",
+        "costs",
+        "margin",
+        "pricing",
+        "qonto",
+        "tarifs"
+      ]
+    },
+    {
+      "name": "argentier-quote-followup",
+      "source": {
+        "source": "local",
+        "path": "./community/argentier-quote-followup"
+      },
+      "description": "Turns pending quotes into signed work: real signature rate, quotes probably won already, a ranked list to chase this week and one follow-up message per quote, with the revenue at stake. Read-only.",
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Community",
+      "tags": [
+        "argentier",
+        "community",
+        "devis",
+        "follow-up",
+        "qonto",
+        "quotes",
+        "sales"
+      ]
+    },
+    {
+      "name": "argentier-upsell",
+      "source": {
+        "source": "local",
+        "path": "./community/argentier-upsell"
+      },
+      "description": "Measures which offers clients buy together or next, and how long after, from 24 months of invoice lines, lists the clients who bought one but not its complement, times the offer and writes it for each. Read-only.",
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Community",
+      "tags": [
+        "argentier",
+        "clients",
+        "community",
+        "cross-sell",
+        "qonto",
+        "upsell",
+        "ventes additionnelles"
       ]
     },
     {
