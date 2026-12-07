@@ -210,6 +210,51 @@
       ]
     },
     {
+      "name": "mpp-fin-exercice",
+      "source": {
+        "source": "local",
+        "path": "./community/mpp-fin-exercice"
+      },
+      "description": "For a French company at corporate tax (SAS, SASU, SARL, EURL), a few weeks before the fiscal year ends: estimates the year's result from Qonto, computes the corporate tax with official rates, then ranks the legal levers still open before closing (director pay vs dividends, current account interest, mileage allowance, equipment, cut-off), each with the amount at stake, the rule, its source and a date. Read-only on Qonto.",
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Community",
+      "tags": [
+        "closing",
+        "cloture",
+        "community",
+        "corporate-tax",
+        "dividends",
+        "france",
+        "impot-societes",
+        "year-end"
+      ]
+    },
+    {
+      "name": "mpp-pre-compta",
+      "source": {
+        "source": "local",
+        "path": "./community/mpp-pre-compta"
+      },
+      "description": "For a French business on Qonto, before handing a period or fiscal year to the books: audits what is missing (receipts, unmatched supplier invoices, bank balance tie-out, internal transfers, VAT figures to check), proposes a French chart of accounts (PCG 2026) entry for every transaction with its VAT split, confidence and reason, and writes a pre-journal in the 18-column FEC layout that any accounting software can import. Read-only on Qonto.",
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Community",
+      "tags": [
+        "bookkeeping",
+        "community",
+        "comptabilite",
+        "fec",
+        "france",
+        "pcg",
+        "pre-compta",
+        "receipts",
+        "vat"
+      ]
+    },
+    {
       "name": "mpp-tva-autoliquidation",
       "source": {
         "source": "local",
