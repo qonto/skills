@@ -27,7 +27,7 @@ Sources for the layout:
 | 1 | JournalCode | `BQ` for bank entries, `AC` for purchases booked from a shared invoice (SKILL.md step 3.2) |
 | 2 | JournalLib | `Banque Qonto` or `Achats` |
 | 3 | EcritureNum | `BQ000001`, `BQ000002`... and `AC000001`... in date order, one number per entry, never reused |
-| 4 | EcritureDate | Bank entry: `settled_at` date. AC entry: invoice date, or the last day of the period when the invoice is dated after it for fees of the period (Qonto invoices a month's fees on the 1st of the next month; SKILL.md step 3.2). Format `YYYYMMDD` |
+| 4 | EcritureDate | Bank entry: `settled_at` date. AC entry: invoice date, or the last day of the period when the invoice is dated after it for fees of the period (Qonto invoices a month's fees on the 1st of the next month; SKILL.md step 3.2). An AC entry dated outside the period is not written in this file: the export of its own period carries it. Format `YYYYMMDD` |
 | 5 | CompteNum | 6-digit account from `pcg-mapping.md` (or the user's own sub-account) |
 | 6 | CompteLib | Official PCG label of that account (or the user's label for their own sub-account) |
 | 7 | CompAuxNum | Supplier or client code on 401000 / 411000 lines only (for example `QONTO`), empty otherwise |
@@ -89,6 +89,40 @@ BQ  BQ000019  512000  ...                                 <transaction_id 3> 0,0
 ```
 
 401000 QONTO nets to zero here. If it does not, leave the balance and report it.
+
+One 120,00 EUR invoice (100,00 plus 20,00 VAT) dated 10 October, paid in four instalments of 30,00 EUR, two in October
+and two in November. October export:
+
+```
+AC  AC000004  6xxxxx  <expense account>                   <invoice number>   100,00  0,00
+AC  AC000004  445660  TVA sur autres biens et services    <invoice number>   20,00   0,00
+AC  AC000004  401000  Fournisseurs  (CompAuxNum SUPPLIER) <invoice number>   0,00    120,00
+BQ  BQ000023  401000  Fournisseurs  (CompAuxNum SUPPLIER) <transaction_id 1> 30,00   0,00
+BQ  BQ000023  512000  Banques                             <transaction_id 1> 0,00    30,00
+BQ  BQ000024  401000  ...                                 <transaction_id 2> 30,00   0,00
+BQ  BQ000024  512000  ...                                 <transaction_id 2> 0,00    30,00
+```
+
+November export: no AC entry for this invoice, two BQ entries of the same shape (401000 debit 30,00 against 512000),
+and a gaps row "purchase booked in the export covering 10 October". Once both files are imported, 401000 SUPPLIER is
+at zero.
+
+Service bought from an EU supplier with no VAT on the invoice, 100,00 EUR, reverse charge at 20 %:
+
+```
+Company deducting VAT in full:
+BQ  BQ000025  6xxxxx  <expense account>                   <transaction_id>  100,00  0,00
+BQ  BQ000025  445660  TVA sur autres biens et services    <transaction_id>  20,00   0,00
+BQ  BQ000025  445200  TVA due intracommunautaire          <transaction_id>  0,00    20,00
+BQ  BQ000025  512000  Banques                             <transaction_id>  0,00    100,00
+
+Company under franchise en base (no deduction):
+BQ  BQ000025  6xxxxx  <expense account>                   <transaction_id>  120,00  0,00
+BQ  BQ000025  445200  TVA due intracommunautaire          <transaction_id>  0,00    20,00
+BQ  BQ000025  512000  Banques                             <transaction_id>  0,00    100,00
+```
+
+VAT position unknown: as the first block, with 471000 in place of 445660 and the question in the trace file.
 
 Internal transfer of 5 000,00 EUR from the main account (512100) to a savings account (512200), two legs:
 

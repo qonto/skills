@@ -1,0 +1,17 @@
+{
+ "organization": {
+  "id": "82e4306a-7640-5a01-b244-02309add3d4b",
+  "legal_name": "Atelier Demo SAS",
+  "legal_form": "SAS",
+  "legal_country": "FR",
+  "legal_number": "90000000000012",
+  "bank_accounts": [
+   {
+    "id": "6ce82576-bb0d-5755-9c1d-2de509f49b9a",
+    "iban": "FR7616958000010000000000123",
+    "name": "Compte principal",
+    "status": "active"
+   }
+  ]
+ }
+}

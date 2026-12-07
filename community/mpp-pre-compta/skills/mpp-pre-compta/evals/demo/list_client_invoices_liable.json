@@ -1,0 +1,29 @@
+{
+ "client_invoices": [
+  {
+   "id": "95819e09-00f9-5658-a459-0f43ff8267d1",
+   "number": "FA-2026-031",
+   "issue_date": "2026-09-25",
+   "status": "paid",
+   "client": {
+    "name": "Bernard Conseil"
+   },
+   "currency": "EUR",
+   "total_amount": {
+    "value": "1200.00"
+   },
+   "total_amount_excluding_taxes": {
+    "value": "1000.00"
+   },
+   "total_vat_amount": {
+    "value": "200.00"
+   },
+   "items": [
+    {
+     "title": "Conseil",
+     "vat_rate": "0.2"
+    }
+   ]
+  }
+ ]
+}

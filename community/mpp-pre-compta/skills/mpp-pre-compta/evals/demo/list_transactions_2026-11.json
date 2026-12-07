@@ -1,0 +1,71 @@
+{
+ "transactions": [
+  {
+   "id": "b8d4219a-8792-50b2-aaa4-cf1f2549ab9d",
+   "transaction_id": "atelier-demo-sas-tx-0005",
+   "amount": "30.00",
+   "amount_cents": 3000,
+   "currency": "EUR",
+   "side": "debit",
+   "label": "PRLV ATELIER LUMEN ECHEANCE 3/4",
+   "clean_counterparty_name": "Atelier Lumen",
+   "settled_at": "2026-11-09T10:00:00.000Z",
+   "emitted_at": "2026-11-09T09:00:00.000Z",
+   "status": "completed",
+   "settled_balance": "4660.00",
+   "operation_type": "direct_debit",
+   "attachment_ids": [
+    "de1e995d-86f6-5e3c-a534-8181db8244c4"
+   ],
+   "attachment_required": true,
+   "attachment_lost": false,
+   "vat_amount": null,
+   "vat_rate": null,
+   "cashflow_category": null,
+   "cashflow_subcategory": null,
+   "label_ids": [],
+   "note": null,
+   "reference": null,
+   "local_amount": "30.00",
+   "local_currency": "EUR",
+   "card_last_digits": null,
+   "bank_account_id": "6ce82576-bb0d-5755-9c1d-2de509f49b9a"
+  },
+  {
+   "id": "761c2591-e1b4-527f-90fa-979ec08c587a",
+   "transaction_id": "atelier-demo-sas-tx-0006",
+   "amount": "30.00",
+   "amount_cents": 3000,
+   "currency": "EUR",
+   "side": "debit",
+   "label": "PRLV ATELIER LUMEN ECHEANCE 4/4",
+   "clean_counterparty_name": "Atelier Lumen",
+   "settled_at": "2026-11-23T10:00:00.000Z",
+   "emitted_at": "2026-11-23T09:00:00.000Z",
+   "status": "completed",
+   "settled_balance": "4630.00",
+   "operation_type": "direct_debit",
+   "attachment_ids": [
+    "de1e995d-86f6-5e3c-a534-8181db8244c4"
+   ],
+   "attachment_required": true,
+   "attachment_lost": false,
+   "vat_amount": null,
+   "vat_rate": null,
+   "cashflow_category": null,
+   "cashflow_subcategory": null,
+   "label_ids": [],
+   "note": null,
+   "reference": null,
+   "local_amount": "30.00",
+   "local_currency": "EUR",
+   "card_last_digits": null,
+   "bank_account_id": "6ce82576-bb0d-5755-9c1d-2de509f49b9a"
+  }
+ ],
+ "meta": {
+  "current_page": 1,
+  "total_pages": 1,
+  "total_count": 2
+ }
+}

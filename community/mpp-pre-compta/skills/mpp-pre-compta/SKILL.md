@@ -126,7 +126,9 @@ A receipt is missing when the line is in scope, `attachment_ids` is empty and `a
 For each transaction with an attachment that resolves to a supplier invoice: compare the transaction amount with the
 invoice total including VAT, and Qonto's `vat_amount` with the invoice `total_tax_amount`.
 
-- Any difference on the total: one row. Either the wrong document is attached, or the payment is partial.
+- Any difference on the total: one row. Either the wrong document is attached, or the payment is partial. An invoice
+  paid in several transactions (step 3.2) is compared on the sum of all its payments, in every period, not line by
+  line: instalments that add up to the invoice are not a disagreement.
 - A VAT difference does not change the pre-journal (the invoice wins, it is the legal document), but Qonto's own VAT
   reports use its figure. One row, low priority, "fix in Qonto if you use its VAT reports".
 - Qonto shows VAT but the invoice has none, or the supplier is foreign: Qonto's figure is an artefact, and the line is
@@ -215,7 +217,8 @@ INV-0042 from an internet provider", "counterparty matches insurer", "category M
 
 Qonto attaches its monthly invoice (subscription and fees) to every fee transaction of the month, sometimes more than
 twenty transactions for one attachment. Booking that invoice's VAT on each line would count it many times. Whenever
-one attachment id sits on more than one transaction:
+one attachment id sits on more than one transaction, or one supplier invoice is matched to more than one transaction
+in any period:
 
 - one purchase entry (journal AC) from the invoice: expense account (627000 for Qonto's banking services) for the
   amount excluding VAT, 445660 for the VAT shown on the invoice (never assumed, some bank fees carry none), and 401000
@@ -229,6 +232,21 @@ one attachment id sits on more than one transaction:
 
 The same pattern applies to any supplier paid in several instalments against one invoice.
 
+**Which export books the purchase.** Payments of one invoice can fall in two periods, and a user who exports month by
+month imports both files. The purchase entry (AC) is written by one export only: the one whose period contains its
+date (the invoice date, or the last-day exception above). Every other export that sees payments of that invoice
+writes only their bank entries, 401000 against 512000, and adds a gaps row "purchase booked in the export covering
+<date>". Never book the invoice again because its attachment shows up on a transaction of the period.
+
+Example: one 120 EUR invoice dated 10 October, paid in four 30 EUR instalments, two in October and two in November.
+The October export writes the purchase (120 EUR on 401000) and two bank entries; 60 EUR stays open on 401000, which
+is right: it is still owed at the end of October. The November export writes two bank entries and no purchase.
+Across both files: one purchase entry, four payments, and the supplier balance at zero.
+
+To find the other payments, use the invoice's `matched_transactions` (step 2.3), which covers every period. When the
+shared attachment has no supplier invoice record, only the payments of the period are visible: the date rule still
+applies, and the gaps row says the rest of the invoice is paid outside the period.
+
 ### 3.3 One payment, several documents
 
 A transaction with several attachments that resolve to several supplier invoices: one entry with one expense and VAT
@@ -238,13 +256,21 @@ row in the gaps table and goes to 471000.
 ### 3.4 Reverse charge and foreign currency
 
 - Supplier established outside France with no French VAT on the invoice (software, advertising, hosting): a likely
-  reverse charge. The seller's VAT number and country on the invoice record are the best clue. Book the expense for
-  the amount paid, and add the self-assessed pair 445660 debit and 445200 credit at the French rate of the service,
-  only when the rate is the normal rate of the mapping AND a supplier invoice backs the line; otherwise flag it and
-  leave the pair out. Without an invoice the step 3.1 rule wins: no pair in the file, but the gaps table shows the line
-  as "reverse charge to confirm" with the estimated 445200 amount (base x normal rate), so the total matches what the
-  VAT return will carry. Medium confidence at best, always "to confirm with your accountant". Rules and sources:
-  `references/vat-rules.md`.
+  reverse charge. The seller's VAT number and country on the invoice record are the best clue. The buyer then owes the
+  French VAT, whatever its own VAT regime, but may deduct it only if its regime allows. A business under *franchise
+  en base* owes the VAT on a service bought from an EU supplier and cannot deduct it. So the VAT owed and the VAT
+  deductible are two separate decisions, never one automatic pair:
+  - VAT owed: 445200 credit at the French rate of the service, only when the rate is the normal rate of the mapping
+    AND a supplier invoice backs the line; otherwise flag it and write neither side.
+  - VAT deductible, same amount, depends on the buyer's VAT position (step 3.8): deducts in full, 445660 debit;
+    does not deduct (franchise en base, VAT-exempt activity), the VAT owed is a cost, debit it to the expense account
+    of the line; unknown or partial, debit 471000 with the question "Does the company deduct VAT in full (not under
+    franchise en base, no VAT-exempt activity)?" and a gaps row "reverse charge: right to deduct to confirm".
+  Expense for the amount paid in all three cases. Without an invoice the step 3.1 rule wins: nothing in the file, but
+  the gaps table shows the line as "reverse charge to confirm" with the estimated 445200 amount (base x normal rate),
+  so the total matches what the VAT return will carry. Goods bought from another EU country follow other rules for a
+  business under franchise (a 10,000 EUR threshold): flag them, never book them as above. Medium confidence at best,
+  always "to confirm with your accountant". Rules and sources: `references/vat-rules.md`.
 - Debit emitted in one month and settled in the next (card payments at month end): the journal follows the
   settlement date (the bank statement); list such lines in the gaps table, because a VAT return may place them in
   the emission month.
@@ -278,8 +304,24 @@ definition, see `references/pcg-mapping.md`). The pre-journal books no depreciat
 A supplier invoice dated before the start of the fiscal year and paid in the period (seen in practice: an invoice of
 29 December paid the next October): the expense belongs to last year. Book the payment as 401000 (auxiliary account
 for that supplier) against 512000, no expense, no VAT, and add a gaps row "should be in last year's supplier debts;
-if it is not, last year's expense and VAT were missed". Inside the same fiscal year, an invoice of an earlier month is
-booked normally.
+if it is not, last year's expense and VAT were missed". Inside the same fiscal year, an invoice of an earlier month
+paid in one payment is booked normally on that payment; an invoice paid in several follows step 3.2.
+
+### 3.8 The buyer's VAT position
+
+Qonto does not say whether the company deducts VAT. Decide it once, write it in the report, and use it for every
+line that needs it (reverse charge, step 3.4):
+
+- the user said it: use that;
+- client invoices of the period show French VAT: the company is liable and is assumed to deduct in full. Say it is
+  an assumption, since a company with a VAT-exempt activity deducts only part;
+- client invoices carry the mention « TVA non applicable, art. 293 B du CGI », or no sale of the period shows VAT:
+  likely franchise en base. Treat it as not deducting and ask to confirm;
+- nothing to go on: unknown, and the question goes in the report.
+
+Purchases with French VAT on the invoice follow step 3.1 for a liable company. Under franchise en base nothing is
+deductible: no 445660 line at all, the VAT stays in the expense. Position unknown: the VAT shown on the invoice goes to
+471000 instead of 445660, under the same single question, so one answer clears every such line.
 
 ## Step 4. Write the pre-journal
 
@@ -317,8 +359,10 @@ In the conversation, in this order:
    Then one plain sentence: ready, nearly ready (what is left), or not ready (the main blocker).
 2. **Gaps table**, sorted by what matters most: type, date, counterparty, amount, VAT at stake, what to do. Types:
    missing receipt, receipt declared lost, payment and invoice disagree, Qonto VAT to fix, invoice with no payment,
-   bank tie-out gap, transfer leg missing, suspense line (471000), reverse charge to confirm, marketplace VAT to
-   confirm, earlier-period invoice, fixed asset to confirm.
+   bank tie-out gap, transfer leg missing, suspense line (471000), reverse charge to confirm, reverse charge: right
+   to deduct to confirm, marketplace VAT to confirm, earlier-period invoice, purchase booked in another export, fixed
+   asset to confirm.
+   Above the table, one line with the buyer's VAT position used (step 3.8) and where it comes from.
 3. **Account summary**: total per account for the period, so the user can sanity-check the big lines.
 4. **The two files**, their names, entry and line counts, total debit and credit.
 5. **Questions**, grouped, at most ten. Each answer should clear one or more suspense lines.

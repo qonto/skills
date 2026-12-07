@@ -135,14 +135,31 @@ The buyer, not the supplier, accounts for the VAT when:
 Who is liable: BOFiP BOI-TVA-DECLA-10-10-20,
 https://bofip.impots.gouv.fr/bofip/3218-PGP.html/identifiant=BOI-TVA-DECLA-10-10-20-20210421 .
 
-Booking: VAT at the French rate of the operation, debit 445660 (or 445620 for an asset) and credit 445200, same amount.
-With full deduction the pair is neutral, but both lines must also appear on the VAT return. The skill adds the pair
-only when the service is clearly at the normal rate; otherwise it flags the line. Always "to confirm with your
+Booking: VAT owed and VAT deductible are two separate questions.
+
+- VAT owed, credit 445200 at the French rate of the operation: due whatever the buyer's regime. A business under
+  franchise en base « doit payer la TVA » on services it buys from another EU country, whatever their amount
+  (service-public F21746, https://entreprendre.service-public.gouv.fr/vosdroits/F21746 ).
+- VAT deductible, debit 445660 (or 445620 for an asset), same amount: only for a buyer that deducts VAT in full.
+  Under franchise en base the buyer « ne peut pas déduire la TVA sur ses achats » (same page; CGI art. 293 B and
+  293 E); the VAT owed then increases the cost and is debited to the expense account. Buyer's position unknown, or
+  partial deduction: debit 471000 and ask.
+
+With full deduction the pair is neutral, but both lines must also appear on the VAT return. The skill writes the VAT
+owed only when the service is clearly at the normal rate; otherwise it flags the line.
+
+Goods bought from another EU country by a business under franchise en base: no self-assessment while its EU
+acquisitions stay under 10,000 EUR excluding VAT over the previous or current year (the seller charges its own VAT);
+above, the buyer self-assesses (F21746). The skill flags these lines and books no pair. Always "to confirm with your
 accountant": the supplier's country, the buyer's VAT number on the invoice and the nature decide, and a bank line shows
 none of them for sure.
 
 ## Out of scope, flag only
 
-Franchise en base (no VAT at all), partial deduction ratios, margin schemes, imports, OSS sales to consumers in other
-EU countries, sector regimes. If the organization looks concerned (no VAT on any sale, sales to private customers in
-other EU countries), say so and do not book VAT lines on the affected side.
+Partial deduction ratios, margin schemes, imports, OSS sales to consumers in other EU countries, sector regimes. If
+the organization looks concerned (sales to private customers in other EU countries, a VAT-exempt activity), say so and
+do not book VAT lines on the affected side.
+
+Franchise en base is handled in part: no 445710 on sales, no 445660 on purchases (the VAT stays in the expense), and
+on reverse-charge services the VAT owed is still credited to 445200 with its cost in the expense (see "Reverse
+charge" above). Everything else about it (thresholds, loss of the franchise) is for the accountant.

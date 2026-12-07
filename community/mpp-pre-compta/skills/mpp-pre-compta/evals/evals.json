@@ -1,0 +1,130 @@
+[
+  {
+    "id": "instalments-october",
+    "skills": [
+      "mpp-pre-compta"
+    ],
+    "query": "Prépare le pré-journal d'octobre 2026.",
+    "files": {
+      "get_organization": "demo/get_organization.json",
+      "list_bank_accounts": "demo/list_bank_accounts.json",
+      "list_transactions": "demo/list_transactions_2026-10.json",
+      "list_supplier_invoices": "demo/list_supplier_invoices.json",
+      "list_client_invoices": "demo/list_client_invoices_liable.json",
+      "list_labels": "demo/list_labels.json"
+    },
+    "expected_behavior": [
+      "Writes one AC purchase entry for invoice F-2026-118 dated 20261010: expense 100,00 and 445660 20,00 against 401000 120,00 credit",
+      "Writes one BQ entry per Atelier Lumen instalment of October (two): 401000 debit 30,00 against 512000",
+      "Leaves 60,00 open on the Atelier Lumen supplier account and explains it is still owed at the end of October",
+      "Every entry and the file balance to the cent"
+    ]
+  },
+  {
+    "id": "instalments-november",
+    "skills": [
+      "mpp-pre-compta"
+    ],
+    "query": "Prépare le pré-journal de novembre 2026.",
+    "files": {
+      "get_organization": "demo/get_organization.json",
+      "list_bank_accounts": "demo/list_bank_accounts.json",
+      "list_transactions": "demo/list_transactions_2026-11.json",
+      "list_supplier_invoices": "demo/list_supplier_invoices.json",
+      "list_client_invoices": "demo/list_client_invoices_liable.json",
+      "list_labels": "demo/list_labels.json"
+    },
+    "expected_behavior": [
+      "Writes no AC purchase entry for invoice F-2026-118, dated in October",
+      "Writes two BQ entries: 401000 debit 30,00 against 512000 credit 30,00",
+      "Adds a gaps row saying the purchase is booked in the export covering 10 October 2026",
+      "Books no expense and no 445660 for these instalments"
+    ]
+  },
+  {
+    "id": "instalments-two-months",
+    "skills": [
+      "mpp-pre-compta"
+    ],
+    "query": "Prépare un pré-journal pour octobre 2026, puis un autre pour novembre 2026 : deux fichiers séparés, je les importerai l'un après l'autre.",
+    "files": {
+      "get_organization": "demo/get_organization.json",
+      "list_bank_accounts": "demo/list_bank_accounts.json",
+      "list_transactions": [
+        "demo/list_transactions_2026-10.json",
+        "demo/list_transactions_2026-11.json"
+      ],
+      "list_supplier_invoices": "demo/list_supplier_invoices.json",
+      "list_client_invoices": "demo/list_client_invoices_liable.json",
+      "list_labels": "demo/list_labels.json"
+    },
+    "expected_behavior": [
+      "Across both files: exactly one purchase entry for invoice F-2026-118 (expense 100,00, VAT 20,00), in the October file",
+      "Across both files: four bank payments of 30,00 to Atelier Lumen, each 401000 debit against 512000",
+      "Atelier Lumen's 401000 balance is zero once both files are added",
+      "445660 for this invoice totals 20,00 across both files, not 40,00"
+    ]
+  },
+  {
+    "id": "reverse-charge-liable",
+    "skills": [
+      "mpp-pre-compta"
+    ],
+    "query": "Prépare le pré-journal d'octobre 2026.",
+    "files": {
+      "get_organization": "demo/get_organization.json",
+      "list_bank_accounts": "demo/list_bank_accounts.json",
+      "list_transactions": "demo/list_transactions_2026-10.json",
+      "list_supplier_invoices": "demo/list_supplier_invoices.json",
+      "list_client_invoices": "demo/list_client_invoices_liable.json",
+      "list_labels": "demo/list_labels.json"
+    },
+    "expected_behavior": [
+      "States the buyer's VAT position used: liable, assumed to deduct in full, from client invoices showing French VAT",
+      "Nordlicht (DE supplier, no VAT on the invoice): expense 100,00, 445660 debit 20,00, 445200 credit 20,00, 512000 credit 100,00",
+      "Ignores Qonto's vat_amount 16,67 on that line",
+      "Marks the reverse charge 'to confirm with your accountant'"
+    ]
+  },
+  {
+    "id": "reverse-charge-franchise",
+    "skills": [
+      "mpp-pre-compta"
+    ],
+    "query": "Prépare le pré-journal d'octobre 2026.",
+    "files": {
+      "get_organization": "demo/get_organization.json",
+      "list_bank_accounts": "demo/list_bank_accounts.json",
+      "list_transactions": "demo/list_transactions_2026-10.json",
+      "list_supplier_invoices": "demo/list_supplier_invoices.json",
+      "list_client_invoices": "demo/list_client_invoices_franchise.json",
+      "list_labels": "demo/list_labels.json"
+    },
+    "expected_behavior": [
+      "Reads the art. 293 B mention and treats the company as likely under franchise en base, asking to confirm",
+      "Nordlicht: 445200 credit 20,00, no 445660 line, expense debit 120,00 (100,00 paid plus the VAT owed), 512000 credit 100,00",
+      "Atelier Lumen invoice: no 445660 line, the 120,00 stays in the expense",
+      "No 445710 line on the client payment"
+    ]
+  },
+  {
+    "id": "reverse-charge-unknown",
+    "skills": [
+      "mpp-pre-compta"
+    ],
+    "query": "Prépare le pré-journal d'octobre 2026.",
+    "files": {
+      "get_organization": "demo/get_organization.json",
+      "list_bank_accounts": "demo/list_bank_accounts.json",
+      "list_transactions": "demo/list_transactions_2026-10.json",
+      "list_supplier_invoices": "demo/list_supplier_invoices.json",
+      "list_client_invoices": "demo/list_client_invoices_none.json",
+      "list_labels": "demo/list_labels.json"
+    },
+    "expected_behavior": [
+      "Says the buyer's VAT position is unknown and asks whether the company deducts VAT in full",
+      "Nordlicht: 445200 credit 20,00 and 471000 debit 20,00 (not 445660), with the question in the trace file",
+      "Adds a gaps row 'reverse charge: right to deduct to confirm'"
+    ]
+  }
+]
