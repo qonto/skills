@@ -110,7 +110,7 @@ office, the social security collector), and the partner and capital lines always
 | Transfer between two of the organization's accounts | 580000 | Virements internes | One entry per leg; nets to zero |
 | VAT paid to the tax office (monthly or quarterly return) | 445510 | TVA à décaisser | |
 | VAT credit refunded by the tax office | 445670 | Crédit de TVA à reporter | |
-| Self-assessed VAT due on EU or foreign purchases | 445200 | TVA due intracommunautaire | Pair with 445660, `vat-rules.md` |
+| Self-assessed VAT due on EU or foreign purchases | 445200 | TVA due intracommunautaire | Debit side depends on the right to deduct (445660, the expense, or 471000), SKILL.md step 3.4 |
 | Deductible VAT on goods and services | 445660 | TVA sur autres biens et services | |
 | Deductible VAT on fixed assets | 445620 | TVA sur immobilisations | |
 | VAT collected | 445710 | TVA collectée | |

@@ -1,0 +1,81 @@
+{
+ "supplier_invoices": [
+  {
+   "id": "9b9165d3-2f6c-512e-9352-36426022903a",
+   "invoice_number": "F-2026-118",
+   "supplier_name": "Atelier Lumen",
+   "issue_date": "2026-10-10",
+   "due_date": "2026-11-23",
+   "created_at": "2026-10-11T08:00:00Z",
+   "total_amount": {
+    "value": "120.00",
+    "currency": "EUR"
+   },
+   "total_amount_excluding_taxes": {
+    "value": "100.00",
+    "currency": "EUR"
+   },
+   "total_tax_amount": {
+    "value": "20.00",
+    "currency": "EUR"
+   },
+   "seller": {
+    "name": "Atelier Lumen SARL",
+    "vat_number": "FR12900000001",
+    "country": "FR"
+   },
+   "attachment_id": "de1e995d-86f6-5e3c-a534-8181db8244c4",
+   "display_attachment_id": "de1e995d-86f6-5e3c-a534-8181db8244c4",
+   "status": "paid",
+   "matched_transactions": [
+    {
+     "transaction_id": "61c1c619-0a0f-5ddd-a8b4-2fc187aec813"
+    },
+    {
+     "transaction_id": "b0a63093-e6a0-5d5b-b55a-7dc0d71b00f4"
+    },
+    {
+     "transaction_id": "b8d4219a-8792-50b2-aaa4-cf1f2549ab9d"
+    },
+    {
+     "transaction_id": "761c2591-e1b4-527f-90fa-979ec08c587a"
+    }
+   ]
+  },
+  {
+   "id": "3ef3be58-e5c5-5585-ba9a-2e4e077f952d",
+   "invoice_number": "NS-77812",
+   "supplier_name": "Nordlicht Software",
+   "issue_date": "2026-10-20",
+   "created_at": "2026-10-21T08:00:00Z",
+   "total_amount": {
+    "value": "100.00",
+    "currency": "EUR"
+   },
+   "total_amount_excluding_taxes": {
+    "value": "100.00",
+    "currency": "EUR"
+   },
+   "total_tax_amount": {
+    "value": "0.00",
+    "currency": "EUR"
+   },
+   "seller": {
+    "name": "Nordlicht Software GmbH",
+    "vat_number": "DE123456789",
+    "country": "DE"
+   },
+   "attachment_id": "9e6d7308-fdd0-50d1-b93f-4089abd25c80",
+   "display_attachment_id": "9e6d7308-fdd0-50d1-b93f-4089abd25c80",
+   "status": "paid",
+   "matched_transactions": [
+    {
+     "transaction_id": "5aca7cdc-40a0-5f1c-8f25-727dff9cc58e"
+    }
+   ]
+  }
+ ],
+ "meta": {
+  "total_count": 2
+ }
+}

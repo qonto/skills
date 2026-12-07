@@ -1,0 +1,15 @@
+{
+ "bank_accounts": [
+  {
+   "id": "6ce82576-bb0d-5755-9c1d-2de509f49b9a",
+   "iban": "FR7616958000010000000000123",
+   "name": "Compte principal",
+   "status": "active",
+   "currency": "EUR",
+   "balance": "4630.00"
+  }
+ ],
+ "meta": {
+  "total_count": 1
+ }
+}
