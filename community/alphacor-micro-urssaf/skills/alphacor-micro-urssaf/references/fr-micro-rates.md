@@ -9,7 +9,7 @@ thresholds published on urssaf.fr and impots.gouv.fr. The figure the user reads 
 | Activity | Rate | Training contribution (CFP) | Versement libératoire (if opted in) |
 |---|---|---|---|
 | Sales of goods, food on premises, hotel accommodation (BIC) | 12.3 % | 0.1 % traders, 0.3 % craftsmen | 1 % |
-| Commercial or craft services (BIC) | 21.2 % | 0.1 % traders, 0.3 % craftsmen | 1.7 % |
+| Commercial or craft services (BIC) | 21.2 % | 0.3 % craftsmen; other service providers 0.2 % under article L6331-48 of the Code du travail, where URSSAF's own pages list 0.1 % for traders: the rate shown in the URSSAF account wins | 1.7 % |
 | Non-regulated liberal activity under SSI (BNC) | 25.6 % in 2026 (24.6 % in 2025) | 0.2 % | 2.2 % |
 | Regulated liberal professions under CIPAV (BNC) | 23.2 % | 0.2 % | 2.2 % |
 
