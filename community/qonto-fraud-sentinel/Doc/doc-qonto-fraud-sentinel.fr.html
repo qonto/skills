@@ -201,7 +201,8 @@
   <h2>🛡 Garde-fous</h2>
   <ul>
     <li><strong>Jamais le mot « fraude »</strong> — « inhabituel, vérifie ». Un premier paiement à un nouveau fournisseur, c'est la vie normale d'une boîte, pas un incident</li>
-    <li><strong>Jamais</strong> de <code>change_card_status</code> sans confirmation explicite dans la conversation en cours ; jamais présenté comme fait si l'appel a échoué</li>
+    <li><strong>Jamais</strong> de <code>change_card_status</code> sans confirmation explicite dans la conversation en cours, donnée à une question qui affiche le titulaire et les 4 derniers chiffres (« Verrouiller temporairement cette carte ? ») ; toujours un verrouillage temporaire, jamais un statut définitif ; jamais présenté comme fait si l'appel a échoué</li>
+    <li>Une marque de confiance s'applique à un identifiant stable (identifiant créancier SEPA, IBAN du bénéficiaire), jamais au nom seul : un homonyme sans cet identifiant reste signalé</li>
     <li>Historique &lt; 3 mois : mode prudent annoncé ; fenêtre vide → le skill le dit, n'invente rien</li>
     <li>IBAN et numéros de carte masqués (4 derniers chiffres) · pagination ≤ 50 · horodatage carte sur <code>emitted_at</code></li>
     <li>Répétitions : verrouiller une carte virtuelle/dormante, la débloquer aussitôt dans l'app</li>

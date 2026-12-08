@@ -201,7 +201,8 @@
   <h2>🛡 Guardrails</h2>
   <ul>
     <li><strong>Never the word "fraud"</strong> — "unusual, worth verifying". A first payment to a new supplier is normal business life, not an incident</li>
-    <li><strong>NEVER</strong> calls <code>change_card_status</code> without explicit confirmation in the current conversation; never presented as done if the call failed</li>
+    <li><strong>NEVER</strong> calls <code>change_card_status</code> without explicit confirmation in the current conversation, given to a question that shows the cardholder and the last four digits ("Temporarily lock this card?"); only ever a temporary lock, never a permanent status; never presented as done if the call failed</li>
+    <li>A trust mark applies to a stable identifier (SEPA creditor identifier, beneficiary IBAN), never to a name alone: a namesake without that identifier is still flagged</li>
     <li>Under 3 months of history: cautious mode announced; empty window → the skill says so, invents nothing</li>
     <li>Masked IBANs and card numbers (last 4 digits) · pagination ≤ 50 · card timing on <code>emitted_at</code></li>
     <li>Rehearsals: lock a virtual/dormant card, unlock it immediately in the app</li>

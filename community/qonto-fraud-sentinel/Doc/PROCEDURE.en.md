@@ -27,8 +27,8 @@ Same path as the Qonto MCP (Connectors → Gmail). The skill **detects it on its
 |---|---|---|
 | 1 | Tell Claude: "**Run my morning check**" | Baseline calibrated (3–6 months) + latest transactions screened against the six signals |
 | 2 | Read the report: ranked alerts 🔴🟠🟡 or a numbered "all clear" | Every alert = the transaction + why (baseline) + the recommended action |
-| 3 | For a false positive (a legitimate new supplier…): "**trust ACME**" | Remembered — no more never-seen alerts for that counterparty |
-| 4 | When a card is implicated and you want to act: "**yes, lock the card**" | `change_card_status` locks the card — reversible in the app anytime |
+| 3 | For a false positive (a legitimate new supplier…): "**trust ACME**" | Remembered with its stable identifier (SEPA creditor identifier, IBAN) — no more never-seen alerts for that counterparty; a namesake without that identifier is still flagged |
+| 4 | When a card is implicated, the skill shows the cardholder and the last four digits and asks "Temporarily lock this card?" — answer "**yes**" to act | `change_card_status` locks the card (`lock: true` only) — reversible in the app anytime |
 
 ## 3️⃣ On-demand usage
 
