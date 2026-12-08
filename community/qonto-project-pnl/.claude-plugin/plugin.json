@@ -1,7 +1,8 @@
 {
   "name": "qonto-project-pnl",
+  "displayName": "Project P&L in Notion",
   "version": "0.1.0",
-  "description": "Per-project P&L that lives in Notion. Maps Qonto labels to projects, computes each project's real cashed revenue (paid client invoices matched to bank transactions), attributed costs, margin and monthly burn, flags overdue invoices and unusual costs, then — with explicit consent — creates or…",
+  "description": "Per-project P&L that lives in Notion. Maps Qonto labels to projects, computes each project's cashed revenue (paid client invoices matched to bank transactions), attributed costs, margin and monthly burn, and flags overdue invoices and unusual costs. With explicit consent, it creates or updates a dedicated \"Finance\" database in Notion, one entry per project, refreshed on every run. Read-only on the Qonto side.",
   "author": {
     "name": "seb",
     "url": "https://github.com/SebDeNoocode"
