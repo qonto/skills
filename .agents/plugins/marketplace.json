@@ -5,6 +5,27 @@
   },
   "plugins": [
     {
+      "name": "alphacor-year-end-cutoff",
+      "source": {
+        "source": "local",
+        "path": "./community/alphacor-year-end-cutoff"
+      },
+      "description": "Builds the year-end cut-off file for the accountant from the Qonto account: prepaid expenses, invoices not received, revenue invoiced in advance, revenue to invoice, receivables to review and bank position at closing, each with its evidence. Read-only, preview before closing, provisional then final after.",
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Community",
+      "tags": [
+        "accountant",
+        "closing",
+        "community",
+        "cut-off",
+        "france",
+        "qonto",
+        "year-end"
+      ]
+    },
+    {
       "name": "argentier",
       "source": {
         "source": "local",
