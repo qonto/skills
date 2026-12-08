@@ -5,6 +5,28 @@
   },
   "plugins": [
     {
+      "name": "alphacor-micro-urssaf",
+      "source": {
+        "source": "local",
+        "path": "./community/alphacor-micro-urssaf"
+      },
+      "description": "Prepares a French micro-entrepreneur's URSSAF declaration from cash actually received: amounts per activity box, refunds and personal top-ups excluded, estimated contributions, deadline, and the micro-enterprise and VAT franchise thresholds with the projected crossing month. Read-only.",
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Community",
+      "tags": [
+        "auto-entrepreneur",
+        "community",
+        "declaration",
+        "france",
+        "micro-entrepreneur",
+        "qonto",
+        "urssaf",
+        "vat-franchise"
+      ]
+    },
+    {
       "name": "alphacor-year-end-cutoff",
       "source": {
         "source": "local",
@@ -305,6 +327,21 @@
         "path": "./community/nexyzen-clearing-scout"
       },
       "description": "Find money frozen in unpaid invoices and settle it without bank transfers. Builds a clearing ledger from Qonto client and supplier invoices, detects bilateral set-off opportunities (counterparties that are both client and supplier), previews multilateral clearing cycles across the network, and\u2026",
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Community",
+      "tags": [
+        "community"
+      ]
+    },
+    {
+      "name": "qonto-accountant-requests",
+      "source": {
+        "source": "local",
+        "path": "./community/qonto-accountant-requests"
+      },
+      "description": "Turns an accountant's request for missing documents into a ready-to-review reply: finds the bank statements, transaction receipts and invoices asked for in Qonto, lists what is attached and what is still to provide, and drafts the answer. Read-only, never sends anything.",
       "policy": {
         "installation": "AVAILABLE"
       },
