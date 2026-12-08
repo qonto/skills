@@ -27,8 +27,8 @@ Même chemin que le MCP Qonto (Connecteurs → Gmail). Le skill le **détecte to
 |---|---|---|
 | 1 | Dire à Claude : « **Fais mon scan du matin** » | Baseline calibrée (3-6 mois) + dernières transactions passées au crible des 6 signaux |
 | 2 | Lire le rapport : alertes triées 🔴🟠🟡 ou « RAS » chiffré | Chaque alerte = la transaction + le pourquoi (baseline) + l'action recommandée |
-| 3 | Pour un faux positif (nouveau fournisseur légitime…) : « **confiance ACME** » | Mémorisé — plus d'alerte « jamais vu » pour cette contrepartie |
-| 4 | Si une carte est en cause et que tu veux agir : « **oui, verrouille la carte** » | `change_card_status` verrouille la carte — réversible dans l'app à tout moment |
+| 3 | Pour un faux positif (nouveau fournisseur légitime…) : « **confiance ACME** » | Mémorisé avec son identifiant stable (identifiant créancier SEPA, IBAN) — plus d'alerte « jamais vu » pour cette contrepartie ; un homonyme sans cet identifiant reste signalé |
+| 4 | Si une carte est en cause, le skill affiche le titulaire et les 4 derniers chiffres et demande « Verrouiller temporairement cette carte ? » — réponds « **oui** » pour agir | `change_card_status` verrouille la carte (`lock: true` uniquement) — réversible dans l'app à tout moment |
 
 ## 3️⃣ Utilisations ponctuelles
 

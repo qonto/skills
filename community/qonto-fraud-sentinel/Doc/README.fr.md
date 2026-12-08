@@ -30,10 +30,10 @@ Les débits frauduleux ou anormaux, on les découvre en général trop tard — 
 
 1. **Calibrage de la baseline** (3-6 mois, paginé ≤ 50) : par contrepartie normalisée — nombre d'occurrences, moyenne et max, cadence, première/dernière apparition, type d'opération et horaires typiques. Les transactions carte sont datées sur **`emitted_at`** (pas `settled_at` : 1-2 jours d'écart fausseraient doublons et horaires)
 2. **Scan de la fenêtre** : depuis le dernier scan, ou les dernières 48-72 h au premier passage — élargissable à la demande (« la semaine », « depuis le 1er »)
-3. **Crible des 6 signaux** (tableau de référence ci-dessous) — les contreparties de confiance sautent « jamais vu » et « premier SEPA » mais restent surveillées sur montants et doublons
+3. **Crible des 6 signaux** (tableau de référence ci-dessous) — les contreparties de confiance sautent « jamais vu » et « premier SEPA » mais restent surveillées sur montants et doublons. La confiance se vérifie sur un identifiant stable (identifiant créancier SEPA, IBAN du bénéficiaire), jamais sur le nom seul : un homonyme sans cet identifiant reste signalé
 4. **Alertes expliquées et triées** 🔴🟠🟡 — et si rien ne cloche, le skill le dit avec la profondeur de baseline : **un rapport « RAS » est un produit, pas un échec**
-5. **Verrouillage de carte proposé** (uniquement si carte en cause + confirmation explicite) : `change_card_status` — jamais automatique
-6. **Mémoire de confiance** : « *confiance MAIF* » → mémorisé dans la conversation/le projet, plus d'alerte « jamais vu » pour cette contrepartie
+5. **Verrouillage temporaire de carte proposé** (uniquement si carte en cause et identifiée + confirmation explicite) : le skill affiche le titulaire et les 4 derniers chiffres, demande « Verrouiller temporairement cette carte ? », puis appelle `change_card_status` avec `lock: true` uniquement — jamais automatique, jamais un statut définitif. Carte non identifiée → il s'arrête après l'alerte
+6. **Mémoire de confiance** : « *confiance MAIF* » → mémorisé dans la conversation/le projet avec l'identifiant stable de la transaction, plus d'alerte « jamais vu » pour cette contrepartie
 
 ## 🏗 Schéma fonctionnel
 
