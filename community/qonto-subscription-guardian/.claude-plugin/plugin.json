@@ -1,7 +1,8 @@
 {
   "name": "qonto-subscription-guardian",
+  "displayName": "Subscription spending caps",
   "version": "0.1.0",
-  "description": "Capped virtual card generation for Qonto subscriptions — an action utility, nothing more. Lightly detects recurring charges (cards AND direct debits, monthly, quarterly AND yearly) over 24–36 months just to list subscription candidates, lets the user pick which ones to protect, then — one at a…",
+  "description": "Capped virtual cards for Qonto subscriptions. Detects recurring charges (cards and direct debits; monthly, quarterly and yearly) over 24 to 36 months to list subscription candidates, lets the user pick which ones to protect, then creates one dedicated virtual card per chosen subscription, capped at the current price plus a small margin. Each card is created one at a time, after explicit consent and the user's own strong customer authentication (SCA), and the plan's virtual-card allowance is checked first.",
   "author": {
     "name": "seb",
     "url": "https://github.com/SebDeNoocode"
