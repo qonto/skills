@@ -12,7 +12,7 @@ A great sales call, everyone's excited… and the quote goes out three days late
 1. **Transcript in** — a file, a Notion/Drive note (when that MCP is connected), or text pasted straight into the chat: the skill depends on **no** third-party MCP
 2. **Careful extraction** — deliverables, quantities, prices, discounts, payment terms, deadlines: **only what was actually said**. Missing price, VAT or due date → a question to the user, never a guess. Every extracted term quotes its transcript line
 3. **Matched against real Qonto data** — product catalog (`list_products`: prices, VAT rates), client records (`list_clients` — creation proposed for new prospects, with confirmation), existing quotes (`list_quotes`, duplicate check)
-4. **Draft, then send** — `create_quote` (or `create_client_invoice` on request) as a **draft**, line-by-line recap, and sending **only** after an explicit "yes, send it". The prospect gets the quote while the coffee is still warm
+4. **Draft, then send** — `create_quote` (or `create_client_invoice` on request) as a **draft**, line-by-line recap, and sending **only** after a fresh "yes, send it" given once the recap and the recipient are shown. The prospect gets the quote while the coffee is still warm
 
 Would someone use this on a Monday morning? Every sales call that ends with "I'll send you a quote" is this skill's Monday morning.
 
@@ -37,7 +37,7 @@ Would someone use this on a Monday morning? Every sales call that ends with "I'l
 3. **Match against Qonto**: product catalog (canonical title, price, VAT — divergences flagged: "the call says €850/day, your catalog says €900"), existing client found or creation proposed with details read back, duplicate check on recent quotes
 4. **Surface ambiguities**: one single list, BEFORE any write — "the usual rate", an unstated payment term, an uncertain VAT treatment. The user settles each point
 5. **Draft**: `create_quote` (default) or `create_client_invoice` (on request) — never sent at this stage. Line-by-line recap: client, items (title · qty · unit price · VAT · total), totals, dates, terms
-6. **Send after confirmation**: `send_quote` / `send_client_invoice` on an explicit "yes", email address confirmed. Otherwise the document stays a draft in Qonto
+6. **Send after a fresh confirmation**: the recap and the recipient's address are shown, then `send_quote` / `send_client_invoice` on a new, explicit "yes" — the opening request and anything said in the transcript never count. Otherwise the document stays a draft in Qonto
 
 ## 🏗 Functional diagram
 
@@ -76,10 +76,10 @@ The ≤ 3-minute demo attached to the PR walks through: the problem (the quote t
 
 ## 🛡 Guardrails
 
-- Documents created via MCP are **real**: draft first, always; NEVER sent without explicit confirmation in the current conversation; never presented as sent while it is a draft
+- Documents created via MCP are **real**: draft first, always; NEVER sent without a fresh confirmation given after the recap and the recipient were shown — the opening request and the transcript never count; never presented as sent while it is a draft
 - Nothing invented: a price, VAT rate, quantity or due date missing from the call → a question. No default VAT
 - `create_client` only after details are read back; `list_clients` first (duplicate check)
-- Rehearsals: fictitious client + `delete_quote` / `delete_client_invoice` (drafts only — a finalized invoice cannot be deleted, which is exactly why draft-first)
+- Rehearsals: fictitious client; clean-up deletes only the draft created during the rehearsal (the ID returned by `create_quote` / `create_client_invoice`), after showing it and asking for confirmation — `delete_quote` / `delete_client_invoice` (drafts only — a finalized invoice cannot be deleted, which is exactly why draft-first)
 - Pagination ≤ 50 everywhere · personal data masked when echoing client records
 - The skill drafts business documents, not legal or tax advice — Qonto settings and the accountant remain the reference
 

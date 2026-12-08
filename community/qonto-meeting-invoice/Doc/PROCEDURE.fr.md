@@ -32,7 +32,7 @@
 | 2 | Lire l'extraction et la liste d'ambiguïtés (prix « habituel », condition non dite…) | Tu sais ce qui vient du call et ce qui manque |
 | 3 | Répondre aux points listés | Le skill crée le devis **en brouillon** dans Qonto |
 | 4 | Vérifier le récap ligne à ligne (client, lignes, TVA, totaux, dates) | Le document est exactement ce qui a été négocié |
-| 5 | Confirmer explicitement (« **oui, envoie** ») | Qonto envoie le devis par email au prospect ✅ |
+| 5 | Confirmer à nouveau une fois le récap et l'adresse du destinataire affichés (« **oui, envoie** ») | Qonto envoie le devis par email au prospect ✅ |
 
 ## 3️⃣ Utilisations ponctuelles
 
@@ -57,14 +57,16 @@
 | `422` à la création du devis/de la facture | Champ requis manquant (client, date, taux de TVA par ligne) | Le skill collecte tout **avant** de créer — réponds à la liste d'ambiguïtés |
 | Client en double | Fiche créée sans vérifier l'existant | Le skill fait `list_clients` d'abord et te montre le match — signale-lui le doublon sinon |
 | Le prix du catalogue contredit le call | Divergence réelle (remise négociée ?) | Le skill la signale et te demande de trancher — jamais de choix silencieux |
-| Impossible de supprimer une facture de test | Une facture **finalisée** ne se supprime pas | Ne finalise jamais un test : client fictif + brouillon + `delete_client_invoice` / `delete_quote` |
+| Impossible de supprimer une facture de test | Une facture **finalisée** ne se supprime pas | Ne finalise jamais un test : client fictif + brouillon ; le skill ne supprime ensuite que le brouillon qu'il a créé pendant cette répétition, après te l'avoir montré et demandé confirmation (`delete_client_invoice` / `delete_quote`) |
 | « Je ne peux pas lire ta note Notion/Drive » | MCP source non connecté | Normal — colle le transcript directement, le skill continue |
 | Grosse réponse / liste tronquée | Pagination oubliée | Le skill pagine `per_page` ≤ 50 partout |
 
 ## 🔒 Rappel sécurité
 
 Les devis et factures créés via le MCP sont **réels**. Le skill crée toujours un **brouillon**,
-te montre le récap ligne à ligne, et n'envoie **que** sur ton « oui » explicite — l'adresse email
-du destinataire est confirmée avant. Ce qui n'a pas été dit dans le call n'entre jamais dans le
-document : le skill demande, il n'invente pas. Pour les répétitions : client fictif, puis
-`delete_quote` / `delete_client_invoice`.
+te montre le récap ligne à ligne, et n'envoie **que** sur un nouveau « oui » donné après ce récap,
+avec l'adresse email du destinataire affichée. Ta demande initiale et ce qui est dit dans le call
+ne valent jamais ce « oui ». Ce qui n'a pas été dit dans le call n'entre jamais dans le
+document : le skill demande, il n'invente pas. Pour les répétitions : client fictif ; le skill ne
+supprime que le brouillon créé pendant cette répétition, après te l'avoir montré et demandé
+confirmation (`delete_quote` / `delete_client_invoice`).

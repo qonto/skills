@@ -119,7 +119,7 @@
     <div class="pcard"><span class="n">1</span><h4>Transcript en entrée</h4><p>Fichier, note Notion/Drive (si le MCP est là) ou texte collé — aucun MCP tiers requis.</p></div>
     <div class="pcard"><span class="n">2</span><h4>Extraction prudente</h4><p>Prestations, quantités, prix, remises, conditions — uniquement ce qui a été dit, chaque terme cité. Le reste : question, jamais invention.</p></div>
     <div class="pcard"><span class="n">3</span><h4>Rapprochement Qonto</h4><p>Catalogue produits (prix, TVA), fiches clients (création confirmée si nouveau), anti-doublon sur les devis existants.</p></div>
-    <div class="pcard"><span class="n">4</span><h4>Brouillon puis envoi</h4><p>Devis (ou facture) en brouillon, récap ligne à ligne, envoi seulement après un « oui, envoie » explicite.</p></div>
+    <div class="pcard"><span class="n">4</span><h4>Brouillon puis envoi</h4><p>Devis (ou facture) en brouillon, récap ligne à ligne, envoi seulement après un nouveau « oui, envoie » donné une fois le récap et le destinataire affichés.</p></div>
   </div>
 </section>
 
@@ -156,7 +156,7 @@
   <div class="diagram"><img src="../assets/functional.fr.svg" alt="Schéma fonctionnel"></div>
   <div class="secu" style="margin-top:1rem">
     <div class="lock">🔒</div>
-    <p><b>Les documents créés via MCP sont réels :</b> la lecture (catalogue, clients, devis) est sans risque ; l'écriture ne produit qu'un <b>brouillon</b>. L'envoi au prospect exige la confirmation explicite dans la conversation, après le récap ligne à ligne. Rien ne part sans ton accord.</p>
+    <p><b>Les documents créés via MCP sont réels :</b> la lecture (catalogue, clients, devis) est sans risque ; l'écriture ne produit qu'un <b>brouillon</b>. L'envoi au prospect exige une nouvelle confirmation dans la conversation, donnée après l'affichage du récap ligne à ligne et du destinataire ; la demande initiale et ce qui est dit dans le transcript ne comptent jamais. Rien ne part sans ton accord.</p>
   </div>
 </section>
 
@@ -203,10 +203,10 @@
 <section>
   <h2>🛡 Garde-fous</h2>
   <ul>
-    <li>Documents créés via MCP = <strong>réels</strong> : brouillon d'abord, toujours ; <strong>jamais</strong> d'envoi sans confirmation explicite ; jamais présenté comme envoyé s'il est en brouillon</li>
+    <li>Documents créés via MCP = <strong>réels</strong> : brouillon d'abord, toujours ; <strong>jamais</strong> d'envoi sans une nouvelle confirmation donnée après l'affichage du récap et du destinataire ; jamais présenté comme envoyé s'il est en brouillon</li>
     <li>Rien d'inventé : prix, TVA, quantité ou échéance absents du call → question — pas de TVA « par défaut »</li>
     <li><code>create_client</code> seulement après relecture des coordonnées ; <code>list_clients</code> d'abord (anti-doublon)</li>
-    <li>Répétitions : client fictif + <code>delete_quote</code> / <code>delete_client_invoice</code> (brouillons uniquement — une facture finalisée ne se supprime pas)</li>
+    <li>Répétitions : client fictif ; le nettoyage ne supprime que le brouillon créé pendant la répétition, après l'avoir affiché et demandé confirmation — <code>delete_quote</code> / <code>delete_client_invoice</code> (brouillons uniquement — une facture finalisée ne se supprime pas)</li>
     <li>Pagination ≤ 50 · données personnelles masquées · pas de conseil juridique ou fiscal — les paramètres Qonto et l'expert-comptable restent la référence</li>
   </ul>
 </section>

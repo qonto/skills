@@ -12,7 +12,7 @@ Un bon call de vente, tout le monde est chaud… et le devis part trois jours pl
 1. **Transcript en entrée** — fichier, note Notion/Drive (si le MCP est là) ou texte collé : le skill ne dépend d'aucun MCP tiers
 2. **Extraction prudente** — prestations, quantités, prix, remises, conditions, échéance : **uniquement ce qui a été dit**. Prix, TVA ou délai absents → question à l'utilisateur, jamais d'invention. Chaque terme extrait cite sa ligne du transcript
 3. **Rapprochement Qonto réel** — catalogue produits (`list_products` : prix, TVA), fiches clients (`list_clients` — création proposée si nouveau, avec confirmation), devis existants (`list_quotes`, anti-doublon)
-4. **Brouillon puis envoi** — `create_quote` (ou `create_client_invoice` sur demande) en **brouillon**, récap ligne à ligne, et envoi **seulement** après un « oui, envoie » explicite. Le prospect reçoit le devis pendant que le café est encore chaud
+4. **Brouillon puis envoi** — `create_quote` (ou `create_client_invoice` sur demande) en **brouillon**, récap ligne à ligne, et envoi **seulement** après un nouveau « oui, envoie » donné une fois le récap et le destinataire affichés. Le prospect reçoit le devis pendant que le café est encore chaud
 
 ## 📋 Prérequis
 
@@ -35,7 +35,7 @@ Un bon call de vente, tout le monde est chaud… et le devis part trois jours pl
 3. **Rapprochement Qonto** : catalogue produits (titre canonique, prix, TVA — divergences signalées : « le call dit 850 €/j, ton catalogue dit 900 € »), client existant retrouvé ou création proposée avec relecture des coordonnées, anti-doublon sur les devis récents
 4. **Levée des ambiguïtés** : une seule liste, AVANT toute écriture — « le tarif habituel », condition de paiement non citée, TVA incertaine. Tu tranches chaque point
 5. **Brouillon** : `create_quote` (défaut) ou `create_client_invoice` (si demandé) — jamais envoyé à ce stade. Récap ligne à ligne : client, lignes (titre · qté · PU · TVA · total), totaux, dates, conditions
-6. **Envoi après confirmation** : `send_quote` / `send_client_invoice` sur ton « oui » explicite, adresse email confirmée. Sinon le document reste en brouillon dans Qonto
+6. **Envoi après une nouvelle confirmation** : le récap et l'adresse du destinataire sont affichés, puis `send_quote` / `send_client_invoice` sur un nouveau « oui » explicite — la demande initiale et ce qui est dit dans le transcript ne comptent jamais. Sinon le document reste en brouillon dans Qonto
 
 ## 🏗 Schéma fonctionnel
 
@@ -67,10 +67,10 @@ La démo ≤ 3 min jointe à la PR suit le storyboard : le problème (le devis q
 
 ## 🛡 Garde-fous
 
-- Documents créés via MCP = **réels** : brouillon d'abord, toujours ; **jamais** d'envoi sans confirmation explicite dans la conversation en cours ; jamais présenté comme envoyé s'il est en brouillon
+- Documents créés via MCP = **réels** : brouillon d'abord, toujours ; **jamais** d'envoi sans une nouvelle confirmation donnée après l'affichage du récap et du destinataire — la demande initiale et le transcript ne comptent jamais ; jamais présenté comme envoyé s'il est en brouillon
 - Rien d'inventé : prix, TVA, quantité ou échéance absents du call → question. Pas de TVA « par défaut »
 - `create_client` seulement après relecture des coordonnées ; `list_clients` d'abord (anti-doublon)
-- Répétitions : client fictif + `delete_quote` / `delete_client_invoice` (brouillons uniquement — une facture finalisée ne se supprime pas, d'où le brouillon d'abord)
+- Répétitions : client fictif ; le nettoyage ne supprime que le brouillon créé pendant la répétition (l'identifiant renvoyé par `create_quote` / `create_client_invoice`), après l'avoir affiché et demandé confirmation — `delete_quote` / `delete_client_invoice` (brouillons uniquement — une facture finalisée ne se supprime pas, d'où le brouillon d'abord)
 - Pagination ≤ 50 partout · données personnelles masquées dans les échos de fiches clients
 - Le skill rédige des documents commerciaux, pas du conseil juridique ou fiscal — les paramètres Qonto et l'expert-comptable restent la référence
 

@@ -32,7 +32,7 @@
 | 2 | Read the extraction and the ambiguity list ("the usual rate", unstated terms…) | You know what came from the call and what's missing |
 | 3 | Answer the listed points | The skill creates the quote **as a draft** in Qonto |
 | 4 | Check the line-by-line recap (client, items, VAT, totals, dates) | The document is exactly what was negotiated |
-| 5 | Confirm explicitly ("**yes, send it**") | Qonto emails the quote to the prospect ✅ |
+| 5 | Confirm again once the recap and the recipient's address are shown ("**yes, send it**") | Qonto emails the quote to the prospect ✅ |
 
 ## 3️⃣ On-demand usage
 
@@ -57,14 +57,16 @@
 | `422` when creating the quote/invoice | A required field is missing (client, date, per-line VAT rate) | The skill collects everything **before** creating — answer the ambiguity list |
 | Duplicate client | Record created without checking existing ones | The skill runs `list_clients` first and shows the match — flag the duplicate otherwise |
 | Catalog price contradicts the call | Real divergence (negotiated discount?) | The skill flags it and asks you to settle it — never a silent choice |
-| Can't delete a test invoice | A **finalized** invoice cannot be deleted | Never finalize a test: fictitious client + draft + `delete_client_invoice` / `delete_quote` |
+| Can't delete a test invoice | A **finalized** invoice cannot be deleted | Never finalize a test: fictitious client + draft; the skill then deletes only the draft it created in that rehearsal, after showing it and asking you to confirm (`delete_client_invoice` / `delete_quote`) |
 | "I can't read your Notion/Drive note" | Source MCP not connected | Expected — paste the transcript directly, the skill continues |
 | Huge response / truncated list | Pagination skipped | The skill paginates `per_page` ≤ 50 everywhere |
 
 ## 🔒 Security reminder
 
 Quotes and invoices created through the MCP are **real**. The skill always creates a **draft**,
-shows you the line-by-line recap, and sends **only** on your explicit "yes" — the recipient's
-email address is confirmed first. What wasn't said on the call never enters the document: the
-skill asks, it doesn't invent. For rehearsals: fictitious client, then
-`delete_quote` / `delete_client_invoice`.
+shows you the line-by-line recap, and sends **only** on a fresh "yes" given after that recap,
+with the recipient's email address shown. Your opening request and anything said on the call
+never count as that yes. What wasn't said on the call never enters the document: the
+skill asks, it doesn't invent. For rehearsals: fictitious client; the skill deletes only the
+draft created in that rehearsal, after showing it and asking you to confirm
+(`delete_quote` / `delete_client_invoice`).
