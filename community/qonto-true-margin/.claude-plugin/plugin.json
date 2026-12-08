@@ -1,7 +1,8 @@
 {
   "name": "qonto-true-margin",
+  "displayName": "Real product margin",
   "version": "0.1.0",
-  "description": "Real-cost pricing for e-commerce on Qonto. Rebuilds the true contribution margin per product from what actually left the bank account — PSP fees really debited, EUR/USD FX costs, real carrier invoices, supplier COGS — allocates them pro-rata (announced as a heuristic), flags products sold at a…",
+  "description": "Real-cost pricing for e-commerce on Qonto. Rebuilds the true contribution margin per product from what actually left the bank account (payment-provider fees really debited, FX costs, real carrier invoices, supplier purchases), counts the cost of goods on the units sold, flags products sold at a loss and proposes corrected prices. Prices are applied in Shopify only after explicit line-by-line validation; nothing is written on the Qonto side.",
   "author": {
     "name": "seb",
     "url": "https://github.com/SebDeNoocode"
