@@ -371,8 +371,7 @@ def check_plugin_manifest(pdir: Path, rep: Report) -> dict:
     title = m.get("displayName")
     if not isinstance(title, str) or not title.strip():
         rep.add("fail", "layout", "Manifest `displayName` is missing or empty.", file=r,
-                fix='Add a short title. It fills the Title column of the **Available skills** table in README.md, '
-                    'for example `"displayName": "Late invoice reminders"`.')
+                fix='Add a short title, for example `"displayName": "Late invoice reminders"`.')
     desc = m.get("description")
     if not isinstance(desc, str) or len(desc.strip()) < 20:
         rep.add("fail", "layout", "Manifest `description` is missing or too short.", file=r,
