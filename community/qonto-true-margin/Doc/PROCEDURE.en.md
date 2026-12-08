@@ -15,9 +15,8 @@
 ### Step 2 — Connect the Shopify MCP (recommended)
 1. Same path: Connectors → search **Shopify** → *Add* → OAuth login to your store
 2. Check: "*List my Shopify products*" → your products show up
-3. Optional: add the **Stripe** connector for per-charge fee detail
 
-> ⭕ Without Shopify, the skill runs in an **announced degraded mode**: true margin by cost family (PSP, FX, shipping, COGS), no per-product granularity — and it says so plainly.
+> ⭕ Without Shopify, the skill runs in an **announced degraded mode**: a cash view by cost family (PSP, FX, shipping, supplier purchases), no per-product granularity — and it says so plainly.
 
 ### Step 3 — Install the skill
 - **Claude Code / Claude Desktop**: copy the skill folder to `~/.claude/skills/qonto-true-margin/` (the `SKILL.md` file is enough)
@@ -27,8 +26,8 @@
 
 | # | Action | Result |
 |---|---|---|
-| 1 | Tell Claude: "**What's my true margin per product?**" | Debits classified (PSP 🟢🟡⚪, FX, shipping, COGS) + Shopify per-product sales |
-| 2 | Pick the allocation key (pro-rata revenue or units) | Method printed on every table — a stated estimate |
+| 1 | Tell Claude: "**What's my true margin per product?**" | Debits classified (PSP 🟢🟡⚪, FX, shipping, supplier purchases) + Shopify per-product sales |
+| 2 | Pick the allocation key (pro-rata revenue or units); give the units purchased when a supplier invoice states no quantity | Method printed on every table — a stated estimate. COGS counts the units sold; unsold units show as stock |
 | 3 | Read the dashboard-margin vs real-margin table | Loss-makers on top, per-product gap quantified |
 | 4 | Ask: "**Propose the new prices**" | Break-even + target price per flagged product, assumptions shown |
 | 5 | Validate **line by line** ("yes for product X") | `update-product` for that product only → price re-read from Shopify → before/after confirmed |
