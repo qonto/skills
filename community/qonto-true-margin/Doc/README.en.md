@@ -23,8 +23,7 @@ Would someone run this on a Monday morning? "Which of my products actually made 
 | Qonto **production** account | The skill adapts to any organization — `get_organization` first, nothing hardcoded | ✅ |
 | Country | **Universal** — works identically for all Qonto countries (FR, DE, ES, IT, AT, NL, BE, PT). The truth is the account debit; multi-currency reported per currency, never converted silently | ℹ️ detected |
 | Qonto MCP connected | Official connector (claude.ai / Claude Desktop), OAuth login | ✅ |
-| Shopify MCP connected | Per-product sales + price updates. Without it: **announced degraded mode** — global margin by cost family, no product granularity | ⭕ recommended |
-| Stripe MCP connected | Per-charge fee detail | ⭕ optional |
+| Shopify MCP connected | Per-product sales + price updates. Without it: **announced degraded mode** — a cash view by cost family, no product granularity | ⭕ recommended |
 | ≥ 3 months of history | Below that: lower confidence tags + honest warning | ⭕ |
 
 ## ⚙️ How it works
@@ -33,8 +32,8 @@ Would someone run this on a Monday morning? "Which of my products actually made 
 
 1. **Real costs from the bank**: 12–24 months of Qonto debits (paginated ≤ 50), classified by family — PSP fees (⚠️ Shopify Payments nets its fees **inside** the payout: no separate debit → effective rate derived from gross vs net when Shopify is connected, otherwise "unknown, not zero"), FX (local currency ≠ account currency), shipping (carrier counterparties; card payments reconciled on `emitted_at`), supplier COGS (`list_supplier_invoices` + recurring supplier debits). Everything else = fixed costs, excluded from contribution margin, disclosed separately
 2. **Per-product sales** (with the Shopify MCP): revenue, units, refunds per product over the same window, plus current prices
-3. **Heuristic allocation**: pro-rata revenue (default) or pro-rata units (better for shipping-heavy catalogs) — the user picks, and the method is **printed on every table**. Supplier invoices naming a product are matched directly; allocation covers only the rest
-4. **True margin per product**: net revenue − COGS − PSP − FX − shipping, in € and % — loss-makers at the top
+3. **Unit cost, then heuristic allocation**: COGS follows the units **sold**, not the units bought — unit cost = purchases matched to the product ÷ units purchased (quantity read on the supplier invoice, otherwise asked), COGS = unit cost × units sold; units bought and not sold are shown as stock, never as a cost of the period. The other costs are spread pro-rata revenue (default) or pro-rata units (better for shipping-heavy catalogs) — the user picks, and the method is **printed on every table**
+4. **True margin per product**: net revenue − COGS of the units sold − PSP − FX − shipping, in € and % — loss-makers at the top
 5. **New prices**: break-even + target price for the margin the user wants (asked, never assumed). A number, **not a pricing strategy** — elasticity isn't modeled, and the skill says so with every proposal
 6. **Validated application**: line-by-line table (product · current price · suggested price · margin before/after) → the user confirms **each line** → `update-product` per confirmed product → the product is re-read from Shopify before anything is reported as done
 
@@ -58,8 +57,9 @@ Would someone run this on a Monday morning? "Which of my products actually made 
 ## 🧪 Holds up on messy data
 
 - PSP fees invisible (netted inside payouts)? → derived from gross vs net when Shopify is connected, otherwise labelled **"unknown, not zero"** — never an announced rate passed off as observed
-- No Shopify MCP? → degraded mode stated plainly: real margin by cost family, no per-product claim
+- No Shopify MCP? → degraded mode stated plainly: a cash view by cost family, no per-product claim
 - Supplier invoices that don't name a product? → allocated pro-rata, with the directly-matched share shown per line
+- Bought 100 units, sold 50? → only the 50 sold carry cost; the other 50 are reported as stock. No quantity on the supplier invoice and none given by the user → "margin not computable" for that product, and no price proposal
 - Card-paid shipping settling 1–2 days late (`emitted_at` vs `settled_at`), refunds reducing net revenue, multi-currency debits — all handled
 - Thin history (< 3 months)? → low-confidence tags and an honest warning, not fake precision
 
@@ -78,7 +78,6 @@ The ≤ 3-minute demo attached to the PR walks through: the dashboard margin tha
 ## 💡 Roadmap ideas
 
 - Weight/order-based shipping allocation (Shopify data) — replaces the pro-rata for the shipping family
-- Per-charge fee detail via the Stripe MCP — already planned as optional, upgrades 🟡 to 🟢
 - Monthly true-margin drift tracking — alert when a product slips under its threshold
 - Compared pricing scenarios (2–3 target-margin hypotheses) in the HTML simulator
 
@@ -86,6 +85,7 @@ The ≤ 3-minute demo attached to the PR walks through: the dashboard margin tha
 
 - **NEVER** applies a price without explicit validation of that specific product in the current conversation; never reported as done without a Shopify re-read
 - The allocation is a **stated heuristic** — method (pro-rata revenue or units) printed on every table; true margins are estimates, not accounting
+- COGS = unit cost × units **sold**; units bought and not sold are stock, not a cost of the period
 - Suggestion ≠ pricing strategy: elasticity not modeled — said honestly with every proposal
 - **Zero Qonto write tool**; invisible PSP fees → "unknown, not zero"
 - Honest degradation without Shopify (by-family margins only) · masked IBANs · pagination ≤ 50 · per-currency reporting

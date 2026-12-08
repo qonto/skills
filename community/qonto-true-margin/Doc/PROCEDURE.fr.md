@@ -15,9 +15,8 @@
 ### Étape 2 — Connecter le MCP Shopify (recommandé)
 1. Même chemin : Connecteurs → chercher **Shopify** → *Ajouter* → login OAuth de la boutique
 2. Vérifier : « *Liste mes produits Shopify* » → les produits s'affichent
-3. Optionnel : ajouter le connecteur **Stripe** pour le détail des fees par paiement
 
-> ⭕ Sans Shopify, le skill fonctionne en **mode dégradé annoncé** : marge réelle par famille de coûts (PSP, change, transport, COGS), sans granularité produit — et il le dit clairement.
+> ⭕ Sans Shopify, le skill fonctionne en **mode dégradé annoncé** : vue de trésorerie par famille de coûts (PSP, change, transport, achats fournisseurs), sans granularité produit — et il le dit clairement.
 
 ### Étape 3 — Installer le skill
 - **Claude Code / Claude Desktop** : copier le dossier du skill dans `~/.claude/skills/qonto-true-margin/` (le fichier `SKILL.md` suffit)
@@ -27,8 +26,8 @@
 
 | # | Action | Résultat |
 |---|---|---|
-| 1 | Dire à Claude : « **Quelle est ma vraie marge par produit ?** » | Débits classés (PSP 🟢🟡⚪, change, transport, COGS) + ventes Shopify par produit |
-| 2 | Choisir la clé d'allocation (prorata CA ou unités) | Méthode affichée sur chaque tableau — c'est une estimation assumée |
+| 1 | Dire à Claude : « **Quelle est ma vraie marge par produit ?** » | Débits classés (PSP 🟢🟡⚪, change, transport, achats fournisseurs) + ventes Shopify par produit |
+| 2 | Choisir la clé d'allocation (prorata CA ou unités) ; indiquer les unités achetées quand la facture fournisseur ne donne pas de quantité | Méthode affichée sur chaque tableau — c'est une estimation assumée. Le COGS compte les unités vendues ; les invendus apparaissent en stock |
 | 3 | Lire le tableau marge dashboard vs marge réelle | Produits à perte en tête, écart chiffré par produit |
 | 4 | Demander : « **Propose les nouveaux prix** » | Prix de couverture + prix cible par produit signalé, hypothèses affichées |
 | 5 | Valider **ligne à ligne** (« oui pour le produit X ») | `update-product` pour ce produit seul → prix relu dans Shopify → avant/après confirmé |

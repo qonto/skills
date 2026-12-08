@@ -130,8 +130,7 @@
     <tr><td><b>Qonto production account</b></td><td>The skill adapts to any organization — <code>get_organization</code> first, nothing hardcoded</td><td>✅</td></tr>
     <tr><td><b>Country</b></td><td><b>Universal</b> — identical for all Qonto countries (FR, DE, ES, IT, AT, NL, BE, PT); multi-currency reported per currency, never converted silently</td><td>ℹ️ detected</td></tr>
     <tr><td><b>Qonto MCP connected</b></td><td>Official connector (claude.ai / Claude Desktop), OAuth login</td><td>✅</td></tr>
-    <tr><td><b>Shopify MCP connected</b></td><td>Per-product sales + price updates. Without it: announced degraded mode — global margin by cost family, no product granularity</td><td>⭕ recommended</td></tr>
-    <tr><td><b>Stripe MCP connected</b></td><td>Per-charge fee detail</td><td>⭕ optional</td></tr>
+    <tr><td><b>Shopify MCP connected</b></td><td>Per-product sales + price updates. Without it: announced degraded mode — a cash view by cost family, no product granularity</td><td>⭕ recommended</td></tr>
     <tr><td><b>≥ 3 months of history</b></td><td>Below that: lower confidence tags + honest warning</td><td>⭕</td></tr>
   </table></div>
 </section>
@@ -142,8 +141,9 @@
   <h3>Holds up on messy data</h3>
   <ul>
     <li><strong>PSP fees netted inside payouts</strong> (the Shopify Payments case: no separate debit) → effective rate derived from gross (store) vs net (bank) when the Shopify MCP is present, otherwise shown as <strong>"unknown, not zero"</strong> — never an announced rate passed off as observed</li>
+    <li><strong>COGS follows the units sold</strong>: unit cost = purchases matched to the product ÷ units purchased (read on the supplier invoice, otherwise asked); COGS = unit cost × units sold; units bought and not sold are shown as stock, never as a cost of the period</li>
     <li><strong>Allocation = a stated heuristic</strong>: pro-rata revenue (default) or units, method printed on every table; supplier invoices naming a product are matched directly, allocation covers only the rest</li>
-    <li><strong>No Shopify MCP</strong>: announced degraded mode — true margin by cost family, no per-product claim</li>
+    <li><strong>No Shopify MCP</strong>: announced degraded mode — a cash view by cost family, no per-product claim</li>
     <li>Card-paid shipping: reconciled on <code>emitted_at</code> (1–2 day drift vs <code>settled_at</code>) · refunds deducted from net revenue · foreign-currency debits → real FX cost isolated</li>
     <li>Thin history (&lt; 3 months): lower confidence tags + a warning, not fake precision</li>
     <li>Pagination ≤ 50 everywhere · counterparty spellings normalized and merged</li>
@@ -163,10 +163,10 @@
   <h2>🧾 Real-cost families (read from the Qonto debits)</h2>
   <div class="scroll"><table>
     <tr><th>Family</th><th>Source</th><th>Quirk handled</th></tr>
-    <tr><td><b>PSP fees</b></td><td>Separate fee debits (Stripe billing, PayPal…); otherwise gross vs net via Shopify</td><td>Shopify Payments nets its fees <b>inside</b> the payout → "unknown, not zero" without Shopify</td></tr>
+    <tr><td><b>PSP fees</b></td><td>Separate fee debits from the payment provider (PayPal, SumUp…); otherwise gross vs net via Shopify</td><td>Shopify Payments nets its fees <b>inside</b> the payout → "unknown, not zero" without Shopify</td></tr>
     <tr><td><b>FX</b></td><td>Debits whose local currency ≠ account currency (<code>local_amount</code>/<code>local_currency</code>) + explicit fee lines</td><td>Real conversion cost isolated, never estimated from a public rate</td></tr>
     <tr><td><b>Shipping</b></td><td>Carrier counterparties (Colissimo, Chronopost, Mondial Relay, DHL, UPS, Sendcloud…)</td><td>Card payments reconciled on <code>emitted_at</code> (1–2 day drift)</td></tr>
-    <tr><td><b>Supplier COGS</b></td><td><code>list_supplier_invoices</code> + recurring supplier debits</td><td>Invoice → product matched directly when named, otherwise pro-rata allocation</td></tr>
+    <tr><td><b>Supplier purchases → COGS</b></td><td><code>list_supplier_invoices</code> + recurring supplier debits</td><td>Unit cost = matched purchases ÷ units purchased; COGS = unit cost × units sold; unsold units shown as stock</td></tr>
     <tr><td><b>Fixed costs</b></td><td>Everything else (rent, SaaS, salaries)</td><td><b>Excluded</b> from contribution margin, disclosed separately — stated plainly</td></tr>
   </table></div>
 </section>
@@ -214,7 +214,6 @@
   <div class="scroll"><table>
     <tr><th>Idea</th><th>Effort</th><th>Note</th></tr>
     <tr><td>Weight/order-based shipping allocation (Shopify data)</td><td>Medium</td><td>Replaces the pro-rata for the shipping family</td></tr>
-    <tr><td>Per-charge fee detail via the Stripe MCP</td><td>Low</td><td>Already planned as optional — upgrades 🟡 to 🟢</td></tr>
     <tr><td>Monthly true-margin drift tracking</td><td>Low</td><td>Alert when a product slips under its threshold</td></tr>
     <tr><td>Compared pricing scenarios (2–3 target-margin hypotheses)</td><td>Low</td><td>In the HTML simulator</td></tr>
   </table></div>

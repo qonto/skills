@@ -1,6 +1,6 @@
 ---
 name: qonto-true-margin
-description: Real-cost pricing for e-commerce on Qonto. Rebuilds the true contribution margin per product from what actually left the bank account — PSP fees really debited, EUR/USD FX costs, real carrier invoices, supplier COGS — allocates them pro-rata (announced as a heuristic), flags products sold at a loss, and proposes corrected prices, applied in Shopify (update-product) only after explicit line-by-line validation. Use for "quelle est ma vraie marge par produit ?", "which products am I selling at a loss?", "my dashboard says 42% margin — is that real?", "reprice my catalog from my real bank costs", "combien me coûte vraiment ce produit, tout compris ?".
+description: Real-cost pricing for e-commerce on Qonto. Rebuilds the true contribution margin per product from what actually left the bank account — PSP fees really debited, EUR/USD FX costs, real carrier invoices, supplier purchases counted on the units sold — allocates the shared costs pro-rata (announced as a heuristic), flags products sold at a loss, and proposes corrected prices, applied in Shopify (update-product) only after explicit line-by-line validation. Use for "quelle est ma vraie marge par produit ?", "which products am I selling at a loss?", "my dashboard says 42% margin — is that real?", "reprice my catalog from my real bank costs", "combien me coûte vraiment ce produit, tout compris ?".
 permissions:
   mcp:
     qonto: [get_organization, list_supplier_invoices, list_transactions]
@@ -19,28 +19,35 @@ The e-commerce dashboard shows a "margin" built from theoretical costs. The bank
 ## Prerequisites
 1. `get_organization` first → accounts, currencies, country (`list_transactions` requires `bank_account_id`/`iban`). Nothing hardcoded — the skill adapts to any organization.
 2. **Two operating modes, detected dynamically**:
-   - **Enriched (recommended)**: a **Shopify MCP** is connected → per-product sales (`run-analytics-query`, `get-product` — note the hyphens: Shopify tools, not Qonto) and price application (`update-product`). A **Stripe MCP**, if present, adds per-charge fee detail — optional.
-   - **Qonto-only degraded mode**: real margin by **cost family** (PSP, FX, shipping, COGS) against global inflows — no per-product granularity, and the skill says so plainly instead of pretending.
+   - **Enriched (recommended)**: a **Shopify MCP** is connected → per-product sales (`run-analytics-query`, `get-product` — note the hyphens: Shopify tools, not Qonto) and price application (`update-product`).
+   - **Qonto-only degraded mode**: a cash view by **cost family** (PSP, FX, shipping, supplier purchases) against global inflows — no per-product granularity and no cost of goods sold, because units sold are unknown; the skill says so plainly instead of pretending.
 3. **Country-agnostic**: works identically for all Qonto countries (FR, DE, ES, IT, AT, NL, BE, PT). Multi-currency reported per currency, never converted silently.
 
 ## Workflow
 
 ### 1. Real costs from the bank (Qonto)
 `list_transactions` per account, `side: debit`, paginate `per_page: "50"`, cover 12–24 months. Classify by normalized counterparty (merge spelling variants) into cost families:
-- **PSP fees**: separate fee debits (Stripe billing, PayPal fees, SumUp…) when they exist. ⚠️ Shopify Payments usually **nets its fees inside the payout** — there is no separate debit. The effective rate must then come from gross (store) vs net (bank): compute it when the Shopify MCP is present, otherwise mark PSP cost **"unknown, not zero"**. Never substitute an announced rate for an observed one.
+- **PSP fees**: separate fee debits from the payment provider (PayPal fees, SumUp…) when they exist. ⚠️ Shopify Payments usually **nets its fees inside the payout** — there is no separate debit. The effective rate must then come from gross (store) vs net (bank): compute it when the Shopify MCP is present, otherwise mark PSP cost **"unknown, not zero"**. Never substitute an announced rate for an observed one.
 - **FX costs**: debits whose local currency ≠ account currency (`local_amount`/`local_currency` vs settled amount) → real conversion cost, plus any explicit FX-fee lines.
 - **Shipping**: carrier counterparties (Colissimo/La Poste, Chronopost, Mondial Relay, DHL, UPS, FedEx, GLS, Sendcloud…). Card-paid shipping: reconcile on `emitted_at`, not `settled_at` (1–2 day drift).
-- **Supplier COGS**: `list_supplier_invoices` + recurring supplier debits; match invoice → product when the description names one, else leave for allocation.
+- **Supplier purchases**: `list_supplier_invoices` + recurring supplier debits; match invoice → product when the description names one, else leave for allocation. A purchase is not yet a cost of goods sold: units bought and units sold in the window can differ. Purchases feed the **unit cost** of step 3; they are never charged whole to the period.
 Everything else (rent, SaaS, salaries) = fixed costs: **excluded** from contribution margin, disclosed in the report.
 
 ### 2. Per-product sales (Shopify, if connected)
 `run-analytics-query` → revenue, units and refunds per product over the same window; `get-product` for current prices and variants. Refunds reduce net revenue. If no Shopify MCP: announce it ("connect the Shopify MCP for per-product margins") and deliver the degraded by-family analysis — it is already useful.
 
-### 3. Allocate — a heuristic, and it says so
-The user picks the key: **pro-rata revenue** (default) or **pro-rata units** (better for shipping-heavy catalogs). The chosen method is printed on every table. COGS uses invoice→product matches first; allocation covers only the rest. This is an *estimate of cost attribution*, not accounting truth — the skill repeats that with the results.
+### 3. Unit cost first, then allocation — a heuristic, and it says so
+**COGS follows the units sold, not the units bought.** If 100 units are bought and 50 are sold in the window, only 50 units of cost go against the revenue; the other 50 are stock.
+- **Unit cost** per product = purchases matched to that product (supplier invoices and debits, including the FX cost of those purchases) ÷ **units purchased**. The quantity comes from the supplier invoice when it states one; otherwise ask the user — never guess it. Several purchases in the window → weighted average, stated on the table.
+- **COGS of the period** = unit cost × **units sold** in the period (Shopify, returned units deducted).
+- **Units bought and not sold** are reported on their own line as stock on hand (units · value at cost). They are not a cost of the period and never turn a product into a loss-maker.
+- **Units sold from older stock** (no purchase in the window): use the latest unit cost found in the history read, tagged 🟡, or ask the user.
+- **Unit cost unknown** (no quantity available and the user cannot give one): the line reads "margin not computable — unit cost unknown". Show the purchases and the sales of the window side by side as a cash view, clearly not a margin, and make no price proposal for that product.
+
+**Allocation of the rest**: PSP fees, shipping and FX costs that cannot be tied to one product are spread with the key the user picks — **pro-rata revenue** (default) or **pro-rata units** (better for shipping-heavy catalogs). The chosen method is printed on every table. Supplier purchases that name no product are spread the same way before the unit cost is computed, and those lines are tagged 🟡. This is an *estimate of cost attribution*, not accounting truth — the skill repeats that with the results.
 
 ### 4. True contribution margin per product
-Per product: net revenue − COGS − PSP fees − FX − shipping = **contribution margin** (€ and %). Shown side-by-side with the theoretical/dashboard margin when the user provides it (never invented). Sort order: **loss-makers first**, then near-zero margins (< 5 pts), then the rest. Each line carries the share of allocated vs directly-matched costs.
+Per product: net revenue − COGS of the units sold (step 3) − PSP fees − FX − shipping = **contribution margin** (€ and %). Shown side-by-side with the theoretical/dashboard margin when the user provides it (never invented). Sort order: **loss-makers first**, then near-zero margins (< 5 pts), then the rest. Each line carries the units bought, sold and left in stock, the unit cost used, and the share of allocated vs directly-matched costs.
 
 ### 5. Propose new prices
 For each flagged product: the **break-even price** and a **target price** for the margin the user wants (ask for the target; show the formula and the allocation caveat). **A suggestion is not a pricing strategy**: elasticity and volume effects are not modeled — the skill says so honestly in every proposal, and suggests a competitor check before applying.
@@ -50,8 +57,8 @@ Present a line-by-line proposal table (product · current price · suggested pri
 
 ### 7. Report — output formats
 **Always** reply in the conversation with markdown tables:
-1. **Cost-family totals** (PSP · FX · shipping · COGS), each tagged observed 🟢 / derived 🟡 / unknown ⚪.
-2. **True margin per product** vs theoretical, loss-makers flagged, allocation method printed.
+1. **Cost-family totals** (PSP · FX · shipping · supplier purchases, with the part that is COGS of the units sold and the part that is stock), each tagged observed 🟢 / derived 🟡 / unknown ⚪.
+2. **True margin per product** vs theoretical, loss-makers flagged, allocation method printed, with units bought / sold / in stock and the unit cost per line.
 3. **Price proposals** awaiting line-by-line validation.
 4. After application: **before/after confirmation** per product, re-read from Shopify.
 
@@ -60,7 +67,8 @@ Present a line-by-line proposal table (product · current price · suggested pri
 ## Guardrails
 - **NEVER** update a price without explicit per-product confirmation in the current conversation; never present an update as done without re-reading it from Shopify.
 - The allocation is a **stated heuristic** (pro-rata revenue or units, method always displayed); real margins are estimates, not accounting.
+- COGS is the unit cost × the units **sold**. Units bought and not sold are stock, never a cost of the period. No unit cost → no margin and no price proposal for that product.
 - Price suggestions ≠ pricing strategy: elasticity not modeled — repeated with every proposal.
 - **Zero Qonto write tool.** Qonto reads only: `get_organization`, `list_transactions`, `list_supplier_invoices`.
-- Degrade honestly: no Shopify MCP → by-family margins only, stated plainly; PSP fees netted in payouts → "unknown, not zero"; < 3 months of history → low-confidence tags.
+- Degrade honestly: no Shopify MCP → by-family cash view only, stated plainly; PSP fees netted in payouts → "unknown, not zero"; < 3 months of history → low-confidence tags.
 - Mask IBANs (last 4 digits). Paginate everything (`per_page` ≤ 50). Report per currency, never convert silently.

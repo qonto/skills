@@ -21,8 +21,7 @@ Le dashboard e-commerce affiche une « marge » construite sur des coûts théor
 | Compte Qonto **production** | Le skill s'adapte à toute organisation (`get_organization` d'abord, zéro valeur en dur) | ✅ |
 | Pays | **Universel** — l'analyse marche à l'identique pour tous les pays Qonto (FR, DE, ES, IT, AT, NL, BE, PT). La vérité, c'est le débit du compte ; multi-devises rapporté par devise, jamais converti en silence | ℹ️ détecté |
 | MCP Qonto connecté | Connecteur officiel (claude.ai / Claude Desktop), login OAuth | ✅ |
-| MCP Shopify connecté | Ventes par produit + application des prix. Sans lui : **mode dégradé annoncé** — marge globale par famille de coûts, sans granularité produit | ⭕ recommandé |
-| MCP Stripe connecté | Détail des fees par paiement | ⭕ optionnel |
+| MCP Shopify connecté | Ventes par produit + application des prix. Sans lui : **mode dégradé annoncé** — vue de trésorerie par famille de coûts, sans granularité produit | ⭕ recommandé |
 | Historique ≥ 3 mois | En dessous : tags de confiance dégradés + avertissement honnête | ⭕ |
 
 ## ⚙️ Fonctionnement global
@@ -31,8 +30,8 @@ Le dashboard e-commerce affiche une « marge » construite sur des coûts théor
 
 1. **Coûts réels du compte** : 12-24 mois de débits Qonto (paginé ≤ 50), classés par famille — frais PSP (⚠️ Shopify Payments nette ses fees **dans** le payout : pas de débit séparé → taux effectif dérivé du brut vs net quand Shopify est connecté, sinon « inconnu, pas nul »), change (devise locale ≠ devise du compte), transport (Colissimo, Chronopost, Mondial Relay, DHL, UPS… ; paiements carte rapprochés par `emitted_at`), COGS fournisseurs (`list_supplier_invoices` + prélèvements récurrents). Le reste = coûts fixes, exclus de la marge de contribution, listés à part
 2. **Ventes par produit** (si MCP Shopify) : CA, unités, remboursements par produit sur la même fenêtre, prix actuels
-3. **Allocation heuristique** : prorata CA (défaut) ou prorata unités (mieux quand le transport pèse) — méthode choisie par l'utilisateur et **affichée sur chaque tableau**. Les factures fournisseurs nommant un produit sont rattachées en direct, l'allocation ne couvre que le reste
-4. **Marge réelle par produit** : CA net − COGS − PSP − change − transport, en € et en % — produits à perte en tête de tableau
+3. **Coût unitaire, puis allocation heuristique** : le COGS suit les unités **vendues**, pas les unités achetées — coût unitaire = achats rattachés au produit ÷ unités achetées (quantité lue sur la facture fournisseur, sinon demandée), COGS = coût unitaire × unités vendues ; les unités achetées et non vendues sont affichées en stock, jamais en coût de la période. Les autres coûts sont répartis au prorata CA (défaut) ou au prorata unités (mieux quand le transport pèse) — méthode choisie par l'utilisateur et **affichée sur chaque tableau**
+4. **Marge réelle par produit** : CA net − COGS des unités vendues − PSP − change − transport, en € et en % — produits à perte en tête de tableau
 5. **Nouveaux prix** : prix de couverture + prix cible pour la marge visée (demandée, jamais supposée). Une suggestion chiffrée, **pas une stratégie de pricing** — l'élasticité n'est pas modélisée, et le skill le dit à chaque proposition
 6. **Application validée** : tableau ligne à ligne (produit · prix actuel · prix proposé · marge avant/après) → l'utilisateur confirme **chaque ligne** → `update-product` par produit confirmé → relecture Shopify pour confirmer avant de dire « fait »
 
@@ -80,7 +79,6 @@ La démo ≤ 3 min jointe à la PR suit le storyboard : la marge dashboard qui m
 | Idée | Effort | Note |
 |---|---|---|
 | Allocation transport au poids/commande (données Shopify) | Moyen | Remplace le prorata pour la famille transport |
-| Détail des fees par charge via le MCP Stripe | Faible | Déjà prévu en optionnel — précision du 🟡 vers le 🟢 |
 | Suivi mensuel de la dérive de marge réelle | Faible | Réutilise la classification ; alerte quand un produit passe sous le seuil |
 | Scénarios de prix comparés (2-3 hypothèses de marge cible) | Faible | Dans le simulateur HTML |
 
@@ -88,9 +86,10 @@ La démo ≤ 3 min jointe à la PR suit le storyboard : la marge dashboard qui m
 
 - **Jamais** de prix appliqué sans validation explicite du produit concerné dans la conversation en cours ; jamais annoncé « fait » sans relecture Shopify
 - L'allocation est une **estimation assumée** — méthode (prorata CA ou unités) affichée sur chaque tableau ; marge réelle = estimation, pas de la comptabilité
+- COGS = coût unitaire × unités **vendues** ; les unités achetées et non vendues sont du stock, pas un coût de la période
 - Suggestion ≠ stratégie de pricing : élasticité non modélisée — dit honnêtement à chaque proposition
 - **Zéro outil d'écriture Qonto** ; fees PSP invisibles (nettés) → « inconnu, pas nul », jamais un taux annoncé présenté comme constaté
-- Dégradation honnête sans Shopify (marge par famille seulement) ; IBAN masqués ; pagination ≤ 50 ; multi-devises par devise
+- Dégradation honnête sans Shopify (vue de trésorerie par famille seulement) ; IBAN masqués ; pagination ≤ 50 ; multi-devises par devise
 
 ---
 
