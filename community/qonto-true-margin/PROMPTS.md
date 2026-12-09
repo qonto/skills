@@ -19,7 +19,6 @@ Invoke with `/qonto-true-margin <your request>` — or just ask in plain languag
 ## Chain it
 
 - "Apply the new price for that one product — I'll validate each product separately."
-- "Now that I know the real margins, size the next restock with qonto-cash-to-stock."
 - "Reconcile the store payouts behind these numbers with qonto-shopify-bridge."
 
 > ⚠️ Prices are only changed in your store after line-by-line validation, one product at a time, and each change is re-read and confirmed before/after.
