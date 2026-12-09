@@ -9,12 +9,14 @@ thresholds published on urssaf.fr and impots.gouv.fr. The figure the user reads 
 | Activity | Rate | Training contribution (CFP) | Versement libératoire (if opted in) |
 |---|---|---|---|
 | Sales of goods, food on premises, hotel accommodation (BIC) | 12.3 % | 0.1 % traders, 0.3 % craftsmen | 1 % |
-| Commercial or craft services (BIC) | 21.2 % | 0.3 % craftsmen; other service providers 0.2 % under article L6331-48 of the Code du travail, where URSSAF's own pages list 0.1 % for traders: the rate shown in the URSSAF account wins | 1.7 % |
+| Commercial or craft services (BIC) | 21.2 % | 0.1 % traders, 0.3 % craftsmen | 1.7 % |
 | Non-regulated liberal activity under SSI (BNC) | 25.6 % in 2026 (24.6 % in 2025) | 0.2 % | 2.2 % |
 | Regulated liberal professions under CIPAV (BNC) | 23.2 % | 0.2 % | 2.2 % |
 
 - The training contribution (CFP) is declared on top of the rate on autoentrepreneur.urssaf.fr; some summaries
   present a single all-in rate. Use what the user's account shows.
+- For traders selling services, use 0.1 %, the rate URSSAF publishes for traders. Article L6331-48 of the Code du
+  travail reads 0.2 % for services, so the user's account may show 0.2 %: if it does, use that.
 - Traders and craftsmen registered with a chamber may also owe the chamber tax (taxe pour frais de chambre, CCI or
   CMA), collected with the contributions, with exemptions depending on revenue: read it in the URSSAF account. The
   skill never adds it to its subtotal.
