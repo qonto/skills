@@ -30,7 +30,8 @@ Using the Qonto MCP, prepare the amounts to type in my URSSAF declaration for th
 2. **Cash received in the period.** `list_bank_accounts`, then for each account `list_transactions` with `side: credit`, `status: ["completed"]`, `settled_at_from` and `settled_at_to` on the period, `per_page: "100"`, following `meta.next_page` until it is null. Deduplicate by transaction ID. Then the same with `side: debit` on the period, to find refunds paid back to clients (step 3). The URSSAF base is revenue **received** (date of payment), never invoiced, and **excluding VAT**: if the business is not under the VAT franchise, convert each payment to its amount excluding VAT (from the paid invoice when invoices are issued from Qonto, otherwise at the VAT rate I confirm).
 
 3. **Exclude what is not revenue.** Classify every credit and show the excluded ones in a short table so I can correct them:
-   - card refunds and merchant reversals (`operation_type: card` on the credit side);
+   - card refunds and merchant reversals: a credit with `operation_type: card` that matches an earlier card purchase from the same merchant (same `clean_counterparty_name`, or same label), settled on or before the credit and of at least the credited amount; the refunds matched to one purchase never add up to more than it. To find the purchases, make one more `list_transactions` pass with `side: debit`, `operation_type: ["card"]`, `status: ["completed"]`, from 90 days before the period to its end (all pages), since a refund often comes the month after the purchase;
+   - any other card credit is not assumed to be a refund (it may be a top-up of the account by card or money pushed to my card): put it in the to-confirm list. Payouts of card payments taken from my clients (`operation_type: card_acquirer_payout`, Tap to Pay) are revenue: handle them as platform payouts below;
    - Qonto fee refunds and cashback;
    - transfers between my own accounts: the payer IBAN (`income.counterparty_account_number`) is one of the IBANs from `list_bank_accounts`;
    - transfers from me as a person: the entrepreneur's name comes from `get_authenticated_membership` (or from my answer in step 1); incoming transfers carry the payer's name only in the `label`, so look for the last name plus the first word of the first name, ignoring case and civility (MONSIEUR, MADAME, M., MME). A match is a **candidate** personal top-up: put it in the to-confirm list, never exclude it silently;
@@ -42,7 +43,7 @@ Using the Qonto MCP, prepare the amounts to type in my URSSAF declaration for th
 
 4. **Split by activity.** One category: everything kept goes to it. Several categories: if invoices are issued from Qonto, `list_client_invoices` with `filter_status: ["paid", "unpaid"]` (all pages): match each payment to its invoice by client and amount, including part payments of invoices still unpaid, and use the item titles to assign it; a payment covering both goods and services is split by line. Otherwise ask, per payment, which category applies.
 
-5. **Contributions.** Read `references/fr-micro-rates.md`. Apply the rate of each category, plus the training contribution (CFP), plus the versement libératoire if on. Show the rates used with their source and date and the instruction to compare with the rate printed in the URSSAF account, which wins. With ACRE, say the reduced rate is shown in the URSSAF account and use it if I give it. Traders and craftsmen may also owe the chamber tax: say so, without computing it.
+5. **Contributions.** Read `references/fr-micro-rates.md`. Apply the rate of each category to the rounded amount of its box, plus the training contribution (CFP), plus the versement libératoire if on. Show the rates used with their source and date and the instruction to compare with the rate printed in the URSSAF account, which wins. With ACRE, say the reduced rate is shown in the URSSAF account and use it if I give it. Traders and craftsmen may also owe the chamber tax: say so, without computing it.
 
 6. **Thresholds.** For the calendar year to date, sum the kept revenue per category (one `list_transactions` pass from 1 January), plus the platform revenue already declared for me. Compare with the reference file, and label this watch "indicative":
    - micro-enterprise ceilings: prorated by days in the first year; with the two previous years' revenue, say whether the regime is at risk;
@@ -54,9 +55,9 @@ Using the Qonto MCP, prepare the amounts to type in my URSSAF declaration for th
 ## Output
 
 Reply in the user's language:
-1. **The amounts to type**, one line per URSSAF box: "Prestations de services BNC: 4 230 EUR". Whole euros, as the form expects. Labelled "received on Qonto" unless I confirmed all revenue is there.
+1. **The amounts to type**, one line per URSSAF box: "Prestations de services BNC: 4 230 EUR". Whole euros: sum each box to the cent, then round it once to the nearest euro, 0.50 up (rule and source in the reference file); never round payment by payment. Labelled "received on Qonto" unless I confirmed all revenue is there.
 2. **What it costs**: contributions per category, CFP, versement libératoire, and a **subtotal excluding the chamber tax**, due date.
-3. **Excluded credits** (refunds, own transfers) and the **to-confirm list** (candidate top-ups, platform payouts, possible client refunds, anything ambiguous), each with date, amount and label.
+3. **Excluded credits** (matched card refunds, own transfers) and the **to-confirm list** (candidate top-ups, platform payouts, unmatched card credits, possible client refunds, anything ambiguous), each with date, amount and label.
 4. **Thresholds**: year-to-date revenue against each threshold, percentage used, projected crossing month or "not this year", labelled indicative.
 5. One line: the declaration is filed by the user on autoentrepreneur.urssaf.fr; this is a preparation, not a filing.
 
