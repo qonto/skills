@@ -92,4 +92,4 @@ The ≤ 3-minute demo attached to the PR walks through: the dashboard margin tha
 
 ---
 
-*Submission docs: `SKILL.md` (the skill itself) · step-by-step guide: `docs/PROCEDURE.en.md` · rich docs in `docs/` (HTML & DOCX, FR/EN).*
+*Submission docs: `SKILL.md` (the skill itself) · step-by-step guide: `Doc/PROCEDURE.en.md` · rich docs in `Doc/` (HTML & DOCX, FR/EN).*

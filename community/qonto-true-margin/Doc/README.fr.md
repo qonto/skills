@@ -93,4 +93,4 @@ La démo ≤ 3 min jointe à la PR suit le storyboard : la marge dashboard qui m
 
 ---
 
-*Documentation FR (pilotage). Version jury : `README.en.md`. Livrable PR : `SKILL.md`. Procédure pas-à-pas : `docs/PROCEDURE.fr.md`. Docs riches : `docs/doc-qonto-true-margin.fr.html` · `docs/doc-qonto-true-margin.fr.docx`.*
+*Documentation FR (pilotage). Version jury : `README.en.md`. Livrable PR : `SKILL.md`. Procédure pas-à-pas : `Doc/PROCEDURE.fr.md`. Docs riches : `Doc/doc-qonto-true-margin.fr.html` · `docs/doc-qonto-true-margin.fr.docx`.*
