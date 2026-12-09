@@ -10,7 +10,7 @@
         "source": "local",
         "path": "./community/alphacor-micro-urssaf"
       },
-      "description": "Prepares a French micro-entrepreneur's URSSAF declaration from cash actually received: amounts per activity box, refunds and personal top-ups excluded, estimated contributions, deadline, and the micro-enterprise and VAT franchise thresholds with the projected crossing month. Read-only.",
+      "description": "Prepares a French micro-entrepreneur's URSSAF declaration from cash actually received: amounts per activity box, card refunds and own-account transfers excluded, possible personal top-ups, loans and client refunds listed to confirm, estimated contributions, deadline, and the micro-enterprise and VAT franchise thresholds with the projected crossing month. Read-only.",
       "policy": {
         "installation": "AVAILABLE"
       },
