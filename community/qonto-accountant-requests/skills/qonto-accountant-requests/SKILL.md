@@ -131,3 +131,5 @@ All names and amounts above are examples.
    each one comes from in Qonto.
 3. The list of items still to provide, each with the next action and who does
    it (the user, a supplier, the accountant to clarify).
+4. One line reminding the user to check the sender's address before they send
+   bank statements or invoices.
