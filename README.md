@@ -146,6 +146,7 @@ project. Needs Node.js 22.20 or later.
 
 ## Contribute
 
-Open a pull request that adds `community/<plugin-name>/`. The pull request template lists what the format check
-expects. Everything in a pull request is public, the Qonto team reviews every plugin before it merges, and
-contributions are published under the [MIT License](LICENSE).
+Ask your AI agent to prepare your skill using the [contributor guide](.github/CONTRIBUTING.md).
+With the files ready, [submit a skill](https://github.com/qonto/skills/issues/new?template=submit-skill.yml) or open a pull request adding `community/<plugin-name>/`.
+
+Your files become public when you submit them. Qonto reviews every skill before it joins the marketplace. Contributions are published under the [MIT License](LICENSE).

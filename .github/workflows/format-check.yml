@@ -103,6 +103,7 @@ jobs:
           python3 .github/format-check/test_format_check.py
           python3 .github/format-check/test_prepare_checkout.py
           python3 .github/scripts/test_marketplace.py
+          python3 .github/skill-from-issue/test_skill_from_issue.py
 
       - name: Upload the report for the comment workflow
         if: always()
