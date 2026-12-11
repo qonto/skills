@@ -1,6 +1,6 @@
-# Regenerates the marketplace manifests and the README table from the plugin directories after every merge to
-# main, validates the result, and proposes it in a pull request, since the main ruleset refuses a direct push.
-# Contributors never edit .claude-plugin/marketplace.json, .agents/plugins/marketplace.json or the table in README.md.
+# Regenerates the marketplace manifests from the plugin directories after every merge to main, validates the
+# result, and proposes it in a pull request, since the main ruleset refuses a direct push.
+# Contributors never edit .claude-plugin/marketplace.json or .agents/plugins/marketplace.json.
 name: marketplace
 
 on:
@@ -37,7 +37,7 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Rebuild the manifests and the README table
+      - name: Rebuild the manifests
         run: python3 .github/scripts/marketplace.py
 
       - name: Validate them with the plugin validator (pinned)
@@ -57,7 +57,7 @@ jobs:
         # A pull request opened with GITHUB_TOKEN starts no pull_request run, so dispatch the trusted main workflow.
         # A maintainer approves and merges; the next merge to main rebuilds the branch from scratch.
         run: |
-          files=(.claude-plugin/marketplace.json .agents/plugins/marketplace.json README.md)
+          files=(.claude-plugin/marketplace.json .agents/plugins/marketplace.json)
           pr=$(gh pr list --head "$BRANCH" --base main --state open --json number --jq '.[0].number // empty')
           if git diff --quiet -- "${files[@]}"; then
             echo "manifests already up to date"
