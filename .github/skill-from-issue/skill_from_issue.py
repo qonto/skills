@@ -6,7 +6,7 @@ and in the job that commits it. It only parses text; nothing from the issue is e
 
     python3 .github/skill-from-issue/skill_from_issue.py build --event "$GITHUB_EVENT_PATH" \
         --meta meta.json --problems problems.md [--pr-body body.md]
-    python3 .github/skill-from-issue/skill_from_issue.py fix-comment --report format-check.md
+    python3 .github/skill-from-issue/skill_from_issue.py fix-comment --report format-check.json
 """
 from __future__ import annotations
 
@@ -29,13 +29,17 @@ MAX_NAME = 64
 MAX_FILES = 100
 MAX_PATH = 200
 MAX_DEPTH = 8
-MIN_CONFIRMATIONS = 4
+CONFIRMATIONS = (
+    "Nothing private is in these files: no passwords, API keys or tokens, no real IBANs, account, card or transaction data, no names of customers, clients or colleagues, no internal links or identifiers. Every example is made up.",
+    "I understand the Qonto team reviews every skill before publishing it, and may ask for changes or decline it.",
+    "I agree that my contribution may be published under the MIT License, which lets anyone use, change and share it.",
+    "I wrote it or am entitled to license it this way, and it contains nothing owned by someone else.",
+)
 GUIDE = "https://github.com/qonto/skills/blob/main/.github/CONTRIBUTING.md"
 
 
 class Problem(Exception):
-    """Something the contributor can fix. The message is posted on the issue as Markdown, so anything taken from the
-    issue goes through esc() before it is put in one."""
+    """A submission problem that the contributor can fix."""
 
 
 @dataclass
@@ -45,10 +49,6 @@ class Submission:
     login: str
     user_id: int
     files: list[tuple[str, str]]
-
-
-def esc(s: str) -> str:
-    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("`", "'")
 
 
 def lines_of(text: str) -> list[str]:
@@ -82,16 +82,17 @@ def plugin_name(value: str) -> str:
 
 
 def require_confirmations(section: str) -> None:
-    boxes = [line.strip() for line in lines_of(section) if line.strip().startswith("- [")]
-    if len(boxes) < MIN_CONFIRMATIONS or any(not b.lower().startswith("- [x]") for b in boxes):
-        raise Problem("Every box under **Before publishing** must be ticked, and only if it is true for you.")
+    boxes = [line.strip().replace("- [X] ", "- [x] ", 1) for line in lines_of(section) if line.strip()]
+    if boxes != [f"- [x] {statement}" for statement in CONFIRMATIONS]:
+        raise Problem("Restore the four original statements under **Before publishing** in the issue description "
+                      "and tick each one only if it is true for you.")
 
 
-def checked_path(path: str) -> str:
+def checked_path(path: str, position: int) -> str:
     segments = path.split("/")
     if (not path or len(path) > MAX_PATH or len(segments) > MAX_DEPTH
             or any(s in ("", ".", "..") or not SEGMENT_RE.fullmatch(s) for s in segments)):
-        raise Problem(f"'{esc(path[:80])}' is not a valid file path. Use letters, numbers, `.`, `-` and `_`, folders "
+        raise Problem(f"File {position} has an invalid path. Use letters, numbers, `.`, `-` and `_`, folders "
                       "separated by `/`, and a path inside your plugin folder such as `skills/<skill-name>/SKILL.md`.")
     return path
 
@@ -119,12 +120,16 @@ def files_from_block(text: str, plugin: str) -> list[tuple[str, str]]:
     prefix = f"{CONTRIB_ROOT}/{plugin}/"
     files: list[tuple[str, str]] = []
     seen: set[str] = set()
-    for path, content in raw:
-        path = checked_path(path.removeprefix(prefix))
+    for position, (path, content) in enumerate(raw, 1):
+        path = checked_path(path.removeprefix(prefix), position)
         if path in seen:
             raise Problem(f"`{path}` appears twice. Send each file once.")
         seen.add(path)
         files.append((path, "\n".join(content).strip("\n") + "\n"))
+    for path, _ in files:
+        for parent in Path(path).parents:
+            if parent.as_posix() in seen:
+                raise Problem(f"`{parent}` is a file and also a folder for `{path}`. Rename one of them.")
     return files
 
 
@@ -164,7 +169,7 @@ def write(sub: Submission, root: Path) -> None:
 def fix_comment(message: str) -> str:
     return "\n".join([
         MARK,
-        "### This submission needs a fix before it becomes a pull request\n",
+        "### Your submission needs a correction\n",
         message + "\n",
         "Paste this whole comment to the AI agent that prepared your skill. It gives you a corrected block, every file "
         f"again: post it as a new comment on this issue and the check runs again. The agent's steps are in the "
@@ -172,15 +177,13 @@ def fix_comment(message: str) -> str:
     ])
 
 
-def report_comment(report: str) -> str:
-    return "\n".join([
-        MARK,
-        "### This submission needs a fix before it becomes a pull request\n",
-        "Paste this whole comment to the AI agent that prepared your skill. It gives you a corrected block, every file "
-        "again: post it as a new comment on this issue and the check runs again.\n",
-        report.removeprefix("<!-- format-check -->").strip()
-        .replace("Fix them, push, and the check reruns.", "Fix them in the corrected block."),
-    ])
+def report_comment(report: dict) -> str:
+    problems = []
+    for finding in report["findings"]:
+        if finding["level"] == "fail":
+            details = "\n".join(filter(None, (finding["file"], finding["message"], finding["fix"])))
+            problems.append("\n".join("    " + line for line in lines_of(details)))
+    return fix_comment("\n\n".join(problems))
 
 
 def pr_body(sub: Submission) -> str:
@@ -207,7 +210,7 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
 
     if args.command == "fix-comment":
-        print(report_comment(Path(args.report).read_text(encoding="utf-8")))
+        print(report_comment(json.loads(Path(args.report).read_text(encoding="utf-8"))))
         return 0
     try:
         sub = submission(json.loads(Path(args.event).read_text(encoding="utf-8")))

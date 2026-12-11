@@ -84,7 +84,7 @@ jobs:
           set +e
           # The checker and `claude plugin validate` parse contributor files; keep the step's file-command paths out of reach.
           env -u GITHUB_OUTPUT -u GITHUB_ENV -u GITHUB_PATH python3 .github/format-check/format_check.py \
-            --base origin/main --head HEAD --markdown format-check.md
+            --base origin/main --head HEAD --json format-check.json
           code=$?
           if [ "$code" = 0 ]; then echo "passed=true" >> "$GITHUB_OUTPUT"; else echo "passed=false" >> "$GITHUB_OUTPUT"; fi
 
@@ -94,7 +94,7 @@ jobs:
           name: skill-from-issue
           path: |
             problems.md
-            format-check.md
+            format-check.json
           if-no-files-found: error
           retention-days: 7
 
@@ -135,7 +135,7 @@ jobs:
             cp "$RUNNER_TEMP/check/problems.md" "$RUNNER_TEMP/comment.md"
           else
             python3 .github/skill-from-issue/skill_from_issue.py fix-comment \
-              --report "$RUNNER_TEMP/check/format-check.md" > "$RUNNER_TEMP/comment.md"
+              --report "$RUNNER_TEMP/check/format-check.json" > "$RUNNER_TEMP/comment.md"
           fi
           gh issue comment "$ISSUE" --body-file "$RUNNER_TEMP/comment.md"
 
@@ -155,13 +155,19 @@ jobs:
           git add "community/$plugin"
           git commit --quiet -m "Add $plugin from #$ISSUE" -m "Co-authored-by: $login <$id+$login@users.noreply.github.com>"
           git push --force origin "$branch"
-          pr=$(gh pr list --head "$branch" --base main --state open --json number --jq '.[0].number // empty')
+          pr=$(gh api --method GET "repos/$GITHUB_REPOSITORY/pulls" -f state=open -f base=main \
+            -f head="$GITHUB_REPOSITORY_OWNER:$branch" --jq '.[0].number // empty')
           if [ -z "$pr" ]; then
             url=$(gh pr create --base main --head "$branch" --title "Add $plugin (from #$ISSUE)" \
               --body-file "$RUNNER_TEMP/pr-body.md")
             pr=${url##*/}
-            gh issue comment "$ISSUE" --body "Your skill is now pull request #$pr. The Qonto team reviews it there, and GitHub emails you when someone answers."
+            message="Your skill is ready for Qonto review in #$pr. Follow that pull request for questions and feedback."
           else
-            gh issue comment "$ISSUE" --body "Pull request #$pr now has your corrected files."
+            message="Pull request #$pr now has your corrected files."
           fi
+          gh api "repos/$GITHUB_REPOSITORY/pulls/$pr" | jq -e \
+            --arg repo "$GITHUB_REPOSITORY" --arg branch "$branch" --arg sha "$(git rev-parse HEAD)" \
+            '.state == "open" and .base.ref == "main" and .head.repo.full_name == $repo and
+             .head.ref == $branch and .head.sha == $sha' >/dev/null
           gh workflow run format-check.yml --ref main -f pr="$pr"
+          gh issue comment "$ISSUE" --body "$message"

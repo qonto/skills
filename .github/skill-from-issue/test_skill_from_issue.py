@@ -5,6 +5,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import yaml
+
 
 HERE = Path(__file__).parent
 SPEC = importlib.util.spec_from_file_location("skill_from_issue", HERE / "skill_from_issue.py")
@@ -13,7 +15,9 @@ sys.modules[SPEC.name] = sfi
 SPEC.loader.exec_module(sfi)
 
 EXAMPLE = HERE.parents[1] / "community" / "qonto-accountant-requests"
-TICKED = "\n".join(f"- [X] Statement {i}" for i in range(4))
+TEMPLATE = yaml.safe_load((HERE.parent / "ISSUE_TEMPLATE" / "submit-skill.yml").read_text())
+OPTIONS = next(field for field in TEMPLATE["body"] if field.get("id") == "confirmations")["attributes"]["options"]
+TICKED = "\n".join(f"- [X] {option['label']}" for option in OPTIONS)
 AUTHOR = {"login": "ada-l", "id": 4242}
 
 
@@ -58,9 +62,14 @@ class FormTests(unittest.TestCase):
         self.assertEqual(sub.files[0][0], ".claude-plugin/plugin.json")
 
     def test_unticked_box_is_refused(self):
-        boxes = TICKED.replace("- [X] Statement 2", "- [ ] Statement 2")
+        boxes = TICKED.replace("- [X]", "- [ ]", 1)
         with self.assertRaises(sfi.Problem):
             sfi.submission(event(form(files=BLOCK, boxes=boxes)))
+
+    def test_changed_confirmation_is_refused(self):
+        for boxes in (TICKED.replace(OPTIONS[-1]["label"], "I read this"), TICKED + "\n" + TICKED):
+            with self.subTest(boxes=boxes), self.assertRaises(sfi.Problem):
+                sfi.submission(event(form(files=BLOCK, boxes=boxes)))
 
     def test_missing_section_is_refused(self):
         with self.assertRaises(sfi.Problem):
@@ -90,6 +99,12 @@ class PathTests(unittest.TestCase):
     def test_duplicate_paths_are_refused(self):
         with self.assertRaises(sfi.Problem):
             sfi.files_from_block("=== a.md\none\n=== a.md\ntwo\n", "p")
+
+    def test_file_cannot_also_be_a_directory(self):
+        for paths in (["docs", "docs/sub/page.md"], ["docs/sub/page.md", "docs"]):
+            block = "\n".join(f"=== {path}\ncontent" for path in paths)
+            with self.subTest(paths=paths), self.assertRaisesRegex(sfi.Problem, "a file and also a folder"):
+                sfi.files_from_block(block, "p")
 
     def test_too_many_files_are_refused(self):
         block = "".join(f"=== f{i}.md\nx\n" for i in range(sfi.MAX_FILES + 1))
@@ -150,19 +165,21 @@ class WriteTests(unittest.TestCase):
 
 
 class MessageTests(unittest.TestCase):
-    def test_paths_from_the_issue_are_escaped_in_the_comment(self):
+    def test_invalid_path_is_identified_without_echoing_it(self):
         with self.assertRaises(sfi.Problem) as refused:
-            sfi.files_from_block("=== <script>alert(1)</script>`x`\ncontent\n", "p")
+            sfi.files_from_block("=== fine.md\nOK\n=== [example](https://example.com)/@someone\ncontent\n", "p")
         comment = sfi.fix_comment(str(refused.exception))
         self.assertTrue(comment.startswith(sfi.MARK))
-        self.assertNotIn("<script>", comment)
-        self.assertNotIn("`x`", comment)
+        self.assertIn("File 2", comment)
+        self.assertNotIn("example.com", comment)
+        self.assertNotIn("@someone", comment)
 
     def test_format_check_report_asks_for_a_block_not_a_push(self):
-        report = "<!-- format-check -->\n### Format check failed (1 to fix)\nThese are shape rules, not a judgement on the skill. Fix them, push, and the check reruns.\n"
+        report = {"findings": [{"level": "fail", "file": "notes.md", "message": "[link](https://example.com)",
+                                "fix": "Use a title"}]}
         comment = sfi.report_comment(report)
-        self.assertTrue(comment.startswith(sfi.MARK))
-        self.assertNotIn("<!-- format-check -->", comment)
+        self.assertIn("\n    notes.md\n    [link](https://example.com)\n    Use a title", comment)
+        self.assertIn("new comment on this issue", comment)
         self.assertNotIn("push", comment)
 
     def test_pr_body_credits_the_author_and_links_the_issue(self):

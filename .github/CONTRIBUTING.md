@@ -12,7 +12,7 @@ You need a free GitHub account. Your agent asks before it installs or publishes 
 
 ## Do it yourself
 
-Fork the repository, add `community/<plugin-name>/`, run `python3 .github/format-check/format_check.py --base origin/main`, and open a pull request. The pull request template lists what the format check expects.
+Fork the repository, commit `community/<plugin-name>/` locally, run `python3 .github/format-check/format_check.py --base origin/main`, and open a pull request. The pull request template lists what the format check expects.
 
 ## Instructions for AI agents
 
@@ -50,9 +50,9 @@ You are helping a person who may not be technical publish a skill. It is their c
 5. Keep their email private: read `gh api user --jq '.id, .login'`, then in the clone set `git config user.email "<id>+<login>@users.noreply.github.com"` and `git config user.name "<author>"`.
 6. Create a branch: `git switch -c add-<plugin-name>`.
 7. Build the plugin (see Plugin layout).
-8. Run the format check from a virtual environment outside the clone: `python3 -m venv ~/.qonto-skills-check`, then `~/.qonto-skills-check/bin/pip install pyyaml==6.0.2`, then `~/.qonto-skills-check/bin/python .github/format-check/format_check.py --base origin/main`. Fix every failure and run it again until it passes. Explain any warning.
-9. Go through Before publishing with them.
-10. Commit only their folder: `git add community/<plugin-name>`, then `git commit -m "Add <plugin-name>"`.
+8. Go through Before publishing with them.
+9. Commit only their folder locally with `git add community/<plugin-name>` and `git commit -m "Add <plugin-name>"`.
+10. Run the format check from a virtual environment outside the clone: `python3 -m venv ~/.qonto-skills-check`, then `~/.qonto-skills-check/bin/pip install pyyaml==6.0.2`, then `~/.qonto-skills-check/bin/python .github/format-check/format_check.py --base origin/main`. After each fix, commit the corrected files locally and rerun the check. Confirm the report lists their plugin and passes before pushing. Explain any warning.
 11. Ask: "Ready to publish? Everything becomes public." On a yes, run `git push -u origin HEAD`, then `gh pr create --repo qonto/skills --base main --title "Add <plugin-name>: <title>" --body-file <file>`. The file is `.github/PULL_REQUEST_TEMPLATE.md` filled in, with only the boxes they confirmed ticked.
 12. Give them the pull request link. If they have a screen recording, tell them to open the link, edit the description and drag the video in.
 13. Wait for the format check (`gh pr checks --watch`) and read its comment (`gh pr view --comments`). Explain it in plain words, fix, commit and push again.
@@ -91,4 +91,4 @@ Search the files yourself for anything that looks like the first four, and show 
 
 ### After the pull request opens
 
-Two checks run. `format check` is public and comments on the pull request. `qonto/verified` is Qonto's review; while it says nothing is needed on their side, nothing is. Reviewers ask questions on the pull request, and GitHub emails the person. To answer on Path A, come back to this guide, change the same branch and push again. On Path B, post a corrected block on the issue.
+Two checks run. `format check` is public and comments on the pull request. `qonto/verified` is Qonto's review; while it says nothing is needed on their side, nothing is. Reviewers ask questions on the pull request, and the person can follow the conversation there. To answer on Path A, come back to this guide, change the same branch and push again. On Path B, post a corrected block on the issue.
