@@ -20,6 +20,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
@@ -946,8 +947,10 @@ def check_manifest(rep: Report):
     try:
         mpath.parent.mkdir(exist_ok=True)
         mpath.write_text(rendered, encoding="utf-8")
-        out = subprocess.run([exe, "plugin", "validate", ".", "--strict", "--json"], cwd=ROOT, text=True,
-                             capture_output=True, timeout=120)
+        # Claude Code loads `.claude/`, `.mcp.json` and CLAUDE.md from its working directory: run it from an empty one.
+        with tempfile.TemporaryDirectory() as cwd:
+            out = subprocess.run([exe, "plugin", "validate", str(ROOT), "--strict", "--json"], cwd=cwd, text=True,
+                                 capture_output=True, timeout=120)
         data = json.loads(out.stdout or "{}")
     except (subprocess.TimeoutExpired, json.JSONDecodeError) as e:
         rep.add("warn", "manifest", f"`claude plugin validate` did not return a report ({e.__class__.__name__}).")
