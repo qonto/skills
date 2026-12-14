@@ -1,0 +1,39 @@
+name: Submit a skill
+description: Publish a skill your AI agent prepared, without forking. A Qonto workflow opens the pull request for you.
+title: "Add "
+labels: ["skill submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Your AI agent prepared what goes below by following the [contributor guide](https://github.com/qonto/skills/blob/main/.github/CONTRIBUTING.md). This issue is public, and so is everything in it. Within a few minutes a Qonto workflow answers here, with a link to your pull request or with what to fix.
+  - type: input
+    id: plugin-name
+    attributes:
+      label: Plugin name
+      description: Lowercase letters, numbers and hyphens. Your agent gives it to you.
+      placeholder: chase-overdue-invoices
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: Skill files
+      description: Paste the whole block your agent gave you. Each file starts with a line `=== <path>`.
+      render: text
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Before publishing
+      description: Tick each box only if it is true for you. Your agent must not tick them for you.
+      options:
+        - label: "Nothing private is in these files: no passwords, API keys or tokens, no real IBANs, account, card or transaction data, no names of customers, clients or colleagues, no internal links or identifiers. Every example is made up."
+          required: true
+        - label: I understand the Qonto team reviews every skill before publishing it, and may ask for changes or decline it.
+          required: true
+        - label: I agree that my contribution may be published under the MIT License, which lets anyone use, change and share it.
+          required: true
+        - label: I wrote it or am entitled to license it this way, and it contains nothing owned by someone else.
+          required: true
