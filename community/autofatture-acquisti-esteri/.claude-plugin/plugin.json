@@ -1,0 +1,12 @@
+{
+  "name": "autofatture-acquisti-esteri",
+  "displayName": "Foreign purchases needing a self-invoice (Italy)",
+  "version": "0.1.0",
+  "description": "For Italian businesses on Qonto: finds purchases from foreign suppliers that still need an Italian self-invoice (autofattura or integrazione, document types TD17, TD18, TD19), skips those already done, and prepares the data sheet for each one with a proposed document type and the date by which to send it. It does not create or send any document. Read-only.",
+  "author": {
+    "name": "C&B Accounting & Consulting",
+    "url": "https://cbstudiocommerciale.com"
+  },
+  "license": "MIT",
+  "keywords": ["italy", "autofattura", "reverse-charge", "td17", "foreign-suppliers", "sdi", "e-invoicing"]
+}
