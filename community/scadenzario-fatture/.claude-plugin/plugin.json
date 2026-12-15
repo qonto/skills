@@ -1,0 +1,12 @@
+{
+  "name": "scadenzario-fatture",
+  "displayName": "Invoices to issue, collect and pay (Italy)",
+  "version": "0.1.0",
+  "description": "Puts issued and received invoices from Qonto into one schedule for Italian businesses: drafts and recurring clients still to invoice, receivables grouped by days overdue, payables by due date, and items to fix such as SdI rejections or documents with missing data. Handles withholding tax and credit notes. Read-only.",
+  "author": {
+    "name": "C&B Accounting & Consulting",
+    "url": "https://cbstudiocommerciale.com"
+  },
+  "license": "MIT",
+  "keywords": ["italy", "invoices", "receivables", "payables", "sdi", "e-invoicing", "overdue"]
+}
