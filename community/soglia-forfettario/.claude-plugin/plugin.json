@@ -1,0 +1,12 @@
+{
+  "name": "soglia-forfettario",
+  "displayName": "Flat-rate regime threshold watch (Italy)",
+  "version": "0.1.0",
+  "description": "For Italian sole traders and freelancers in the regime forfettario: adds up the money actually collected in the year on Qonto, shows the distance from the 85,000 and 100,000 euro limits, projects the month in which each would be crossed, and lists the credits to confirm before counting them. Optional tax estimate from figures the user provides. Read-only.",
+  "author": {
+    "name": "C&B Accounting & Consulting",
+    "url": "https://cbstudiocommerciale.com"
+  },
+  "license": "MIT",
+  "keywords": ["italy", "forfettario", "flat-rate", "freelancer", "threshold", "partita-iva", "cash-basis"]
+}
