@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cruscotto fatture</title>
+<style>
+:root{--fondo:#f4f5f8;--carta:#fff;--riga:#e3e6ee;--testo:#161a26;--tenue:#5d667a;--blu:#0a2d76;--su-blu:#fff;--ok:#17794a;--ok-f:#e2f4ea;--att:#9a6200;--att-f:#fdf0d5;--ko:#b3261e;--ko-f:#fbe6e4;--neutro-f:#eceef3}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--fondo:#10131b;--carta:#191d28;--riga:#2b3142;--testo:#e9ecf4;--tenue:#9aa3b8;--blu:#8fb0ff;--su-blu:#0d1220;--ok:#62d19a;--ok-f:#143424;--att:#f0b955;--att-f:#3a2c0c;--ko:#ff8a80;--ko-f:#40181a;--neutro-f:#252b3a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--testo);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.pagina{max-width:1180px;margin:0 auto;padding:16px 16px 56px;display:flex;flex-direction:column;gap:14px}
+h1{font-size:24px;margin:0}
+.sotto{color:var(--tenue);font-size:13px}
+.barra{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{font:inherit;color:inherit;border:1px solid var(--riga);background:var(--carta);border-radius:999px;padding:6px 12px;cursor:pointer;font-size:13.5px}
+.chip[aria-pressed="true"]{background:var(--blu);color:var(--su-blu);border-color:var(--blu)}
+.campo{font:inherit;color:inherit;border:1px solid var(--riga);background:var(--carta);border-radius:8px;padding:7px 10px}
+:focus-visible{outline:2px solid var(--blu);outline-offset:2px}
+.numeri{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px}
+.numero{background:var(--carta);border:1px solid var(--riga);border-radius:12px;padding:11px 13px;display:flex;flex-direction:column;gap:2px}
+.numero .e{color:var(--tenue);font-size:12.5px}
+.numero .v{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.numero .n{color:var(--tenue);font-size:12px;overflow-wrap:anywhere}
+.numero.allarme .v{color:var(--ko)}
+.elenco{background:var(--carta);border:1px solid var(--riga);border-radius:12px;overflow:hidden}
+.riga{display:grid;grid-template-columns:120px 92px minmax(0,1.3fr) minmax(0,1.6fr) 104px 104px 130px;gap:10px;padding:10px 14px;border-top:1px solid var(--riga);align-items:center}
+.riga.testa{border-top:0;color:var(--tenue);font-size:12.5px;background:var(--fondo)}
+.riga span{overflow-wrap:anywhere}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.forte{font-weight:600}
+.desc{color:var(--tenue)}
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.pill.grigia{background:var(--neutro-f);color:var(--tenue)}.pill.gialla{background:var(--att-f);color:var(--att)}.pill.rossa{background:var(--ko-f);color:var(--ko)}.pill.verde{background:var(--ok-f);color:var(--ok)}
+.nota{display:block;font-size:11.5px;color:var(--tenue)}
+.vuoto{padding:22px 14px;color:var(--tenue)}
+@media (max-width:820px){.riga.testa{display:none}.riga{grid-template-columns:1fr auto;gap:4px 10px}.c3,.c4{grid-column:1/-1}.c5{display:none}}
+</style>
+</head>
+<body>
+<div class="pagina">
+  <div>
+    <h1 id="titolo">Cruscotto fatture</h1>
+    <div class="sotto" id="generato"></div>
+  </div>
+  <div class="barra" id="viste" role="group" aria-label="Vista"></div>
+  <div class="barra">
+    <label class="sotto">Anno <select class="campo" id="anno" aria-label="Anno"></select></label>
+    <span class="barra" id="mesi" role="group" aria-label="Mese"></span>
+  </div>
+  <section class="numeri" id="numeri" aria-label="Numeri del periodo"></section>
+  <div class="barra">
+    <span class="barra" id="stati" role="group" aria-label="Stato"></span>
+    <input class="campo" id="cerca" type="search" placeholder="Cerca nome, numero o descrizione" aria-label="Cerca">
+  </div>
+  <section class="elenco" id="elenco" aria-label="Elenco"></section>
+  <div class="sotto">Fotografia dei dati al momento indicato in alto: per aggiornarla va rigenerata. I valori IVA considerano solo i documenti presenti nel conto e non sostituiscono la liquidazione IVA.</div>
+</div>
+
+<!-- The agent replaces only the JSON inside this element. Write every "<" inside the JSON as <. -->
+<script id="dati" type="application/json">{"generato":"","azienda":"","emesse":[],"ricevute":[]}</script>
+
+<script>
+"use strict";
+var D = { generato: "", azienda: "", emesse: [], ricevute: [] };
+try { D = JSON.parse(document.getElementById("dati").textContent); } catch (e) {}
+var S = { vista: "emesse", anno: 0, mese: 0, stato: "tutte", cerca: "" };
+var MESI = ["Tutto l'anno", "Gennaio", "Febbraio", "Marzo", "Aprile", "Maggio", "Giugno", "Luglio", "Agosto", "Settembre", "Ottobre", "Novembre", "Dicembre"];
+function $(id) { return document.getElementById(id); }
+function el(tag, cls, testo) { var n = document.createElement(tag); if (cls) n.className = cls; if (testo != null) n.textContent = testo; return n; }
+function n(x) { var v = parseFloat(x); return isFinite(v) ? v : 0; }
+function euro(x) { return x.toLocaleString("it-IT", { style: "currency", currency: "EUR" }); }
+function dataIT(s) { return s ? s.slice(8, 10) + "/" + s.slice(5, 7) + "/" + s.slice(0, 4) : ""; }
+function oggi() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function giorniFa(g) { return new Date(Date.now() - g * 86400000).toISOString().slice(0, 10); }
+function dataDi(f) { return String(f.data || f.caricata_il || "").slice(0, 10); }
+function nelPeriodo(f) { var d = dataDi(f); if (d.slice(0, 4) !== String(S.anno)) return false; return S.mese === 0 || d.slice(5, 7) === String(S.mese).padStart(2, "0"); }
+
+/* fatture emesse */
+function statoE(f) {
+  if (f.stato === "draft") return ["grigia", "Bozza", "bozza"];
+  if (f.stato === "paid") return ["verde", "Pagata", "pagata"];
+  if (f.stato === "canceled") return ["grigia", "Annullata", "altro"];
+  if (f.scadenza && f.scadenza < oggi()) return ["rossa", "Scaduta", "scaduta"];
+  return ["gialla", "Da incassare", "aperta"];
+}
+var SDI = { pending: "SdI: in attesa", submitted: "SdI: inviata", approved: "SdI: accettata", declined: "SdI: scartata", not_delivered: "SdI: non recapitata", submission_failed: "SdI: invio fallito" };
+function sdiFerma(f) {
+  if (f.stato === "draft" || f.stato === "canceled") return false;
+  if (["declined", "not_delivered", "submission_failed"].indexOf(f.sdi) >= 0) return true;
+  return f.sdi === "pending" && f.emessa_il && String(f.emessa_il).slice(0, 10) < giorniFa(5);
+}
+
+/* fatture ricevute */
+var STATI_R = { to_review: ["gialla", "Da controllare"], to_approve: ["gialla", "Da approvare"], awaiting_payment: ["gialla", "Da pagare"], to_pay: ["gialla", "Da pagare"], pending: ["gialla", "In pagamento"], scheduled: ["gialla", "Programmata"], paid: ["verde", "Pagata"], archived: ["grigia", "Archiviata"], rejected: ["grigia", "Rifiutata"], discarded: ["grigia", "Scartata"] };
+function validaR(f) { return f.stato !== "rejected" && f.stato !== "discarded" && (!f.categoria || f.categoria === "INVOICE") && f.totale != null; }
+function daPagareR(f) { return validaR(f) && (["to_approve", "awaiting_payment", "to_pay", "pending", "scheduled"].indexOf(f.stato) >= 0 || (f.stato === "to_review" && n(f.residuo) > 0)); }
+function segno(f) { return f.nota_di_credito ? -1 : 1; }
+
+function chip(dove, chiave, valore, testo) {
+  var b = el("button", "chip", testo); b.type = "button"; b.setAttribute("aria-pressed", String(S[chiave] === valore));
+  b.addEventListener("click", function () { S[chiave] = valore; if (chiave === "vista") S.stato = "tutte"; disegna(); });
+  dove.appendChild(b);
+}
+function riquadri(dati) {
+  var box = $("numeri"); box.replaceChildren();
+  dati.forEach(function (r) { var c = el("div", "numero" + (r[3] ? " allarme" : "")); c.appendChild(el("span", "e", r[0])); c.appendChild(el("span", "v", r[1])); c.appendChild(el("span", "n", r[2])); box.appendChild(c); });
+}
+function somma(lista, fn) { return lista.reduce(function (s, f) { return s + fn(f); }, 0); }
+
+function disegnaEmesse() {
+  var periodo = D.emesse.filter(nelPeriodo).filter(function (f) { return f.stato !== "draft" && f.stato !== "canceled"; });
+  var aperte = D.emesse.filter(function (f) { return f.stato === "unpaid"; });
+  var scadute = aperte.filter(function (f) { return f.scadenza && f.scadenza < oggi(); });
+  var bozze = D.emesse.filter(function (f) { return f.stato === "draft"; });
+  var ferme = D.emesse.filter(sdiFerma);
+  riquadri([
+    ["Fatturato (imponibile)", euro(somma(periodo, function (f) { return n(f.imponibile); })), periodo.length + " fatture emesse nel periodo", false],
+    ["IVA delle fatture", euro(somma(periodo, function (f) { return n(f.iva); })), "nel periodo scelto", false],
+    ["Incassato", euro(somma(periodo.filter(function (f) { return f.stato === "paid"; }), function (f) { return n(f.totale); })), "fatture del periodo già pagate", false],
+    ["Da incassare", euro(somma(aperte, function (f) { return n(f.totale); })), aperte.length + " fatture aperte in tutto", false],
+    ["Scadute", euro(somma(scadute, function (f) { return n(f.totale); })), scadute.length + " oltre la scadenza", scadute.length > 0],
+    ["Bozze", String(bozze.length), "ancora da emettere", false],
+    ["Ferme o scartate allo SdI", String(ferme.length), ferme.length ? ferme.map(function (f) { return f.numero; }).slice(0, 6).join(", ") : "nessuna", ferme.length > 0]
+  ]);
+  var st = $("stati"); st.replaceChildren();
+  [["tutte", "Tutte"], ["bozza", "Bozze"], ["aperta", "Da incassare"], ["scaduta", "Scadute"], ["pagata", "Pagate"]].forEach(function (c) { chip(st, "stato", c[0], c[1]); });
+  var q = S.cerca.trim().toLowerCase();
+  var lista = D.emesse.filter(nelPeriodo).filter(function (f) {
+    if (S.stato !== "tutte" && statoE(f)[2] !== S.stato) return false;
+    return !q || [f.numero, f.cliente, f.descrizione].join(" ").toLowerCase().indexOf(q) >= 0;
+  }).sort(function (a, b) { return dataDi(b).localeCompare(dataDi(a)) || String(b.numero || "").localeCompare(String(a.numero || "")); });
+  elenco(["Numero", "Data", "Cliente", "Descrizione", "Imponibile", "Da pagare", "Stato"], lista, function (f) {
+    var s = statoE(f), note = [];
+    if (f.sdi && SDI[f.sdi]) note.push(SDI[f.sdi]);
+    if (f.stato === "unpaid" && f.scadenza) note.push("Scade il " + dataIT(f.scadenza));
+    return [f.stato === "draft" ? "Bozza" : (f.numero || ""), dataIT(dataDi(f)), f.cliente || "", f.descrizione || "", euro(n(f.imponibile)), euro(n(f.totale)), s, note];
+  });
+}
+function disegnaRicevute(altri) {
+  var periodo = D.ricevute.filter(nelPeriodo).filter(validaR);
+  var aperte = D.ricevute.filter(daPagareR);
+  var daControllare = D.ricevute.filter(function (f) { return validaR(f) && f.stato === "to_review"; });
+  var ivaVendite = somma(D.emesse.filter(nelPeriodo).filter(function (f) { return f.stato !== "draft" && f.stato !== "canceled"; }), function (f) { return n(f.iva); });
+  var ivaAcquisti = somma(periodo, function (f) { return segno(f) * n(f.iva); });
+  riquadri([
+    ["Acquisti (imponibile)", euro(somma(periodo, function (f) { return segno(f) * n(f.imponibile); })), periodo.length + " fatture nel periodo", false],
+    ["IVA sugli acquisti", euro(ivaAcquisti), "come risulta dai documenti", false],
+    ["IVA vendite meno IVA acquisti", euro(ivaVendite - ivaAcquisti), "solo documenti presenti nel conto", false],
+    ["Pagato", euro(somma(periodo.filter(function (f) { return f.stato === "paid"; }), function (f) { return segno(f) * n(f.totale); })), "fatture del periodo già pagate", false],
+    ["Da pagare", euro(somma(aperte, function (f) { return n(f.residuo); })), aperte.length + " fatture aperte in tutto", false],
+    ["Da controllare", String(daControllare.length), "dati da confermare", daControllare.length > 0]
+  ]);
+  var st = $("stati"); st.replaceChildren();
+  if (!altri) [["tutte", "Tutte"], ["controllare", "Da controllare"], ["dapagare", "Da pagare"], ["pagata", "Pagate"]].forEach(function (c) { chip(st, "stato", c[0], c[1]); });
+  var q = S.cerca.trim().toLowerCase();
+  var lista = D.ricevute.filter(nelPeriodo).filter(function (f) {
+    if (altri) { if (validaR(f)) return false; }
+    else {
+      if (!validaR(f)) return false;
+      if (S.stato === "dapagare" && !daPagareR(f)) return false;
+      if (S.stato === "controllare" && f.stato !== "to_review") return false;
+      if (S.stato === "pagata" && f.stato !== "paid") return false;
+    }
+    return !q || [f.numero, f.fornitore, f.descrizione].join(" ").toLowerCase().indexOf(q) >= 0;
+  }).sort(function (a, b) { return dataDi(b).localeCompare(dataDi(a)); });
+  elenco(["Numero", "Data", "Fornitore", "Documento", "Imponibile", "Totale", "Stato"], lista, function (f) {
+    var s = STATI_R[f.stato] || ["grigia", String(f.stato || "")], note = [];
+    if (altri && f.categoria && f.categoria !== "INVOICE") note.push("Non è una fattura");
+    else note.push(f.elettronica ? "Elettronica (SdI)" : "Caricata a mano");
+    if (f.pagata_il) note.push("Pagata il " + dataIT(f.pagata_il)); else if (f.scadenza) note.push("Scade il " + dataIT(f.scadenza));
+    if (f.estera && !f.autofattura) note.push("Fornitore estero: autofattura da verificare");
+    return [(f.nota_di_credito ? "Nota di credito " : "") + (f.numero || "senza numero"), f.data ? dataIT(f.data) : "caricata " + dataIT(dataDi(f)), f.fornitore || "", f.descrizione || "",
+      f.imponibile == null ? "" : euro(segno(f) * n(f.imponibile)), f.totale == null ? "senza importo" : euro(segno(f) * n(f.totale)), s, note];
+  });
+}
+function elenco(testate, lista, riga) {
+  var box = $("elenco"); box.replaceChildren();
+  var t = el("div", "riga testa"); testate.forEach(function (x, i) { t.appendChild(el("span", i === 4 || i === 5 ? "num" : "", x)); }); box.appendChild(t);
+  if (!lista.length) { box.appendChild(el("div", "vuoto", "Nessun documento con questi filtri.")); return; }
+  lista.forEach(function (f) {
+    var c = riga(f), r = el("div", "riga");
+    r.appendChild(el("span", "forte", c[0])); r.appendChild(el("span", "", c[1])); r.appendChild(el("span", "c3", c[2])); r.appendChild(el("span", "c4 desc", c[3]));
+    r.appendChild(el("span", "c5 num", c[4])); r.appendChild(el("span", "num forte", c[5]));
+    var s = el("span", ""); s.appendChild(el("span", "pill " + c[6][0], c[6][1])); c[7].forEach(function (x) { s.appendChild(el("span", "nota", x)); }); r.appendChild(s);
+    box.appendChild(r);
+  });
+}
+function disegna() {
+  var v = $("viste"); v.replaceChildren();
+  chip(v, "vista", "emesse", "Fatture emesse"); chip(v, "vista", "ricevute", "Fatture ricevute"); chip(v, "vista", "altri", "Altri documenti");
+  var m = $("mesi"); m.replaceChildren(); MESI.forEach(function (nome, i) { chip(m, "mese", i, nome); });
+  if (S.vista === "emesse") disegnaEmesse(); else disegnaRicevute(S.vista === "altri");
+}
+(function avvio() {
+  var anni = {}; anni[new Date().getFullYear()] = 1;
+  D.emesse.concat(D.ricevute).forEach(function (f) { var a = parseInt(dataDi(f).slice(0, 4), 10); if (a) anni[a] = 1; });
+  var lista = Object.keys(anni).map(Number).sort(function (a, b) { return b - a; });
+  S.anno = new Date().getFullYear(); S.mese = new Date().getMonth() + 1;
+  var sel = $("anno"); lista.forEach(function (a) { var o = el("option", "", String(a)); o.value = String(a); sel.appendChild(o); }); sel.value = String(S.anno);
+  sel.addEventListener("change", function () { S.anno = parseInt(sel.value, 10); disegna(); });
+  $("cerca").addEventListener("input", function (e) { S.cerca = e.target.value; disegna(); });
+  if (D.azienda) $("titolo").textContent = "Fatture " + D.azienda;
+  $("generato").textContent = D.generato ? "Dati letti il " + dataIT(D.generato) + (D.generato.length > 10 ? " alle " + D.generato.slice(11, 16) : "") : "Dati di esempio non caricati";
+  disegna();
+})();
+</script>
+</body>
+</html>
