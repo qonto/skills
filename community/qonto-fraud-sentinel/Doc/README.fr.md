@@ -10,7 +10,7 @@
 Les débits frauduleux ou anormaux, on les découvre en général trop tard — au relevé, ou jamais. `qonto-fraud-sentinel` passe les dernières transactions au crible d'une **baseline chiffrée** construite sur l'historique réel :
 
 1. **6 signaux d'anomalie** — bénéficiaire jamais vu, montant ×3+ la moyenne, prélèvement en double, horaire/canal inhabituel, série de petits débits rapprochés (test de carte volée), premier SEPA d'un nouveau créancier
-2. **Chaque alerte est expliquée** — la transaction, le pourquoi (baseline chiffrée : « 612 € vs 148 € de moyenne sur 14 débits = ×4,1 »), l'action recommandée, une gravité 🔴🟠🟡
+2. **Chaque alerte est expliquée** — la transaction, le pourquoi (baseline chiffrée : « 612 € vs 148 € de moyenne sur 14 débits = ×4,1 »), l'action recommandée, une gravité 🔴🟠🟡, ou 🟢 quand le scan est propre
 3. **Un signal ≠ une fraude** — le skill dit « inhabituel, vérifie », jamais « fraude détectée ». Les faux positifs sont assumés et expliqués ; tu marques les contreparties de confiance en un message
 4. **Action sécurisée** — verrouillage de carte (`change_card_status`) **proposé** si une carte est en cause, exécuté seulement après ta confirmation explicite ; déblocage et opposition définitive restent dans l'app Qonto
 
@@ -31,7 +31,7 @@ Les débits frauduleux ou anormaux, on les découvre en général trop tard — 
 1. **Calibrage de la baseline** (3-6 mois, paginé ≤ 50) : par contrepartie normalisée — nombre d'occurrences, moyenne et max, cadence, première/dernière apparition, type d'opération et horaires typiques. Les transactions carte sont datées sur **`emitted_at`** (pas `settled_at` : 1-2 jours d'écart fausseraient doublons et horaires)
 2. **Scan de la fenêtre** : depuis le dernier scan, ou les dernières 48-72 h au premier passage — élargissable à la demande (« la semaine », « depuis le 1er »)
 3. **Crible des 6 signaux** (tableau de référence ci-dessous) — les contreparties de confiance sautent « jamais vu » et « premier SEPA » mais restent surveillées sur montants et doublons. La confiance se vérifie sur un identifiant stable (identifiant créancier SEPA, IBAN du bénéficiaire), jamais sur le nom seul : un homonyme sans cet identifiant reste signalé
-4. **Alertes expliquées et triées** 🔴🟠🟡 — et si rien ne cloche, le skill le dit avec la profondeur de baseline : **un rapport « RAS » est un produit, pas un échec**
+4. **Alertes expliquées et triées** 🔴🟠🟡 — et si rien ne cloche, un 🟢 « RAS » le dit avec la profondeur de baseline : **un rapport « RAS » est un produit, pas un échec**
 5. **Verrouillage temporaire de carte proposé** (uniquement si carte en cause et identifiée + confirmation explicite) : le skill affiche le titulaire et les 4 derniers chiffres, demande « Verrouiller temporairement cette carte ? », puis appelle `change_card_status` avec `lock: true` uniquement — jamais automatique, jamais un statut définitif. Carte non identifiée → il s'arrête après l'alerte
 6. **Mémoire de confiance** : « *confiance MAIF* » → mémorisé dans la conversation/le projet avec l'identifiant stable de la transaction, plus d'alerte « jamais vu » pour cette contrepartie
 
