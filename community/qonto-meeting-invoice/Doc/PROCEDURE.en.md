@@ -47,7 +47,7 @@
 |---|---|---|
 | **Conversation reply** | Markdown tables: quoted extraction, ambiguities, line-by-line recap | **Always** — the baseline |
 | **Draft in Qonto** | Quote or invoice on the organization's own invoicing template | After ambiguities are settled |
-| **Email to the prospect** | Native Qonto sending (`send_quote` / `send_client_invoice`) | **Only** after explicit confirmation |
+| **Email to the prospect** | Native Qonto sending by email (`send_quote` / `send_client_invoice`, never `by_einvoice`) | **Only** after explicit confirmation |
 
 ## 5️⃣ Troubleshooting (known, verified quirks)
 

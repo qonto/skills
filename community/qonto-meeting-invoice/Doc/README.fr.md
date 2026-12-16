@@ -49,7 +49,7 @@ Un bon call de vente, tout le monde est chaud… et le devis part trois jours pl
 |---|---|---|
 | **Réponse dans la conversation** | Tableaux markdown : extraction citée, liste d'ambiguïtés, récap ligne à ligne | **Toujours** — c'est la base |
 | **Brouillon dans Qonto** | Devis ou facture sur le modèle de facturation de l'organisation (numérotation, mentions légales natives) | Après la levée des ambiguïtés |
-| **Email au prospect** | Envoi natif Qonto (`send_quote` / `send_client_invoice`) | **Seulement** après confirmation explicite |
+| **Email au prospect** | Envoi natif Qonto par email (`send_quote` / `send_client_invoice`, jamais `by_einvoice`) | **Seulement** après confirmation explicite |
 
 ## 🎬 Vidéo de démo
 
@@ -71,7 +71,8 @@ La démo ≤ 3 min jointe à la PR suit le storyboard : le problème (le devis q
 - Rien d'inventé : prix, TVA, quantité ou échéance absents du call → question. Pas de TVA « par défaut »
 - `create_client` seulement après relecture des coordonnées ; `list_clients` d'abord (anti-doublon)
 - Répétitions : client fictif ; le nettoyage ne supprime que le brouillon créé pendant la répétition (l'identifiant renvoyé par `create_quote` / `create_client_invoice`), après l'avoir affiché et demandé confirmation — `delete_quote` / `delete_client_invoice` (brouillons uniquement — une facture finalisée ne se supprime pas, d'où le brouillon d'abord)
-- Pagination ≤ 50 partout · données personnelles masquées dans les échos de fiches clients
+- Pagination ≤ 50 partout · données personnelles masquées dans les échos de fiches clients, sauf l'adresse email du destinataire, affichée en entier avant l'envoi
+- Envoi par email uniquement : le skill n'utilise jamais le réseau de facturation électronique (`by_einvoice`), sans retour possible
 - Le skill rédige des documents commerciaux, pas du conseil juridique ou fiscal — les paramètres Qonto et l'expert-comptable restent la référence
 
 ---

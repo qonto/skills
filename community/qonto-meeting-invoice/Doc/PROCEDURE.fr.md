@@ -47,7 +47,7 @@
 |---|---|---|
 | **Réponse dans la conversation** | Tableaux markdown : extraction citée, ambiguïtés, récap ligne à ligne | **Toujours** — c'est la base |
 | **Brouillon dans Qonto** | Devis ou facture sur le modèle de facturation de l'organisation | Après la levée des ambiguïtés |
-| **Email au prospect** | Envoi natif Qonto (`send_quote` / `send_client_invoice`) | **Seulement** après confirmation explicite |
+| **Email au prospect** | Envoi natif Qonto par email (`send_quote` / `send_client_invoice`, jamais `by_einvoice`) | **Seulement** après confirmation explicite |
 
 ## 5️⃣ Dépannage (erreurs connues et vérifiées)
 

@@ -179,7 +179,7 @@
     <tr><th>Sortie</th><th>Format</th><th>Quand</th></tr>
     <tr><td><b>Réponse dans la conversation</b></td><td>Tableaux markdown : extraction citée, liste d'ambiguïtés, récap ligne à ligne</td><td><strong>Toujours</strong> — c'est la base</td></tr>
     <tr><td><b>Brouillon dans Qonto</b></td><td>Devis ou facture sur le modèle de facturation de l'organisation (numérotation, mentions natives)</td><td>Après la levée des ambiguïtés</td></tr>
-    <tr><td><b>Email au prospect</b></td><td>Envoi natif Qonto (<code>send_quote</code> / <code>send_client_invoice</code>)</td><td><strong>Seulement</strong> après confirmation explicite</td></tr>
+    <tr><td><b>Email au prospect</b></td><td>Envoi natif Qonto par email (<code>send_quote</code> / <code>send_client_invoice</code>, jamais <code>by_einvoice</code>)</td><td><strong>Seulement</strong> après confirmation explicite</td></tr>
   </table></div>
 </section>
 
@@ -207,7 +207,7 @@
     <li>Rien d'inventé : prix, TVA, quantité ou échéance absents du call → question — pas de TVA « par défaut »</li>
     <li><code>create_client</code> seulement après relecture des coordonnées ; <code>list_clients</code> d'abord (anti-doublon)</li>
     <li>Répétitions : client fictif ; le nettoyage ne supprime que le brouillon créé pendant la répétition, après l'avoir affiché et demandé confirmation — <code>delete_quote</code> / <code>delete_client_invoice</code> (brouillons uniquement — une facture finalisée ne se supprime pas)</li>
-    <li>Pagination ≤ 50 · données personnelles masquées · pas de conseil juridique ou fiscal — les paramètres Qonto et l'expert-comptable restent la référence</li>
+    <li>Pagination ≤ 50 · données personnelles masquées, sauf l'adresse email du destinataire affichée en entier avant l'envoi · pas de conseil juridique ou fiscal — les paramètres Qonto et l'expert-comptable restent la référence</li>
   </ul>
 </section>
 

@@ -60,7 +60,7 @@ Would someone use this on a Monday morning? Every sales call that ends with "I'l
 |---|---|---|
 | **Conversation reply** | Markdown tables: quoted extraction, ambiguity list, line-by-line recap | **Always** — the baseline |
 | **Draft in Qonto** | Quote or invoice on the organization's own invoicing template (native numbering & legal mentions) | After ambiguities are settled |
-| **Email to the prospect** | Native Qonto sending (`send_quote` / `send_client_invoice`) | **Only** after explicit confirmation |
+| **Email to the prospect** | Native Qonto sending by email (`send_quote` / `send_client_invoice`, never `by_einvoice`) | **Only** after explicit confirmation |
 
 ## 🎬 Demo video
 
@@ -80,7 +80,8 @@ The ≤ 3-minute demo attached to the PR walks through: the problem (the quote t
 - Nothing invented: a price, VAT rate, quantity or due date missing from the call → a question. No default VAT
 - `create_client` only after details are read back; `list_clients` first (duplicate check)
 - Rehearsals: fictitious client; clean-up deletes only the draft created during the rehearsal (the ID returned by `create_quote` / `create_client_invoice`), after showing it and asking for confirmation — `delete_quote` / `delete_client_invoice` (drafts only — a finalized invoice cannot be deleted, which is exactly why draft-first)
-- Pagination ≤ 50 everywhere · personal data masked when echoing client records
+- Pagination ≤ 50 everywhere · personal data masked when echoing client records, except the recipient's email address, shown in full before sending
+- Sending is by email only: the skill never uses the e-invoicing network (`by_einvoice`), which cannot be recalled
 - The skill drafts business documents, not legal or tax advice — Qonto settings and the accountant remain the reference
 
 ---
