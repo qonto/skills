@@ -55,7 +55,7 @@ Recommended actions scale with severity: verify with the counterparty → disput
 **Unlocking, definitive opposition, SEPA mandate revocation and card replacement stay in the Qonto app** — say so. Never lock automatically, never present a failed call as done.
 
 ### 6. Optional daily digest (multi-MCP)
-If a **Gmail MCP** is detected, offer to draft a daily digest email of the morning scan. If absent, say the core works in pure Qonto and continue — never block on an optional enrichment.
+If a **Gmail MCP** is detected, offer to draft a daily digest email of the morning scan. The draft carries transaction details and cardholder names, so: create it with **no recipient**, or with the connected user's own address only, never any other address; it is a draft and **is never sent** — `create_draft` is the only Gmail tool the skill uses, and the user reviews and sends it themselves if they wish. If absent, say the core works in pure Qonto and continue — never block on an optional enrichment.
 
 ## Guardrails
 - **Never say "fraud"** — say "unusual", "worth verifying". A first payment to a new supplier is normal life, not an incident.

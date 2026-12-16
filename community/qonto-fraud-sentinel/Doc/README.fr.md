@@ -62,7 +62,7 @@ La démo ≤ 3 min jointe à la PR suit le storyboard : problème → baseline �
 |---|---|---|
 | **Réponse dans la conversation** | Tableau markdown des alertes (transaction · signal · baseline · action · gravité) ou « RAS » chiffré | **Toujours** — c'est la base |
 | **Rapport du matin** | Fichier/artifact **HTML** compact : alertes triées, baseline, état des cartes | Si l'hôte affiche les fichiers ; repli automatique sur le tableau |
-| **Digest email** | Brouillon Gmail du scan quotidien | Seulement si un MCP Gmail est détecté — optionnel |
+| **Digest email** | Brouillon Gmail du scan quotidien, sans destinataire (ou vous seul), jamais envoyé | Seulement si un MCP Gmail est détecté — optionnel |
 
 ## 💡 Améliorations possibles (dans les clous du hackathon)
 
