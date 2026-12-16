@@ -10,7 +10,7 @@
 Fraudulent or abnormal debits usually get discovered too late — on the statement, or never. `qonto-fraud-sentinel` screens the latest transactions against a **numbered baseline** built from the account's real history:
 
 1. **Six anomaly signals** — never-seen beneficiary, amount 3×+ the counterparty's average, duplicate direct debit, unusual hour or channel, bursts of small card debits (the stolen-card testing pattern), first SEPA direct debit from a new creditor
-2. **Every alert is explained** — the transaction, why it's unusual with numbers ("€612 vs €148 average over 14 debits = ×4.1"), the recommended action, a severity tag 🔴🟠🟡
+2. **Every alert is explained** — the transaction, why it's unusual with numbers ("€612 vs €148 average over 14 debits = ×4.1"), the recommended action, a severity tag 🔴🟠🟡, or 🟢 when the scan is clean
 3. **A signal is not a fraud** — the skill says "unusual, worth verifying", never "fraud detected". False positives are expected and explained; you mark trusted counterparties in one message
 4. **One safe action** — a card lock (`change_card_status`) is **proposed** when a card is implicated, executed only after your explicit confirmation; unlocking and definitive opposition stay in the Qonto app
 
@@ -33,7 +33,7 @@ Would someone use this on a Monday morning? It *is* the Monday morning — 30 se
 1. **Calibrate the baseline** (3–6 months, paginated ≤ 50): per normalized counterparty — occurrence count, mean and max amount, cadence, first/last seen, typical operation type and hours. Card transactions are dated on **`emitted_at`** (not `settled_at`: the 1–2 day settlement lag would corrupt duplicate and timing detection)
 2. **Scan the window**: since the last scan, or the last 48–72 h on a first run — widen it on demand ("this week", "since the 1st")
 3. **Screen the six signals** (reference table below) — trusted counterparties skip "never seen" and "first SEPA" but stay screened for amounts and duplicates. Trust is matched on a stable identifier (SEPA creditor identifier, beneficiary IBAN), never on the name alone: a namesake without that identifier is still flagged
-4. **Ranked, explained alerts** 🔴🟠🟡 — and when nothing triggers, the skill says so with the scan window and baseline depth: **a clean "all clear" report is the product, not a failure**
+4. **Ranked, explained alerts** 🔴🟠🟡 — and when nothing triggers, a 🟢 "nothing unusual" says so with the scan window and baseline depth: **a clean "all clear" report is the product, not a failure**
 5. **Temporary card lock proposed** (only when a card is implicated and identified + explicit confirmation): the skill shows the cardholder and the last four digits, asks "Temporarily lock this card?", then calls `change_card_status` with `lock: true` only — never automatic, never a permanent status. Card not identified → it stops after the alert
 6. **Trust memory**: "*trust MAIF*" → remembered in the conversation/project with the transaction's stable identifier, no more never-seen alerts for that counterparty
 
