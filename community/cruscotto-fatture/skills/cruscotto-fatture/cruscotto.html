@@ -49,15 +49,16 @@ h1{font-size:24px;margin:0}
     <span class="barra" id="mesi" role="group" aria-label="Mese"></span>
   </div>
   <section class="numeri" id="numeri" aria-label="Numeri del periodo"></section>
+  <div class="sotto" id="avvisi" role="status"></div>
   <div class="barra">
     <span class="barra" id="stati" role="group" aria-label="Stato"></span>
     <input class="campo" id="cerca" type="search" placeholder="Cerca nome, numero o descrizione" aria-label="Cerca">
   </div>
   <section class="elenco" id="elenco" aria-label="Elenco"></section>
-  <div class="sotto">Fotografia dei dati al momento indicato in alto: per aggiornarla va rigenerata. I valori IVA considerano solo i documenti presenti nel conto e non sostituiscono la liquidazione IVA.</div>
+  <div class="sotto">Fotografia dei dati al momento indicato in alto: per aggiornarla va rigenerata. I valori IVA considerano solo i documenti presenti nel conto e non sostituiscono la liquidazione IVA. Un asterisco accanto a un totale indica che è parziale, perché ad alcuni documenti manca l'importo.</div>
 </div>
 
-<!-- The agent replaces only the JSON inside this element. Write every "<" inside the JSON as <. -->
+<!-- The agent replaces only the JSON inside this element. After serializing, every literal less-than character inside the JSON must be written as the JSON Unicode escape \u003C (backslash, u, 0, 0, 3, C), so that no value can close this element. -->
 <script id="dati" type="application/json">{"generato":"","azienda":"","emesse":[],"ricevute":[]}</script>
 
 <script>
@@ -70,6 +71,27 @@ function $(id) { return document.getElementById(id); }
 function el(tag, cls, testo) { var n = document.createElement(tag); if (cls) n.className = cls; if (testo != null) n.textContent = testo; return n; }
 function n(x) { var v = parseFloat(x); return isFinite(v) ? v : 0; }
 function euro(x) { return x.toLocaleString("it-IT", { style: "currency", currency: "EUR" }); }
+function valuta(f) { return f.valuta || "EUR"; }
+function inEuro(f) { return valuta(f) === "EUR"; }
+function importo(x, f, sg) {
+  if (x == null || !isFinite(parseFloat(x))) return "senza importo";
+  var v = (sg || 1) * parseFloat(x);
+  try { return v.toLocaleString("it-IT", { style: "currency", currency: valuta(f) }); } catch (e) { return v.toFixed(2) + " " + valuta(f); }
+}
+/* Somma un campo senza trasformare in zero i valori mancanti: li conta a parte. */
+function agg(lista, campo, sg) {
+  var t = 0, m = 0;
+  lista.forEach(function (f) { var v = parseFloat(f[campo]); if (f[campo] == null || !isFinite(v)) m++; else t += (sg ? sg(f) : 1) * v; });
+  return { t: t, m: m, n: lista.length };
+}
+function riq(etichetta, a, nota, allarme) {
+  var tutto = a.n > 0 && a.m === a.n;
+  return [etichetta, tutto ? "non disponibile" : euro(a.t) + (a.m ? " *" : ""), nota + (a.m ? " · dato parziale: " + a.m + (a.m === 1 ? " documento" : " documenti") + " senza importo" : ""), allarme];
+}
+function avvisi(lista) {
+  var fuori = lista.filter(function (f) { return !inEuro(f); }), box = $("avvisi");
+  box.textContent = fuori.length ? fuori.length + (fuori.length === 1 ? " documento è" : " documenti sono") + " in una valuta diversa dall'euro: " + (fuori.length === 1 ? "resta" : "restano") + " in elenco con la propria valuta, ma fuori da tutti i totali." : "";
+}
 function dataIT(s) { return s ? s.slice(8, 10) + "/" + s.slice(5, 7) + "/" + s.slice(0, 4) : ""; }
 function oggi() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
 function giorniFa(g) { return new Date(Date.now() - g * 86400000).toISOString().slice(0, 10); }
@@ -93,7 +115,7 @@ function sdiFerma(f) {
 
 /* fatture ricevute */
 var STATI_R = { to_review: ["gialla", "Da controllare"], to_approve: ["gialla", "Da approvare"], awaiting_payment: ["gialla", "Da pagare"], to_pay: ["gialla", "Da pagare"], pending: ["gialla", "In pagamento"], scheduled: ["gialla", "Programmata"], paid: ["verde", "Pagata"], archived: ["grigia", "Archiviata"], rejected: ["grigia", "Rifiutata"], discarded: ["grigia", "Scartata"] };
-function validaR(f) { return f.stato !== "rejected" && f.stato !== "discarded" && (!f.categoria || f.categoria === "INVOICE") && f.totale != null; }
+function validaR(f) { return f.stato !== "rejected" && f.stato !== "discarded" && (!f.categoria || f.categoria === "INVOICE"); }
 function daPagareR(f) { return validaR(f) && (["to_approve", "awaiting_payment", "to_pay", "pending", "scheduled"].indexOf(f.stato) >= 0 || (f.stato === "to_review" && n(f.residuo) > 0)); }
 function segno(f) { return f.nota_di_credito ? -1 : 1; }
 
@@ -109,17 +131,18 @@ function riquadri(dati) {
 function somma(lista, fn) { return lista.reduce(function (s, f) { return s + fn(f); }, 0); }
 
 function disegnaEmesse() {
-  var periodo = D.emesse.filter(nelPeriodo).filter(function (f) { return f.stato !== "draft" && f.stato !== "canceled"; });
-  var aperte = D.emesse.filter(function (f) { return f.stato === "unpaid"; });
+  var periodo = D.emesse.filter(nelPeriodo).filter(inEuro).filter(function (f) { return f.stato !== "draft" && f.stato !== "canceled"; });
+  var aperte = D.emesse.filter(inEuro).filter(function (f) { return f.stato === "unpaid"; });
+  avvisi(D.emesse);
   var scadute = aperte.filter(function (f) { return f.scadenza && f.scadenza < oggi(); });
   var bozze = D.emesse.filter(function (f) { return f.stato === "draft"; });
   var ferme = D.emesse.filter(sdiFerma);
   riquadri([
-    ["Fatturato (imponibile)", euro(somma(periodo, function (f) { return n(f.imponibile); })), periodo.length + " fatture emesse nel periodo", false],
-    ["IVA delle fatture", euro(somma(periodo, function (f) { return n(f.iva); })), "nel periodo scelto", false],
-    ["Incassato", euro(somma(periodo.filter(function (f) { return f.stato === "paid"; }), function (f) { return n(f.totale); })), "fatture del periodo già pagate", false],
-    ["Da incassare", euro(somma(aperte, function (f) { return n(f.totale); })), aperte.length + " fatture aperte in tutto", false],
-    ["Scadute", euro(somma(scadute, function (f) { return n(f.totale); })), scadute.length + " oltre la scadenza", scadute.length > 0],
+    riq("Fatturato (imponibile)", agg(periodo, "imponibile"), periodo.length + " fatture emesse nel periodo", false),
+    riq("IVA delle fatture", agg(periodo, "iva"), "nel periodo scelto", false),
+    riq("Incassato", agg(periodo.filter(function (f) { return f.stato === "paid"; }), "totale"), "fatture del periodo già pagate", false),
+    riq("Da incassare", agg(aperte, "totale"), aperte.length + " fatture aperte in tutto", false),
+    riq("Scadute", agg(scadute, "totale"), scadute.length + " oltre la scadenza", scadute.length > 0),
     ["Bozze", String(bozze.length), "ancora da emettere", false],
     ["Ferme o scartate allo SdI", String(ferme.length), ferme.length ? ferme.map(function (f) { return f.numero; }).slice(0, 6).join(", ") : "nessuna", ferme.length > 0]
   ]);
@@ -134,21 +157,23 @@ function disegnaEmesse() {
     var s = statoE(f), note = [];
     if (f.sdi && SDI[f.sdi]) note.push(SDI[f.sdi]);
     if (f.stato === "unpaid" && f.scadenza) note.push("Scade il " + dataIT(f.scadenza));
-    return [f.stato === "draft" ? "Bozza" : (f.numero || ""), dataIT(dataDi(f)), f.cliente || "", f.descrizione || "", euro(n(f.imponibile)), euro(n(f.totale)), s, note];
+    return [f.stato === "draft" ? "Bozza" : (f.numero || ""), dataIT(dataDi(f)), f.cliente || "", f.descrizione || "", importo(f.imponibile, f), importo(f.totale, f), s, note];
   });
 }
 function disegnaRicevute(altri) {
-  var periodo = D.ricevute.filter(nelPeriodo).filter(validaR);
-  var aperte = D.ricevute.filter(daPagareR);
+  var periodo = D.ricevute.filter(nelPeriodo).filter(validaR).filter(inEuro);
+  var aperte = D.ricevute.filter(daPagareR).filter(inEuro);
+  avvisi(D.ricevute.filter(function (f) { return altri ? !validaR(f) : validaR(f); }));
   var daControllare = D.ricevute.filter(function (f) { return validaR(f) && f.stato === "to_review"; });
-  var ivaVendite = somma(D.emesse.filter(nelPeriodo).filter(function (f) { return f.stato !== "draft" && f.stato !== "canceled"; }), function (f) { return n(f.iva); });
-  var ivaAcquisti = somma(periodo, function (f) { return segno(f) * n(f.iva); });
+  var ivaVendite = agg(D.emesse.filter(nelPeriodo).filter(inEuro).filter(function (f) { return f.stato !== "draft" && f.stato !== "canceled"; }), "iva");
+  var ivaAcquisti = agg(periodo, "iva", segno);
+  var saldoIva = { t: ivaVendite.t - ivaAcquisti.t, m: ivaVendite.m + ivaAcquisti.m, n: ivaVendite.n + ivaAcquisti.n };
   riquadri([
-    ["Acquisti (imponibile)", euro(somma(periodo, function (f) { return segno(f) * n(f.imponibile); })), periodo.length + " fatture nel periodo", false],
-    ["IVA sugli acquisti", euro(ivaAcquisti), "come risulta dai documenti", false],
-    ["IVA vendite meno IVA acquisti", euro(ivaVendite - ivaAcquisti), "solo documenti presenti nel conto", false],
-    ["Pagato", euro(somma(periodo.filter(function (f) { return f.stato === "paid"; }), function (f) { return segno(f) * n(f.totale); })), "fatture del periodo già pagate", false],
-    ["Da pagare", euro(somma(aperte, function (f) { return n(f.residuo); })), aperte.length + " fatture aperte in tutto", false],
+    riq("Acquisti (imponibile)", agg(periodo, "imponibile", segno), periodo.length + " fatture nel periodo", false),
+    riq("IVA sugli acquisti", ivaAcquisti, "come risulta dai documenti", false),
+    riq("IVA vendite meno IVA acquisti", saldoIva, "solo documenti presenti nel conto", false),
+    riq("Pagato", agg(periodo.filter(function (f) { return f.stato === "paid"; }), "totale", segno), "fatture del periodo già pagate", false),
+    riq("Da pagare", agg(aperte, "residuo"), aperte.length + " fatture aperte in tutto", false),
     ["Da controllare", String(daControllare.length), "dati da confermare", daControllare.length > 0]
   ]);
   var st = $("stati"); st.replaceChildren();
@@ -171,7 +196,7 @@ function disegnaRicevute(altri) {
     if (f.pagata_il) note.push("Pagata il " + dataIT(f.pagata_il)); else if (f.scadenza) note.push("Scade il " + dataIT(f.scadenza));
     if (f.estera && !f.autofattura) note.push("Fornitore estero: autofattura da verificare");
     return [(f.nota_di_credito ? "Nota di credito " : "") + (f.numero || "senza numero"), f.data ? dataIT(f.data) : "caricata " + dataIT(dataDi(f)), f.fornitore || "", f.descrizione || "",
-      f.imponibile == null ? "" : euro(segno(f) * n(f.imponibile)), f.totale == null ? "senza importo" : euro(segno(f) * n(f.totale)), s, note];
+      importo(f.imponibile, f, segno(f)), importo(f.totale, f, segno(f)), s, note];
   });
 }
 function elenco(testate, lista, riga) {

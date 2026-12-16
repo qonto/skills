@@ -59,7 +59,9 @@ Do not ask the user for a period: the page has its own year and month selector, 
 
 ### 2. Build the data block
 
-One JSON object with exactly these keys. Amounts are numbers in euro, not strings. Dates are `YYYY-MM-DD`. A value that Qonto returns empty stays `null`: never replace it with zero.
+One JSON object with exactly these keys. Amounts are numbers, not strings, in the document's own currency: never convert between currencies. Dates are `YYYY-MM-DD`. A value that Qonto returns empty stays `null`: never replace it with zero. The page keeps the two apart: an empty amount is shown as missing and the totals it would belong to are marked as partial, with the number of documents left out.
+
+Currency: every document carries its `valuta`, the currency code as returned by Qonto. The totals at the top of the page cover euro documents only. Documents in another currency stay in the lists, shown with their own currency, are left out of every total, and the page says how many they are. Tell the user the same thing in the closing lines when there is at least one.
 
 ```json
 {
@@ -75,6 +77,7 @@ One JSON object with exactly these keys. Amounts are numbers in euro, not string
       "imponibile": 0,
       "iva": 0,
       "totale": 0,
+      "valuta": "currency as returned, for example EUR",
       "stato": "status as returned: draft, unpaid, paid, canceled",
       "sdi": "einvoicing_status as returned, or null",
       "emessa_il": "date part of finalized_at, or null",
@@ -93,6 +96,7 @@ One JSON object with exactly these keys. Amounts are numbers in euro, not string
       "iva": 0,
       "totale": 0,
       "residuo": 0,
+      "valuta": "currency of total_amount as returned, for example EUR",
       "stato": "status as returned",
       "elettronica": true,
       "nota_di_credito": false,
@@ -114,12 +118,14 @@ How to fill the fields that need a rule:
 
 ### 3. Fill the template
 
-Read `cruscotto.html`. Replace only the JSON inside the element `<script id="dati" type="application/json">` with the data block. Inside that JSON write every `<` as `<`, so that no value can close the element. Change nothing else in the file.
+Read `cruscotto.html`. Replace only the JSON inside the element `<script id="dati" type="application/json">` with the data block. Serialize the data block to JSON first, then replace every literal `<` character in the serialized text with the six-character JSON Unicode escape `\u003C` (backslash, `u`, `0`, `0`, `3`, `C`). A supplier name or a file name is outside the user's control: a value containing a literal closing script tag would otherwise end the data element and inject markup into a page that holds the user's invoice history. The escape is plain JSON, so the page reads the same values back. Change nothing else in the file.
 
 ### 4. Check before delivering
 
+- The serialized data block contains no literal `<` character anywhere. If one is found, the escape of step 3 was not applied: apply it and check again. Do not deliver the page until this passes.
 - The JSON parses.
 - The number of rows in `emesse` and `ricevute` equals the number of documents read.
+- Every row has its `valuta`, and no amount was converted or replaced with zero.
 - No IBAN, email address or identifier appears anywhere in the data block.
 
 ### 5. Delivery
@@ -145,7 +151,7 @@ The clients saved on Qonto come first. Only if none matches, offer to add the cl
 3. Show the data as it will be saved and ask for a yes.
 4. Call `create_client` with currency `EUR`. Report Qonto's message as it is if the call fails.
 
-The SdI recipient code (codice destinatario) or the PEC address is set on the client in Qonto. If `create_client` does not accept it, say so and ask the user to add it in Qonto before issuing: without it the invoice is still delivered to the client's tax drawer (cassetto fiscale), but not to their software.
+The SdI recipient code (codice destinatario) goes in `recipient_code` of `create_client`: ask the user for it, and use `0000000` only when the user says the client has none, as for private individuals. Use `kind: "individual"` for a private person, `"freelancer"` for a sole trader or professional with a VAT number, `"company"` for a company. A PEC address cannot be set through this tool: if the user needs it, they add it in Qonto before issuing.
 
 ### B. Collect the invoice data
 
@@ -185,7 +191,7 @@ If the call fails, show Qonto's message as it is and do not retry with different
 
 ### D. Show the draft and stop
 
-Read the draft back and show: client, lines with their VAT rate or exemption code, taxable amount, welfare fund if any, VAT, stamp if any, withholding tax if any, and the amount to pay as computed by Qonto. Never show your own arithmetic in place of Qonto's figures: the order in which welfare fund, VAT and withholding are computed is Qonto's. Say that the draft is now visible in Qonto among the drafts and that nothing has been sent.
+Show the draft from the response of `create_client_invoice` itself: it already carries the lines, the totals computed by Qonto, the welfare fund, the withholding tax and the stamp, so no further call is needed. Show: client, lines with their VAT rate or exemption code, taxable amount, welfare fund if any, VAT, stamp if any, withholding tax if any, and the amount to pay as computed by Qonto. Never show your own arithmetic in place of Qonto's figures: the order in which welfare fund, VAT and withholding are computed is Qonto's. Say that the draft is now visible in Qonto among the drafts and that nothing has been sent.
 
 Then ask one question: issue it now, or leave it as a draft.
 
@@ -193,7 +199,9 @@ Then ask one question: issue it now, or leave it as a draft.
 
 Only if the user answers yes in this conversation, call `change_client_invoice_status` with the draft's identifier and `finalize: true`.
 
-Before the call, tell the user what it does: Qonto assigns the number and sends the electronic invoice to the SdI, and it cannot be undone; a mistake is corrected with a credit note. After the call, report the number assigned and the e-invoicing status returned. If the outcome of the call is uncertain (timeout or connection error), do not call again: read the invoice and report its real status.
+Before the call, tell the user what it does: Qonto assigns the number and sends the electronic invoice to the SdI, and it cannot be undone; a mistake is corrected with a credit note. After the call, report the number assigned and the e-invoicing status returned.
+
+If the outcome of the call is uncertain (timeout or connection error), do not call `change_client_invoice_status` again. Call `list_client_invoices`, find the invoice by the identifier of the draft you created, and report its real state: still `draft` means nothing was sent and the user can decide again; `unpaid` with a number means it was issued. If the invoice cannot be found, say so and stop.
 
 One invoice per confirmation. A list of drafts is never issued with a single yes: each one is shown and confirmed on its own.
 
