@@ -68,7 +68,7 @@ Would someone use this on a Monday morning? It *is* the Monday morning — 30 se
 |---|---|---|
 | **Conversation reply** | Markdown alert table (transaction · signal · baseline · action · severity) or a numbered "all clear" | **Always** — the baseline |
 | **Morning report** | Compact **HTML** file/artifact: ranked alerts, baseline, card status | When the host renders files; automatic fallback to the table |
-| **Email digest** | Gmail draft of the daily scan | Only when a Gmail MCP is detected — optional |
+| **Email digest** | Gmail draft of the daily scan, with no recipient (or only you), never sent | Only when a Gmail MCP is detected — optional |
 
 ## 🎬 Demo video
 

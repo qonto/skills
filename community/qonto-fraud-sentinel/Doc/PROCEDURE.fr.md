@@ -43,7 +43,7 @@ Même chemin que le MCP Qonto (Connecteurs → Gmail). Le skill le **détecte to
 |---|---|---|
 | **Réponse dans la conversation** | Tableau markdown des alertes (transaction · signal · baseline · action · gravité) ou « RAS » avec fenêtre et profondeur de baseline | **Toujours** — c'est la base |
 | **Rapport du matin** | Fichier/artifact **HTML** compact : alertes triées, baseline, état des cartes | Si l'hôte affiche les fichiers (artifacts claude.ai, Claude Desktop, Claude Code) ; repli automatique sur le tableau |
-| **Digest email** | Brouillon Gmail du scan quotidien | Seulement si un MCP Gmail est détecté — optionnel |
+| **Digest email** | Brouillon Gmail du scan quotidien, sans destinataire (ou vous seul), jamais envoyé | Seulement si un MCP Gmail est détecté — optionnel |
 
 ## 5️⃣ Dépannage (erreurs connues et vérifiées)
 
