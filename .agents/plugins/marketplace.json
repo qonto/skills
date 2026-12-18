@@ -565,6 +565,21 @@
       ]
     },
     {
+      "name": "qonto-fraud-sentinel",
+      "source": {
+        "source": "local",
+        "path": "./community/qonto-fraud-sentinel"
+      },
+      "description": "Morning bodyguard for Qonto accounts. Screens the latest transactions against a numbered baseline built from 3\u20136 months of history and flags what's unusual \u2014 never-seen beneficiary, amount 3\u00d7+ the counterparty's average, duplicate direct debit, odd hour or channel, bursts of small card debits\u2026 Optional: a Gmail draft of the daily digest.",
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Community",
+      "tags": [
+        "community"
+      ]
+    },
+    {
       "name": "qonto-grant-scout",
       "source": {
         "source": "local",
