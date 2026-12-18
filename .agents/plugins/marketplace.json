@@ -154,6 +154,27 @@
       ]
     },
     {
+      "name": "argentier-dormant-clients",
+      "source": {
+        "source": "local",
+        "path": "./community/argentier-dormant-clients"
+      },
+      "description": "Finds recurring jobs coming due and clients gone quiet from 24 months of invoices, ranks them by revenue at stake, writes a message for each and prepares the renewal quote, created unsent after confirmation.",
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Community",
+      "tags": [
+        "argentier",
+        "clients",
+        "community",
+        "maintenance",
+        "qonto",
+        "relance",
+        "win-back"
+      ]
+    },
+    {
       "name": "argentier-founder-pay",
       "source": {
         "source": "local",
@@ -172,6 +193,27 @@
         "qonto",
         "remuneration",
         "salary"
+      ]
+    },
+    {
+      "name": "argentier-lookalike-prospects",
+      "source": {
+        "source": "local",
+        "path": "./community/argentier-lookalike-prospects"
+      },
+      "description": "Profiles the best clients with the French company registry and finds 30 active lookalike companies that accept prospecting, or the towns to target when selling to individuals. Read-only on Qonto.",
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Community",
+      "tags": [
+        "argentier",
+        "community",
+        "lead generation",
+        "prospection",
+        "prospects",
+        "qonto",
+        "sirene"
       ]
     },
     {
@@ -235,6 +277,28 @@
         "qonto",
         "upsell",
         "ventes additionnelles"
+      ]
+    },
+    {
+      "name": "cruscotto-fatture",
+      "source": {
+        "source": "local",
+        "path": "./community/cruscotto-fatture"
+      },
+      "description": "Turns the issued and received invoices on Qonto into one clear page for Italian businesses: pick the year and the month, see the totals at the top, filter by status and search by name. Highlights overdue invoices and invoices stuck or rejected at the SdI. On request it prepares a new invoice as a draft for a client the user chooses, and issues it to the SdI only after explicit confirmation.",
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Community",
+      "tags": [
+        "community",
+        "dashboard",
+        "e-invoicing",
+        "invoices",
+        "italy",
+        "payables",
+        "receivables",
+        "sdi"
       ]
     },
     {
@@ -576,6 +640,21 @@
       ]
     },
     {
+      "name": "qonto-project-pnl",
+      "source": {
+        "source": "local",
+        "path": "./community/qonto-project-pnl"
+      },
+      "description": "Per-project P&L that lives in Notion. Maps Qonto labels to projects, computes each project's cashed revenue (paid client invoices matched to bank transactions), attributed costs, margin and monthly burn, and flags overdue invoices and unusual costs. With explicit consent, it creates or updates a dedicated \"Finance\" database in Notion, one entry per project, refreshed on every run. Read-only on the Qonto side.",
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Community",
+      "tags": [
+        "community"
+      ]
+    },
+    {
       "name": "qonto-receipt-hunter",
       "source": {
         "source": "local",
@@ -666,6 +745,21 @@
       ]
     },
     {
+      "name": "qonto-subscription-guardian",
+      "source": {
+        "source": "local",
+        "path": "./community/qonto-subscription-guardian"
+      },
+      "description": "Capped virtual cards for Qonto subscriptions. Detects recurring charges (cards and direct debits; monthly, quarterly and yearly) over 24 to 36 months to list subscription candidates, lets the user pick which ones to protect, then creates one dedicated virtual card per chosen subscription, capped at the current price plus a small margin. Each card is created one at a time, after explicit consent and the user's own strong customer authentication (SCA), and the plan's virtual-card allowance is checked first.",
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Community",
+      "tags": [
+        "community"
+      ]
+    },
+    {
       "name": "qonto-supplier-detective",
       "source": {
         "source": "local",
@@ -717,6 +811,21 @@
         "path": "./community/qonto-tax-radar"
       },
       "description": "French tax pre-audit (\"pr\u00e9-contr\u00f4le fiscal\") for Qonto accounts, 100% read-only. Screens transactions against the 8 verification axes real DGFIP auditors use \u2014 lavish expenses, personal spending booked as business, director's current account, VAT deducted vs receipts on file, benefits in kind\u2026",
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Community",
+      "tags": [
+        "community"
+      ]
+    },
+    {
+      "name": "qonto-true-margin",
+      "source": {
+        "source": "local",
+        "path": "./community/qonto-true-margin"
+      },
+      "description": "Real-cost pricing for e-commerce on Qonto. Rebuilds the true contribution margin per product from what actually left the bank account (payment-provider fees really debited, FX costs, real carrier invoices, supplier purchases), counts the cost of goods on the units sold, flags products sold at a loss and proposes corrected prices. Prices are applied in Shopify only after explicit line-by-line validation; nothing is written on the Qonto side.",
       "policy": {
         "installation": "AVAILABLE"
       },
