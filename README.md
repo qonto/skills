@@ -108,8 +108,8 @@ project. Needs Node.js 22.20 or later.
 
 ## Renamed skills
 
-These skills now have English names. A copy installed under the old name keeps working, but it gets no more
-updates. Remove it and install the new name.
+These skills now have English names. The old names are no longer in the marketplace, so a copy installed under an
+old name gets no more updates. Remove it and install the new name.
 
 | Old name | New name |
 |---|---|
