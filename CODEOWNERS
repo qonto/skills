@@ -1,11 +1,11 @@
 # Protected paths need a review from a maintainer: GitHub enforces it when "require review from code owners"
 # is on for main. The format check reads MAINTAINERS to tell whether a pull request author may touch them at all,
 # so a contributor gets that answer at open time, before anyone reviews.
-/.github/         @qonto/ai-lab
-/.claude-plugin/  @qonto/ai-lab
-/.codex-plugin/   @qonto/ai-lab
-/.agents/         @qonto/ai-lab
-/featured/        @qonto/ai-lab
-/LICENSE          @qonto/ai-lab
-/MAINTAINERS      @qonto/ai-lab
-/CODEOWNERS       @qonto/ai-lab
+/.github/         @qonto/ai-lab @ayoul3 @ariary
+/.claude-plugin/  @qonto/ai-lab @ayoul3 @ariary
+/.codex-plugin/   @qonto/ai-lab @ayoul3 @ariary
+/.agents/         @qonto/ai-lab @ayoul3 @ariary
+/featured/        @qonto/ai-lab @ayoul3 @ariary
+/LICENSE          @qonto/ai-lab @ayoul3 @ariary
+/MAINTAINERS      @qonto/ai-lab @ayoul3 @ariary
+/CODEOWNERS       @qonto/ai-lab @ayoul3 @ariary
