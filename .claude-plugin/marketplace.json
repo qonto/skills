@@ -55,7 +55,7 @@
       "name": "argentier",
       "source": "./community/argentier",
       "description": "Finds the money a business can stop spending: true recurring run-rate, duplicate tools, ghost and new subscriptions, price increases and FX fees, with a ranked savings plan, cheaper alternatives and cancellation messages. Read-only.",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "category": "Community",
       "tags": [
         "argentier",
@@ -568,6 +568,21 @@
       "author": {
         "name": "Fran\u00e7ois Guerlez (FRANSYS)",
         "url": "https://github.com/fransys-code"
+      },
+      "license": "MIT"
+    },
+    {
+      "name": "qonto-fraud-sentinel",
+      "source": "./community/qonto-fraud-sentinel",
+      "description": "Morning bodyguard for Qonto accounts. Screens the latest transactions against a numbered baseline built from 3\u20136 months of history and flags what's unusual \u2014 never-seen beneficiary, amount 3\u00d7+ the counterparty's average, duplicate direct debit, odd hour or channel, bursts of small card debits\u2026 Optional: a Gmail draft of the daily digest.",
+      "version": "0.1.0",
+      "category": "Community",
+      "tags": [
+        "community"
+      ],
+      "author": {
+        "name": "seb",
+        "url": "https://github.com/SebDeNoocode"
       },
       "license": "MIT"
     },
