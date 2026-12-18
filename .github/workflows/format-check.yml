@@ -72,8 +72,10 @@ jobs:
           node-version: "20"
 
       - name: Install the checker and the plugin validator (pinned)
+        # The workspace now holds the contribution: keep its files off pip's import path and out of npm's config lookup.
+        working-directory: ${{ runner.temp }}
         run: |
-          python -m pip install --quiet -r .github/format-check/requirements.txt
+          python -I -m pip install --quiet -r "$GITHUB_WORKSPACE/.github/format-check/requirements.txt"
           npm install --global --no-fund --no-audit @anthropic-ai/claude-code@2.1.269
 
       - name: Run the format check

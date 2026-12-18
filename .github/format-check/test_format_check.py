@@ -314,6 +314,56 @@ class GeneratedFileTests(unittest.TestCase):
         self.assertEqual([f.file for f in report.findings if f.check == "protected-path"], [fc.GENERATED_FILES[0]])
 
 
+class ManifestValidationTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name)
+        self.old_root = fc.ROOT
+        fc.ROOT = self.root
+        script = self.root / ".github" / "scripts" / "marketplace.py"
+        script.parent.mkdir(parents=True)
+        script.write_text((HERE.parent / "scripts" / "marketplace.py").read_text())
+        manifest = self.root / "community" / "plugin" / ".claude-plugin" / "plugin.json"
+        manifest.parent.mkdir(parents=True)
+        manifest.write_text(json.dumps({"name": "plugin", "version": "0.1.0", "description": "A plugin."}))
+
+    def tearDown(self):
+        fc.ROOT = self.old_root
+        self.temp.cleanup()
+
+    def test_validator_runs_from_an_empty_directory_outside_the_contribution(self):
+        seen = {}
+
+        def validate(args, cwd, **kwargs):
+            seen.update(target=args[3], cwd=Path(cwd).resolve(), cwd_files=list(Path(cwd).iterdir()))
+            return fc.subprocess.CompletedProcess(args, 0, json.dumps({"success": True}), "")
+
+        report = fc.Report()
+        with mock.patch.object(fc.shutil, "which", return_value="claude"), \
+                mock.patch.object(fc.subprocess, "run", side_effect=validate):
+            fc.check_manifest(report)
+
+        self.assertEqual(seen["target"], str(self.root))
+        self.assertFalse(seen["cwd"].is_relative_to(self.root.resolve()))
+        self.assertEqual(seen["cwd_files"], [])
+        self.assertFalse(report.failed)
+
+
+class WorkflowTests(unittest.TestCase):
+    def test_installs_run_outside_the_contribution(self):
+        workflow = fc.yaml.safe_load((HERE.parent / "workflows" / "format-check.yml").read_text())
+        installs = [s for s in workflow["jobs"]["format"]["steps"]
+                    if "pip install" in s.get("run", "") or "npm install" in s.get("run", "")]
+
+        self.assertTrue(installs)
+        for step in installs:
+            self.assertEqual(step.get("working-directory"), "${{ runner.temp }}")
+            for line in step["run"].splitlines():
+                if "pip install" in line:
+                    self.assertIn("python -I -m pip", line)
+                    self.assertIn("$GITHUB_WORKSPACE/", line)
+
+
 class GitPathTests(unittest.TestCase):
     def test_changed_files_uses_nul_delimited_paths(self):
         output = "community/caf\N{LATIN SMALL LETTER E WITH ACUTE}/SKILL.md\0community/acme/file\nname.md\0".encode()
