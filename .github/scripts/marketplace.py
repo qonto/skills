@@ -25,6 +25,20 @@ MARKETPLACE = {
                    "Featured plugins are built by Qonto, community plugins are reviewed by Qonto before they ship.",
 }
 
+# Former plugin name -> current name (None when removed). Claude Code moves installed plugins to the new name.
+# Append-only: a user who refreshes the marketplace late still needs every old entry.
+RENAMES: dict[str, str | None] = {
+    "mpp-fin-exercice": "mpp-year-end-tax-prep-france",
+    "mpp-pre-compta": "mpp-books-ready-check-france",
+    "mpp-tva-autoliquidation": "mpp-reverse-charge-vat-france",
+    "qonto-rgpd-register": "gdpr-register",
+    "qonto-fisca-copilot": "tax-copilot",
+    "qonto-prescription-guard": "invoice-limitation-guard-france",
+    "qonto-working-cap-bfr": "working-capital",
+    "argentier-btp": "argentier-construction-france",
+    "cruscotto-fatture": "invoice-board-italy",
+}
+
 CLAUDE_OUT = ROOT / ".claude-plugin" / "marketplace.json"
 CODEX_OUT = ROOT / ".agents" / "plugins" / "marketplace.json"
 
@@ -71,6 +85,8 @@ def codex_entry(tier: str, d: Path, m: dict) -> dict:
 def render() -> tuple[str, str]:
     found = plugins()
     claude = dict(MARKETPLACE, plugins=[claude_entry(t, d, m) for t, d, m in found])
+    if RENAMES:
+        claude["renames"] = RENAMES
     codex = {
         "name": MARKETPLACE["name"],
         "interface": {"displayName": "Qonto"},

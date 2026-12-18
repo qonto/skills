@@ -108,8 +108,7 @@ project. Needs Node.js 22.20 or later.
 
 ## Renamed skills
 
-These skills now have English names. The old names are no longer in the marketplace, so a copy installed under an
-old name gets no more updates. Remove it and install the new name.
+These skills now have English names.
 
 | Old name | New name |
 |---|---|
@@ -123,16 +122,11 @@ old name gets no more updates. Remove it and install the new name.
 | `argentier-btp` | `argentier-construction-france` |
 | `cruscotto-fatture` | `invoice-board-italy` |
 
-In Claude Code, for example:
+In Claude Code, an installed plugin moves to its new name, with its settings, once the marketplace is refreshed:
+with auto-update on, or by running `/plugin marketplace update qonto`.
 
-```
-/plugin marketplace update qonto
-/plugin uninstall qonto-rgpd-register@qonto
-/plugin install gdpr-register@qonto
-```
-
-Uninstalling also deletes the plugin's saved options and data. In Codex, Copilot CLI and the skills CLI, remove the
-old plugin or skill the way you installed it, then install the new name with the commands above.
+In Codex, Copilot CLI and the skills CLI, a copy installed under an old name gets no more updates. Remove it the way
+you installed it, then install the new name with the commands above.
 
 ## Contribute
 
