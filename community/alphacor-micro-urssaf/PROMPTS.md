@@ -12,4 +12,4 @@ Invoke with `/alphacor-micro-urssaf` or ask in plain language.
 - "Am I close to the micro-enterprise ceiling?"
 
 ## Chain it
-- If installed, run qonto-fisca-copilot for the tax reflexes beyond the URSSAF declaration.
+- If installed, run tax-copilot for the tax reflexes beyond the URSSAF declaration.

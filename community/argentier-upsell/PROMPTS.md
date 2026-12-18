@@ -13,4 +13,4 @@ Invoke with `/argentier-upsell` or ask in plain language.
 
 ## Chain it
 - Then: "Écris l'offre pour les 5 meilleurs potentiels."
-- If installed, create the quote with argentier-btp.
+- If installed, create the quote with argentier-construction-france.
