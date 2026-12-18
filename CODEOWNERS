@@ -1,11 +1,11 @@
 # Protected paths need a review from a maintainer: GitHub enforces it when "require review from code owners"
 # is on for main. The format check reads MAINTAINERS to tell whether a pull request author may touch them at all,
 # so a contributor gets that answer at open time, before anyone reviews.
-/.github/         @stefanoamorelli @ayoul3 @ariary @mahyami @atakanarikan @chrsvl @Ale-Cas @mcorbin @soumyamishra89 @allisonppy @sophiecornay-dev @pjlarpin @meikefeliciah @lurimm @BruneJamen
-/.claude-plugin/  @stefanoamorelli @ayoul3 @ariary @mahyami @atakanarikan @chrsvl @Ale-Cas @mcorbin @soumyamishra89 @allisonppy @sophiecornay-dev @pjlarpin @meikefeliciah @lurimm @BruneJamen
-/.codex-plugin/   @stefanoamorelli @ayoul3 @ariary @mahyami @atakanarikan @chrsvl @Ale-Cas @mcorbin @soumyamishra89 @allisonppy @sophiecornay-dev @pjlarpin @meikefeliciah @lurimm @BruneJamen
-/.agents/         @stefanoamorelli @ayoul3 @ariary @mahyami @atakanarikan @chrsvl @Ale-Cas @mcorbin @soumyamishra89 @allisonppy @sophiecornay-dev @pjlarpin @meikefeliciah @lurimm @BruneJamen
-/featured/        @stefanoamorelli @ayoul3 @ariary @mahyami @atakanarikan @chrsvl @Ale-Cas @mcorbin @soumyamishra89 @allisonppy @sophiecornay-dev @pjlarpin @meikefeliciah @lurimm @BruneJamen
-/LICENSE          @stefanoamorelli @ayoul3 @ariary @mahyami @atakanarikan @chrsvl @Ale-Cas @mcorbin @soumyamishra89 @allisonppy @sophiecornay-dev @pjlarpin @meikefeliciah @lurimm @BruneJamen
-/MAINTAINERS      @stefanoamorelli @ayoul3 @ariary @mahyami @atakanarikan @chrsvl @Ale-Cas @mcorbin @soumyamishra89 @allisonppy @sophiecornay-dev @pjlarpin @meikefeliciah @lurimm @BruneJamen
-/CODEOWNERS       @stefanoamorelli @ayoul3 @ariary @mahyami @atakanarikan @chrsvl @Ale-Cas @mcorbin @soumyamishra89 @allisonppy @sophiecornay-dev @pjlarpin @meikefeliciah @lurimm @BruneJamen
+/.github/         @ayoul3 @ariary @mahyami @atakanarikan @chrsvl @Ale-Cas @mcorbin @soumyamishra89 @allisonppy @sophiecornay-dev @pjlarpin @meikefeliciah @lurimm @BruneJamen
+/.claude-plugin/  @ayoul3 @ariary @mahyami @atakanarikan @chrsvl @Ale-Cas @mcorbin @soumyamishra89 @allisonppy @sophiecornay-dev @pjlarpin @meikefeliciah @lurimm @BruneJamen
+/.codex-plugin/   @ayoul3 @ariary @mahyami @atakanarikan @chrsvl @Ale-Cas @mcorbin @soumyamishra89 @allisonppy @sophiecornay-dev @pjlarpin @meikefeliciah @lurimm @BruneJamen
+/.agents/         @ayoul3 @ariary @mahyami @atakanarikan @chrsvl @Ale-Cas @mcorbin @soumyamishra89 @allisonppy @sophiecornay-dev @pjlarpin @meikefeliciah @lurimm @BruneJamen
+/featured/        @ayoul3 @ariary @mahyami @atakanarikan @chrsvl @Ale-Cas @mcorbin @soumyamishra89 @allisonppy @sophiecornay-dev @pjlarpin @meikefeliciah @lurimm @BruneJamen
+/LICENSE          @ayoul3 @ariary @mahyami @atakanarikan @chrsvl @Ale-Cas @mcorbin @soumyamishra89 @allisonppy @sophiecornay-dev @pjlarpin @meikefeliciah @lurimm @BruneJamen
+/MAINTAINERS      @ayoul3 @ariary @mahyami @atakanarikan @chrsvl @Ale-Cas @mcorbin @soumyamishra89 @allisonppy @sophiecornay-dev @pjlarpin @meikefeliciah @lurimm @BruneJamen
+/CODEOWNERS       @ayoul3 @ariary @mahyami @atakanarikan @chrsvl @Ale-Cas @mcorbin @soumyamishra89 @allisonppy @sophiecornay-dev @pjlarpin @meikefeliciah @lurimm @BruneJamen
