@@ -10,7 +10,7 @@
       "name": "alphacor-micro-urssaf",
       "source": "./community/alphacor-micro-urssaf",
       "description": "Prepares a French micro-entrepreneur's URSSAF declaration from cash actually received: amounts per activity box, card refunds and own-account transfers excluded, possible personal top-ups, loans and client refunds listed to confirm, estimated contributions, deadline, and the micro-enterprise and VAT franchise thresholds with the projected crossing month. Read-only.",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "category": "Community",
       "tags": [
         "auto-entrepreneur",
@@ -55,7 +55,7 @@
       "name": "argentier",
       "source": "./community/argentier",
       "description": "Finds the money a business can stop spending: true recurring run-rate, duplicate tools, ghost and new subscriptions, price increases and FX fees, with a ranked savings plan, cheaper alternatives and cancellation messages. Read-only.",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "category": "Community",
       "tags": [
         "argentier",
@@ -65,28 +65,6 @@
         "savings",
         "spend",
         "subscriptions"
-      ],
-      "author": {
-        "name": "Kevin MAMERI",
-        "url": "https://github.com/kevinMPO"
-      },
-      "license": "MIT"
-    },
-    {
-      "name": "argentier-btp",
-      "source": "./community/argentier-btp",
-      "description": "Quote-to-cash for French building trades: compliant quotes (VAT 20, 10, 5.5 percent or reverse charge, ten-year insurance mention), then deposit, progress and final invoices linked to the quote, retention tracking and payment links. Nothing is sent: quotes unsent, invoices as drafts, each confirmed by the user.",
-      "version": "0.1.0",
-      "category": "Community",
-      "tags": [
-        "argentier",
-        "artisans",
-        "btp",
-        "community",
-        "construction",
-        "invoices",
-        "qonto",
-        "quotes"
       ],
       "author": {
         "name": "Kevin MAMERI",
@@ -150,6 +128,28 @@
         "qonto",
         "referrals",
         "reviews"
+      ],
+      "author": {
+        "name": "Kevin MAMERI",
+        "url": "https://github.com/kevinMPO"
+      },
+      "license": "MIT"
+    },
+    {
+      "name": "argentier-construction-france",
+      "source": "./community/argentier-construction-france",
+      "description": "Quote-to-cash for French building trades: compliant quotes (VAT 20, 10, 5.5 percent or reverse charge, ten-year insurance mention), then deposit, progress and final invoices linked to the quote, retention tracking and payment links. Nothing is sent: quotes unsent, invoices as drafts, each confirmed by the user.",
+      "version": "0.1.0",
+      "category": "Community",
+      "tags": [
+        "argentier",
+        "artisans",
+        "btp",
+        "community",
+        "construction",
+        "invoices",
+        "qonto",
+        "quotes"
       ],
       "author": {
         "name": "Kevin MAMERI",
@@ -266,7 +266,7 @@
       "name": "argentier-upsell",
       "source": "./community/argentier-upsell",
       "description": "Measures which offers clients buy together or next, and how long after, from 24 months of invoice lines, lists the clients who bought one but not its complement, times the offer and writes it for each. Read-only.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "category": "Community",
       "tags": [
         "argentier",
@@ -284,8 +284,23 @@
       "license": "MIT"
     },
     {
-      "name": "cruscotto-fatture",
-      "source": "./community/cruscotto-fatture",
+      "name": "gdpr-register",
+      "source": "./community/gdpr-register",
+      "description": "GDPR Article 30 register drafted from a Qonto account's spending. Detects the SaaS tools that process personal data (CRM, email marketing, analytics, AI, cloud, payroll, support) in the debits, classifies them by processing activity (purpose, typical data categories, EU / non-EU vendor location)\u2026",
+      "version": "0.1.1",
+      "category": "Community",
+      "tags": [
+        "community"
+      ],
+      "author": {
+        "name": "seb",
+        "url": "https://github.com/SebDeNoocode"
+      },
+      "license": "MIT"
+    },
+    {
+      "name": "invoice-board-italy",
+      "source": "./community/invoice-board-italy",
       "description": "Turns the issued and received invoices on Qonto into one clear page for Italian businesses: pick the year and the month, see the totals at the top, filter by status and search by name. Highlights overdue invoices and invoices stuck or rejected at the SdI. On request it prepares a new invoice as a draft for a client the user chooses, and issues it to the SdI only after explicit confirmation.",
       "version": "0.1.0",
       "category": "Community",
@@ -306,6 +321,21 @@
       "license": "MIT"
     },
     {
+      "name": "invoice-limitation-guard-france",
+      "source": "./community/invoice-limitation-guard-france",
+      "description": "Legal expiry radar for unpaid client invoices on Qonto accounts (France). Every unpaid invoice has a legal death date \u2014 5 years between businesses (art. L110-4 French Commercial Code), 2 years against a consumer (art. L218-2 French Consumer Code). The skill scans the full invoice history, qualifies\u2026",
+      "version": "0.1.1",
+      "category": "Community",
+      "tags": [
+        "community"
+      ],
+      "author": {
+        "name": "seb",
+        "url": "https://github.com/SebDeNoocode"
+      },
+      "license": "MIT"
+    },
+    {
       "name": "meet2invoice",
       "source": "./community/meet2invoice",
       "description": "Turn a sales meeting artifact (transcript, notes, calendar event) into a Qonto quote and, on acceptance, a finalized invoice sent from Qonto \u2014 with VAT handled per country and a confirmation before every write.",
@@ -321,31 +351,8 @@
       "license": "MIT"
     },
     {
-      "name": "mpp-fin-exercice",
-      "source": "./community/mpp-fin-exercice",
-      "description": "For a French company at corporate tax (SAS, SASU, SARL, EURL), a few weeks before the fiscal year ends: estimates the year's result from Qonto, computes the corporate tax with official rates, then ranks the legal levers still open before closing (director pay vs dividends, current account interest, mileage allowance, equipment, cut-off), each with the amount at stake, the rule, its source and a date. Read-only on Qonto.",
-      "version": "0.2.0",
-      "category": "Community",
-      "tags": [
-        "closing",
-        "cloture",
-        "community",
-        "corporate-tax",
-        "dividends",
-        "france",
-        "impot-societes",
-        "year-end"
-      ],
-      "author": {
-        "name": "Ma Ptite Paperasse",
-        "url": "https://github.com/maptitepaperasse"
-      },
-      "homepage": "https://maptitepaperasse.fr",
-      "license": "MIT"
-    },
-    {
-      "name": "mpp-pre-compta",
-      "source": "./community/mpp-pre-compta",
+      "name": "mpp-books-ready-check-france",
+      "source": "./community/mpp-books-ready-check-france",
       "description": "For a French business on Qonto, before handing a period or fiscal year to the books: audits what is missing (receipts, unmatched supplier invoices, bank balance tie-out, internal transfers, VAT figures to check), proposes a French chart of accounts (PCG 2026) entry for every transaction with its VAT split, confidence and reason, and writes a pre-journal in the 18-column FEC layout that any accounting software can import. Read-only on Qonto.",
       "version": "0.2.0",
       "category": "Community",
@@ -368,8 +375,8 @@
       "license": "MIT"
     },
     {
-      "name": "mpp-tva-autoliquidation",
-      "source": "./community/mpp-tva-autoliquidation",
+      "name": "mpp-reverse-charge-vat-france",
+      "source": "./community/mpp-reverse-charge-vat-france",
       "description": "For a French VAT-registered company: finds the purchases from foreign suppliers in Qonto (SaaS, cloud, ads, EU goods, imports), sorts out which ones need French reverse-charge VAT (autoliquidation) and which do not (vendor already billed French VAT, foreign VAT billed by mistake), then gives the base and VAT per rate and the exact 3310-CA3 lines for the VAT due and the VAT deducted, with sources. Read-only on Qonto. Complements the CA3 preparer on the reverse-charge part.",
       "version": "0.2.0",
       "category": "Community",
@@ -383,6 +390,29 @@
         "saas",
         "tva",
         "vat"
+      ],
+      "author": {
+        "name": "Ma Ptite Paperasse",
+        "url": "https://github.com/maptitepaperasse"
+      },
+      "homepage": "https://maptitepaperasse.fr",
+      "license": "MIT"
+    },
+    {
+      "name": "mpp-year-end-tax-prep-france",
+      "source": "./community/mpp-year-end-tax-prep-france",
+      "description": "For a French company at corporate tax (SAS, SASU, SARL, EURL), a few weeks before the fiscal year ends: estimates the year's result from Qonto, computes the corporate tax with official rates, then ranks the legal levers still open before closing (director pay vs dividends, current account interest, mileage allowance, equipment, cut-off), each with the amount at stake, the rule, its source and a date. Read-only on Qonto.",
+      "version": "0.2.0",
+      "category": "Community",
+      "tags": [
+        "closing",
+        "cloture",
+        "community",
+        "corporate-tax",
+        "dividends",
+        "france",
+        "impot-societes",
+        "year-end"
       ],
       "author": {
         "name": "Ma Ptite Paperasse",
@@ -557,17 +587,17 @@
       "license": "MIT"
     },
     {
-      "name": "qonto-fisca-copilot",
-      "source": "./community/qonto-fisca-copilot",
-      "description": "Proactive tax co-pilot for a Qonto business account: detects the organization's country and legal form, scans a period's transactions and surfaces the tax reflexes a founder forgets (mileage, reverse-charge VAT on foreign SaaS, missing invoices, non-recoverable hotel VAT) plus under-used tax breaks, each with its source. Read-only on Qonto; writes the transactions to a local JSON file for its trigger script, reads receipts via get_attachment and optionally searches sanitized merchant names to resolve cities after user confirmation. Advisory only \u2014 not tax or financial advice.",
-      "version": "0.1.1",
+      "name": "qonto-fraud-sentinel",
+      "source": "./community/qonto-fraud-sentinel",
+      "description": "Morning bodyguard for Qonto accounts. Screens the latest transactions against a numbered baseline built from 3\u20136 months of history and flags what's unusual \u2014 never-seen beneficiary, amount 3\u00d7+ the counterparty's average, duplicate direct debit, odd hour or channel, bursts of small card debits\u2026 Optional: a Gmail draft of the daily digest.",
+      "version": "0.1.0",
       "category": "Community",
       "tags": [
         "community"
       ],
       "author": {
-        "name": "Fran\u00e7ois Guerlez (FRANSYS)",
-        "url": "https://github.com/fransys-code"
+        "name": "seb",
+        "url": "https://github.com/SebDeNoocode"
       },
       "license": "MIT"
     },
@@ -632,21 +662,6 @@
       "license": "MIT"
     },
     {
-      "name": "qonto-prescription-guard",
-      "source": "./community/qonto-prescription-guard",
-      "description": "Legal expiry radar for unpaid client invoices on Qonto accounts (France). Every unpaid invoice has a legal death date \u2014 5 years between businesses (art. L110-4 French Commercial Code), 2 years against a consumer (art. L218-2 French Consumer Code). The skill scans the full invoice history, qualifies\u2026",
-      "version": "0.1.1",
-      "category": "Community",
-      "tags": [
-        "community"
-      ],
-      "author": {
-        "name": "seb",
-        "url": "https://github.com/SebDeNoocode"
-      },
-      "license": "MIT"
-    },
-    {
       "name": "qonto-project-pnl",
       "source": "./community/qonto-project-pnl",
       "description": "Per-project P&L that lives in Notion. Maps Qonto labels to projects, computes each project's cashed revenue (paid client invoices matched to bank transactions), attributed costs, margin and monthly burn, and flags overdue invoices and unusual costs. With explicit consent, it creates or updates a dedicated \"Finance\" database in Notion, one entry per project, refreshed on every run. Read-only on the Qonto side.",
@@ -681,21 +696,6 @@
       "source": "./community/qonto-reimburse-batch",
       "description": "Batch expense reimbursement for teams on Qonto. Checks claims against a finance-controlled verified recipient list, receipts, duplicates and expense policy; prepares one pending grouped transfer request after explicit confirmation. Review every destination and amount in Qonto before SCA approval.",
       "version": "0.1.0",
-      "category": "Community",
-      "tags": [
-        "community"
-      ],
-      "author": {
-        "name": "seb",
-        "url": "https://github.com/SebDeNoocode"
-      },
-      "license": "MIT"
-    },
-    {
-      "name": "qonto-rgpd-register",
-      "source": "./community/qonto-rgpd-register",
-      "description": "GDPR Article 30 register drafted from a Qonto account's spending. Detects the SaaS tools that process personal data (CRM, email marketing, analytics, AI, cloud, payroll, support) in the debits, classifies them by processing activity (purpose, typical data categories, EU / non-EU vendor location)\u2026",
-      "version": "0.1.1",
       "category": "Community",
       "tags": [
         "community"
@@ -857,23 +857,17 @@
       "license": "MIT"
     },
     {
-      "name": "qonto-working-cap-bfr",
-      "source": "./community/qonto-working-cap-bfr",
-      "description": "Cash-flow and working-capital (BFR) assessment for Qonto business owners. Categorises transactions into Qonto cash flow categories (even without Qonto invoicing), builds a 13-week forecast with stress scenarios, models Overdraft, Pay Later and the Flex card, and gives the owner an interactive cash simulator.",
-      "version": "0.1.2",
+      "name": "tax-copilot",
+      "source": "./community/tax-copilot",
+      "description": "Proactive tax co-pilot for a Qonto business account: detects the organization's country and legal form, scans a period's transactions and surfaces the tax reflexes a founder forgets (mileage, reverse-charge VAT on foreign SaaS, missing invoices, non-recoverable hotel VAT) plus under-used tax breaks, each with its source. Read-only on Qonto; writes the transactions to a local JSON file for its trigger script, reads receipts via get_attachment and optionally searches sanitized merchant names to resolve cities after user confirmation. Advisory only \u2014 not tax or financial advice.",
+      "version": "0.1.1",
       "category": "Community",
       "tags": [
-        "cash-flow",
-        "categorisation",
-        "community",
-        "financing",
-        "forecast",
-        "treasury",
-        "working-capital"
+        "community"
       ],
       "author": {
-        "name": "Arnaud Alepee (Qonto)",
-        "email": "aalepee@gmail.com"
+        "name": "Fran\u00e7ois Guerlez (FRANSYS)",
+        "url": "https://github.com/fransys-code"
       },
       "license": "MIT"
     },
@@ -932,6 +926,27 @@
         "url": "https://wellapp.ai"
       },
       "homepage": "https://wellapp.ai/skills",
+      "license": "MIT"
+    },
+    {
+      "name": "working-capital",
+      "source": "./community/working-capital",
+      "description": "Cash-flow and working-capital (BFR) assessment for Qonto business owners. Categorises transactions into Qonto cash flow categories (even without Qonto invoicing), builds a 13-week forecast with stress scenarios, models Overdraft, Pay Later and the Flex card, and gives the owner an interactive cash simulator.",
+      "version": "0.1.2",
+      "category": "Community",
+      "tags": [
+        "cash-flow",
+        "categorisation",
+        "community",
+        "financing",
+        "forecast",
+        "treasury",
+        "working-capital"
+      ],
+      "author": {
+        "name": "Arnaud Alepee (Qonto)",
+        "email": "aalepee@gmail.com"
+      },
       "license": "MIT"
     }
   ]
