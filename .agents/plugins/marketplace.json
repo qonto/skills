@@ -196,6 +196,27 @@
       ]
     },
     {
+      "name": "argentier-lookalike-prospects",
+      "source": {
+        "source": "local",
+        "path": "./community/argentier-lookalike-prospects"
+      },
+      "description": "Profiles the best clients with the French company registry and finds 30 active lookalike companies that accept prospecting, or the towns to target when selling to individuals. Read-only on Qonto.",
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Community",
+      "tags": [
+        "argentier",
+        "community",
+        "lead generation",
+        "prospection",
+        "prospects",
+        "qonto",
+        "sirene"
+      ]
+    },
+    {
       "name": "argentier-price-update",
       "source": {
         "source": "local",
@@ -619,6 +640,21 @@
       ]
     },
     {
+      "name": "qonto-project-pnl",
+      "source": {
+        "source": "local",
+        "path": "./community/qonto-project-pnl"
+      },
+      "description": "Per-project P&L that lives in Notion. Maps Qonto labels to projects, computes each project's cashed revenue (paid client invoices matched to bank transactions), attributed costs, margin and monthly burn, and flags overdue invoices and unusual costs. With explicit consent, it creates or updates a dedicated \"Finance\" database in Notion, one entry per project, refreshed on every run. Read-only on the Qonto side.",
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Community",
+      "tags": [
+        "community"
+      ]
+    },
+    {
       "name": "qonto-receipt-hunter",
       "source": {
         "source": "local",
@@ -685,6 +721,21 @@
         "path": "./community/qonto-subscription-audit"
       },
       "description": "Complete recurring-spend audit for Qonto accounts. Inventories every recurring charge (cards AND direct debits) over 24\u201336 months, computes the TOTAL annualized subscription cost, classifies each line (\u2705 active \u00b7 \ud83d\udc65 duplicate \u00b7 \ud83e\udddf zombie, always user-confirmed \u00b7 \ud83c\udfa3 trial gone paid), catches nascent\u2026",
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Community",
+      "tags": [
+        "community"
+      ]
+    },
+    {
+      "name": "qonto-subscription-guardian",
+      "source": {
+        "source": "local",
+        "path": "./community/qonto-subscription-guardian"
+      },
+      "description": "Capped virtual cards for Qonto subscriptions. Detects recurring charges (cards and direct debits; monthly, quarterly and yearly) over 24 to 36 months to list subscription candidates, lets the user pick which ones to protect, then creates one dedicated virtual card per chosen subscription, capped at the current price plus a small margin. Each card is created one at a time, after explicit consent and the user's own strong customer authentication (SCA), and the plan's virtual-card allowance is checked first.",
       "policy": {
         "installation": "AVAILABLE"
       },
