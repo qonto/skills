@@ -25,6 +25,8 @@ everything in it. Please read the checklist before submitting.
 
 - [ ] The directory name matches the `name` in the frontmatter exactly
 - [ ] `name` is lowercase letters, numbers and hyphens only
+- [ ] `name` is in English, says what the skill does, and ends with the country when the skill covers only one
+      (for example `invoice-schedule-italy`)
 - [ ] `description` says both what the skill does and when to use it
 - [ ] `SKILL.md` is under roughly 500 lines, with detail moved to `references/`
 - [ ] The plugin lives in `community/<plugin-name>/` with a `.claude-plugin/plugin.json`
@@ -35,6 +37,8 @@ everything in it. Please read the checklist before submitting.
 - [ ] `python3 .github/format-check/format_check.py --base origin/main` passes
 - [ ] When updating a plugin that is already merged, `version` in `.claude-plugin/plugin.json` is bumped
       (the marketplace is generated, nothing to add there)
+- [ ] When renaming or removing a plugin that is already merged, a maintainer adds the former name to `RENAMES`
+      in `.github/scripts/marketplace.py` (the format check fails until then)
 
 ## Nothing private in this pull request
 

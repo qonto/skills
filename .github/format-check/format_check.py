@@ -12,6 +12,7 @@ behaviour are reviewed elsewhere; this gate only checks shape.
 from __future__ import annotations
 
 import argparse
+import ast
 import difflib
 import importlib.util
 import json
@@ -967,6 +968,69 @@ def check_manifest(rep: Report):
                 rep.add("fail", "manifest", f"{item.get('file')}: {err.get('message')}", file=str(item.get("file", "")))
 
 
+MARKETPLACE_SCRIPT = ".github/scripts/marketplace.py"
+
+
+def renames_in(source: str) -> dict:
+    """The `RENAMES` literal of a marketplace.py source, read without running it. Empty when absent or not a literal."""
+    try:
+        tree = ast.parse(source)
+    except SyntaxError:
+        return {}
+    for node in tree.body:
+        targets = node.targets if isinstance(node, ast.Assign) else [node.target] if isinstance(node, ast.AnnAssign) else []
+        if any(isinstance(t, ast.Name) and t.id == "RENAMES" for t in targets) and node.value is not None:
+            try:
+                value = ast.literal_eval(node.value)
+            except ValueError:
+                return {}
+            return value if isinstance(value, dict) else {}
+    return {}
+
+
+def plugin_names_at(base: str) -> set[str]:
+    paths = git_paths("ls-tree", "-r", "-z", "--name-only", base, "--", *PLUGIN_ROOTS)
+    return {p.split("/")[1] for p in paths if p.count("/") == 3 and p.endswith("/.claude-plugin/plugin.json")}
+
+
+def plugin_names_here() -> set[str]:
+    return {d.name for tier in PLUGIN_ROOTS if (ROOT / tier).is_dir() for d in (ROOT / tier).iterdir()
+            if (d / ".claude-plugin" / "plugin.json").is_file()}
+
+
+def check_renames(base: str, rep: Report):
+    """A plugin that leaves the marketplace keeps an entry in `RENAMES`, so Claude Code moves its installs."""
+    try:
+        base_source = git("show", f"{base}:{MARKETPLACE_SCRIPT}")
+    except subprocess.CalledProcessError:
+        base_source = ""
+    script = ROOT / MARKETPLACE_SCRIPT
+    head_source = read_text(script) if script.is_file() else ""
+    rename_findings(plugin_names_at(base), plugin_names_here(), renames_in(base_source), renames_in(head_source), rep)
+
+
+def rename_findings(before: set[str], after: set[str], old_map: dict, new_map: dict, rep: Report):
+    fix_where = f"in `RENAMES` in `{MARKETPLACE_SCRIPT}`"
+    for name in sorted(before - after):
+        if name not in new_map:
+            rep.add("fail", "rename", f"Plugin `{name}` leaves the marketplace without an entry in `RENAMES`.",
+                    file=MARKETPLACE_SCRIPT,
+                    fix=f'A maintainer adds `"{name}": "<new-name>"` {fix_where}, or `"{name}": None` if the plugin '
+                        "is removed. Claude Code then moves existing installs to the new name.")
+    for name, target in sorted(old_map.items()):
+        if name not in new_map:
+            rep.add("fail", "rename", f"`RENAMES` entry `{name}` was removed.", file=MARKETPLACE_SCRIPT,
+                    fix=f"Keep it {fix_where}: users who refresh the marketplace late still need every former name.")
+        elif new_map[name] != target and target not in new_map:
+            rep.add("fail", "rename", f"`RENAMES` entry `{name}` was changed from `{target}` to `{new_map[name]}`.",
+                    file=MARKETPLACE_SCRIPT,
+                    fix=f'Keep `"{name}": "{target}"` and add `"{target}": "<newer-name>"` {fix_where} instead.')
+    for name in sorted(after & set(new_map)):
+        rep.add("fail", "rename", f"Plugin name `{name}` is a former name listed in `RENAMES`.",
+                file=f"{CONTRIB_ROOT}/{name}" if (ROOT / CONTRIB_ROOT / name).is_dir() else MARKETPLACE_SCRIPT,
+                fix="Former names stay retired so installs keep resolving. Pick another name.")
+
+
 def check_plugin(name: str, rep: Report):
     pdir = ROOT / name   # <tier>/<plugin>
     if not pdir.is_dir():
@@ -1080,6 +1144,8 @@ def main() -> int:
     for name in rep.plugins:
         check_plugin(name, rep)
     check_manifest(rep)
+    if BASE:
+        check_renames(BASE, rep)
 
     md = markdown(rep)
     if args.annotations:
