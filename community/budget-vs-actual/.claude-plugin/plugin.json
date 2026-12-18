@@ -1,0 +1,13 @@
+{
+  "name": "budget-vs-actual",
+  "displayName": "Budget vs actual and year-end forecast",
+  "version": "0.1.0",
+  "description": "Monthly budget vs actual for a Qonto account, by cash flow category, and a year-end forecast that updates with every month closed: actuals to date plus the budget left. The budget and the months already closed stay in a Layerz model, so next month starts where this one ended. Reads Qonto, writes nothing to Qonto.",
+  "author": {
+    "name": "Anthony Barbey",
+    "url": "https://github.com/anthomakr"
+  },
+  "homepage": "https://layerz.cc",
+  "license": "MIT",
+  "keywords": ["budget", "budget vs actual", "forecast", "variance", "year-end", "rolling forecast", "prévisionnel", "budget vs réel", "atterrissage", "qonto", "layerz"]
+}
