@@ -38,7 +38,7 @@ Reply in the user's language:
 
 ## Rules
 
-- Read-only: no Qonto write tool is called, nothing is sent. The user decides, then creates the quote in Qonto (or with argentier-btp if installed).
+- Read-only: no Qonto write tool is called, nothing is sent. The user decides, then creates the quote in Qonto (or with argentier-construction-france if installed).
 - Potentials are estimates from the user's own history, labelled as such; prices come from the catalog or past invoices, never invented.
 - Messages go only to existing clients, about services like those they bought, each with an opt-out.
 - Client names are shown to the account owner only; a shareable version replaces them with Client A, B, C.
