@@ -158,6 +158,27 @@
       "license": "MIT"
     },
     {
+      "name": "argentier-dormant-clients",
+      "source": "./community/argentier-dormant-clients",
+      "description": "Finds recurring jobs coming due and clients gone quiet from 24 months of invoices, ranks them by revenue at stake, writes a message for each and prepares the renewal quote, created unsent after confirmation.",
+      "version": "0.1.0",
+      "category": "Community",
+      "tags": [
+        "argentier",
+        "clients",
+        "community",
+        "maintenance",
+        "qonto",
+        "relance",
+        "win-back"
+      ],
+      "author": {
+        "name": "Kevin MAMERI",
+        "url": "https://github.com/kevinMPO"
+      },
+      "license": "MIT"
+    },
+    {
       "name": "argentier-founder-pay",
       "source": "./community/argentier-founder-pay",
       "description": "Tells a founder how much the business can afford to pay them this month and next quarter, after commitments, tax provisions and a safety buffer, and compares the ways to take it by legal form (France). Read-only.",
@@ -171,6 +192,27 @@
         "qonto",
         "remuneration",
         "salary"
+      ],
+      "author": {
+        "name": "Kevin MAMERI",
+        "url": "https://github.com/kevinMPO"
+      },
+      "license": "MIT"
+    },
+    {
+      "name": "argentier-lookalike-prospects",
+      "source": "./community/argentier-lookalike-prospects",
+      "description": "Profiles the best clients with the French company registry and finds 30 active lookalike companies that accept prospecting, or the towns to target when selling to individuals. Read-only on Qonto.",
+      "version": "0.1.0",
+      "category": "Community",
+      "tags": [
+        "argentier",
+        "community",
+        "lead generation",
+        "prospection",
+        "prospects",
+        "qonto",
+        "sirene"
       ],
       "author": {
         "name": "Kevin MAMERI",
@@ -238,6 +280,28 @@
       "author": {
         "name": "Kevin MAMERI",
         "url": "https://github.com/kevinMPO"
+      },
+      "license": "MIT"
+    },
+    {
+      "name": "cruscotto-fatture",
+      "source": "./community/cruscotto-fatture",
+      "description": "Turns the issued and received invoices on Qonto into one clear page for Italian businesses: pick the year and the month, see the totals at the top, filter by status and search by name. Highlights overdue invoices and invoices stuck or rejected at the SdI. On request it prepares a new invoice as a draft for a client the user chooses, and issues it to the SdI only after explicit confirmation.",
+      "version": "0.1.0",
+      "category": "Community",
+      "tags": [
+        "community",
+        "dashboard",
+        "e-invoicing",
+        "invoices",
+        "italy",
+        "payables",
+        "receivables",
+        "sdi"
+      ],
+      "author": {
+        "name": "C&B Accounting & Consulting",
+        "url": "https://cbstudiocommerciale.com"
       },
       "license": "MIT"
     },
@@ -583,6 +647,21 @@
       "license": "MIT"
     },
     {
+      "name": "qonto-project-pnl",
+      "source": "./community/qonto-project-pnl",
+      "description": "Per-project P&L that lives in Notion. Maps Qonto labels to projects, computes each project's cashed revenue (paid client invoices matched to bank transactions), attributed costs, margin and monthly burn, and flags overdue invoices and unusual costs. With explicit consent, it creates or updates a dedicated \"Finance\" database in Notion, one entry per project, refreshed on every run. Read-only on the Qonto side.",
+      "version": "0.1.0",
+      "category": "Community",
+      "tags": [
+        "community"
+      ],
+      "author": {
+        "name": "seb",
+        "url": "https://github.com/SebDeNoocode"
+      },
+      "license": "MIT"
+    },
+    {
       "name": "qonto-receipt-hunter",
       "source": "./community/qonto-receipt-hunter",
       "description": "Receipt hunter for Qonto accounts. Finds transactions missing their receipt, ranks them by urgency (recoverable VAT at stake, amount, age), then hunts the original receipts down in connected sources \u2014 Gmail (merchant/amount/date search around the purchase date) and Google Drive \u2014 and attaches each\u2026",
@@ -673,6 +752,21 @@
       "license": "MIT"
     },
     {
+      "name": "qonto-subscription-guardian",
+      "source": "./community/qonto-subscription-guardian",
+      "description": "Capped virtual cards for Qonto subscriptions. Detects recurring charges (cards and direct debits; monthly, quarterly and yearly) over 24 to 36 months to list subscription candidates, lets the user pick which ones to protect, then creates one dedicated virtual card per chosen subscription, capped at the current price plus a small margin. Each card is created one at a time, after explicit consent and the user's own strong customer authentication (SCA), and the plan's virtual-card allowance is checked first.",
+      "version": "0.1.0",
+      "category": "Community",
+      "tags": [
+        "community"
+      ],
+      "author": {
+        "name": "seb",
+        "url": "https://github.com/SebDeNoocode"
+      },
+      "license": "MIT"
+    },
+    {
       "name": "qonto-supplier-detective",
       "source": "./community/qonto-supplier-detective",
       "description": "Forensic audit of supplier invoices and payments on a Qonto account. Sweeps every supplier invoice and every debit to find money leaking out \u2014 duplicate invoices, invoices paid twice, invoice-vs-payment amount gaps, and the highest-value security signal, a known supplier whose payment IBAN suddenly\u2026",
@@ -722,6 +816,21 @@
       "source": "./community/qonto-tax-radar",
       "description": "French tax pre-audit (\"pr\u00e9-contr\u00f4le fiscal\") for Qonto accounts, 100% read-only. Screens transactions against the 8 verification axes real DGFIP auditors use \u2014 lavish expenses, personal spending booked as business, director's current account, VAT deducted vs receipts on file, benefits in kind\u2026",
       "version": "0.1.1",
+      "category": "Community",
+      "tags": [
+        "community"
+      ],
+      "author": {
+        "name": "seb",
+        "url": "https://github.com/SebDeNoocode"
+      },
+      "license": "MIT"
+    },
+    {
+      "name": "qonto-true-margin",
+      "source": "./community/qonto-true-margin",
+      "description": "Real-cost pricing for e-commerce on Qonto. Rebuilds the true contribution margin per product from what actually left the bank account (payment-provider fees really debited, FX costs, real carrier invoices, supplier purchases), counts the cost of goods on the units sold, flags products sold at a loss and proposes corrected prices. Prices are applied in Shopify only after explicit line-by-line validation; nothing is written on the Qonto side.",
+      "version": "0.1.0",
       "category": "Community",
       "tags": [
         "community"
