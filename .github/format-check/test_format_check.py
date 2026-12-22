@@ -389,25 +389,46 @@ class PackageExecutionTests(unittest.TestCase):
 
 
 class RenameTests(unittest.TestCase):
-    def findings(self, before, after, old_map, new_map):
+    def findings(self, before, after, old_map, new_map, readme=None):
         report = fc.Report()
-        fc.rename_findings(set(before), set(after), old_map, new_map, report)
+        listed = set(before) if readme is None else set(readme)
+        fc.rename_findings(set(before), set(after), old_map, new_map, listed, report)
         return [f.message for f in report.findings if f.check == "rename"]
 
     def test_renamed_plugin_needs_an_entry(self):
         self.assertEqual(len(self.findings({"old"}, {"new"}, {}, {})), 1)
         self.assertEqual(self.findings({"old"}, {"new"}, {}, {"old": "new"}), [])
 
-    def test_removed_plugin_can_map_to_none(self):
-        self.assertEqual(self.findings({"old"}, set(), {}, {"old": None}), [])
+    def test_renamed_plugin_needs_a_readme_line(self):
+        found = self.findings({"old"}, {"new"}, {}, {"old": "new"}, readme=set())
+        self.assertEqual(len(found), 1)
+        self.assertIn("README", found[0])
+
+    def test_removed_plugin_can_map_to_none_without_a_readme_line(self):
+        self.assertEqual(self.findings({"old"}, set(), {}, {"old": None}, readme=set()), [])
 
     def test_entries_cannot_be_dropped_or_repointed(self):
         self.assertEqual(len(self.findings(set(), {"new"}, {"old": "new"}, {})), 1)
         self.assertEqual(len(self.findings(set(), {"new", "other"}, {"old": "new"}, {"old": "other"})), 1)
 
+    def test_repointing_past_a_renamed_target_must_keep_the_destination(self):
+        found = self.findings({"mid", "other"}, {"last", "other"}, {"old": "mid"}, {"old": "other", "mid": "last"})
+        self.assertEqual(len(found), 1)
+
+    def test_removed_entry_cannot_be_revived(self):
+        report = fc.Report()
+        fc.rename_findings(set(), {"new"}, {"old": None}, {"old": "new"}, set(), report)
+        self.assertEqual(len(report.findings), 1)
+        self.assertNotIn('"None"', report.findings[0].fix)
+
     def test_chaining_a_second_rename_passes(self):
         self.assertEqual(self.findings({"mid"}, {"last"}, {"old": "mid"}, {"old": "mid", "mid": "last"}), [])
         self.assertEqual(self.findings({"mid"}, {"last"}, {"old": "mid"}, {"old": "last", "mid": "last"}), [])
+
+    def test_entries_must_lead_to_a_plugin(self):
+        self.assertEqual(len(self.findings({"old"}, {"new"}, {}, {"old": "nwe"})), 1)
+        self.assertEqual(len(self.findings(set(), {"new"}, {}, {"a": "b", "b": "a"})), 2)
+        self.assertEqual(self.findings({"b"}, set(), {"a": "b"}, {"a": "b", "b": None}), [])
 
     def test_former_name_cannot_be_reused(self):
         self.assertEqual(len(self.findings(set(), {"old", "new"}, {"old": "new"}, {"old": "new"})), 1)
@@ -418,6 +439,11 @@ class RenameTests(unittest.TestCase):
         self.assertEqual(fc.renames_in("RENAMES = build()"), {})
         self.assertEqual(fc.renames_in("X = 1"), {})
 
+    def test_readme_names_come_from_the_renamed_section_only(self):
+        readme = "## Install\n`before`\n\n## Renamed skills\n\n| `old` | `new` |\n\n## Contribute\n`after`\n"
+        self.assertEqual(fc.renamed_in_readme(readme), {"old", "new"})
+        self.assertEqual(fc.renamed_in_readme("## Install\n`old`\n"), set())
+
 
 class RenameRepoTests(unittest.TestCase):
     def setUp(self):
@@ -425,13 +451,13 @@ class RenameRepoTests(unittest.TestCase):
         self.root = Path(self.temp.name)
         self.old_root = fc.ROOT
         fc.ROOT = self.root
-        self.git("init", "-q")
+        self.git("init", "-q", "-b", "main")
         self.git("config", "user.email", "test@example.com")
         self.git("config", "user.name", "Test")
-        self.plugin("old")
-        self.git("add", "-A")
-        self.git("commit", "-q", "-m", "base")
-        self.base = fc.git("rev-parse", "HEAD").strip()
+        self.write("community/old/.claude-plugin/plugin.json", json.dumps({"name": "old"}))
+        self.write(".github/scripts/marketplace.py", "RENAMES = {}\n")
+        self.commit("base")
+        self.git("checkout", "-qb", "contributor")
 
     def tearDown(self):
         fc.ROOT = self.old_root
@@ -440,23 +466,51 @@ class RenameRepoTests(unittest.TestCase):
     def git(self, *args):
         fc.subprocess.run(["git", *args], cwd=self.root, check=True, capture_output=True)
 
-    def plugin(self, name):
-        path = self.root / "community" / name / ".claude-plugin" / "plugin.json"
-        path.parent.mkdir(parents=True)
-        path.write_text(json.dumps({"name": name}))
+    def write(self, name, content):
+        path = self.root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(content)
 
-    def check(self):
-        report = fc.Report()
-        fc.check_renames(self.base, report)
-        return [f for f in report.findings if f.check == "rename"]
+    def commit(self, message):
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", message)
 
-    def test_rename_in_the_working_tree_needs_a_marketplace_entry(self):
+    def rename(self, entry):
         self.git("mv", "community/old", "community/new")
-        self.assertEqual(len(self.check()), 1)
-        script = self.root / ".github" / "scripts" / "marketplace.py"
-        script.parent.mkdir(parents=True)
-        script.write_text('RENAMES = {"old": "new"}\n')
-        self.assertEqual(self.check(), [])
+        self.write("README.md", "## Renamed skills\n\n| `old` | `new` |\n")
+        if entry:
+            self.write(".github/scripts/marketplace.py", 'RENAMES = {"old": "new"}\n')
+        self.commit("rename")
+
+    def check(self, base, head="HEAD"):
+        report = fc.Report()
+        fc.check_renames(base, head, report)
+        return [f.message for f in report.findings if f.check == "rename"]
+
+    def check_like_ci(self):
+        head = fc.git("rev-parse", "HEAD").strip()
+        self.git("checkout", "-q", "main")
+        self.git("update-ref", "refs/remotes/origin/main", "main")
+        self.git("update-ref", "refs/pull/7/head", head)
+        base = fc.subprocess.run(["bash", str(HERE / "prepare_checkout.sh"), "pull_request_target", head, "7"],
+                                 cwd=self.root, check=True, capture_output=True, text=True).stdout.strip()
+        self.assertEqual((self.root / ".github/scripts/marketplace.py").read_text(), "RENAMES = {}\n")
+        return self.check(base)
+
+    def test_ci_checkout_sees_the_entry_added_by_the_pull_request(self):
+        self.rename(entry=True)
+        self.assertEqual(self.check_like_ci(), [])
+
+    def test_ci_checkout_fails_a_rename_without_an_entry(self):
+        self.rename(entry=False)
+        self.assertEqual(len(self.check_like_ci()), 1)
+
+    def test_plugin_added_to_main_after_the_fork_is_not_a_removal(self):
+        self.git("checkout", "-q", "main")
+        self.write("community/later/.claude-plugin/plugin.json", json.dumps({"name": "later"}))
+        self.commit("main advances")
+        self.git("checkout", "-q", "contributor")
+        self.assertEqual(self.check("main"), [])
 
 
 if __name__ == "__main__":
