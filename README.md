@@ -37,6 +37,23 @@ Run `/mcp` to sign in to Qonto, then add the marketplace and the plugins you wan
 
 Every plugin in the table below installs as `<plugin>@qonto`. Pull updates with `/plugin marketplace update qonto`.
 
+Auto-update is off for this marketplace by default. To get new versions without asking, run `/plugin`, open
+**Marketplaces**, select `qonto` and turn auto-update on. Or add this to `~/.claude/settings.json`, or to a
+project's `.claude/settings.json` to turn it on for everyone working in that project:
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "qonto": {
+      "source": { "source": "github", "repo": "qonto/skills" },
+      "autoUpdate": true
+    }
+  }
+}
+```
+
+An admin can set the same entry in managed settings to turn it on for the whole organization.
+
 </details>
 
 <details>
@@ -88,6 +105,28 @@ It asks which skills to install and for which agents. `--skill veto` picks one s
 project. Needs Node.js 22.20 or later.
 
 </details>
+
+## Renamed skills
+
+These skills now have English names.
+
+| Old name | New name |
+|---|---|
+| `mpp-fin-exercice` | `mpp-year-end-tax-prep-france` |
+| `mpp-pre-compta` | `mpp-books-ready-check-france` |
+| `mpp-tva-autoliquidation` | `mpp-reverse-charge-vat-france` |
+| `qonto-rgpd-register` | `gdpr-register` |
+| `qonto-fisca-copilot` | `tax-copilot` |
+| `qonto-prescription-guard` | `invoice-limitation-guard-france` |
+| `qonto-working-cap-bfr` | `working-capital` |
+| `argentier-btp` | `argentier-construction-france` |
+| `cruscotto-fatture` | `invoice-board-italy` |
+
+In Claude Code, an installed plugin moves to its new name, with its settings, once the marketplace is refreshed:
+with auto-update on, or by running `/plugin marketplace update qonto`.
+
+In Codex, Copilot CLI and the skills CLI, a copy installed under an old name gets no more updates. Remove it the way
+you installed it, then install the new name with the commands above.
 
 ## Contribute
 

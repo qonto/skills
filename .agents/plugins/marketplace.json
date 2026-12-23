@@ -69,28 +69,6 @@
       ]
     },
     {
-      "name": "argentier-btp",
-      "source": {
-        "source": "local",
-        "path": "./community/argentier-btp"
-      },
-      "description": "Quote-to-cash for French building trades: compliant quotes (VAT 20, 10, 5.5 percent or reverse charge, ten-year insurance mention), then deposit, progress and final invoices linked to the quote, retention tracking and payment links. Nothing is sent: quotes unsent, invoices as drafts, each confirmed by the user.",
-      "policy": {
-        "installation": "AVAILABLE"
-      },
-      "category": "Community",
-      "tags": [
-        "argentier",
-        "artisans",
-        "btp",
-        "community",
-        "construction",
-        "invoices",
-        "qonto",
-        "quotes"
-      ]
-    },
-    {
       "name": "argentier-cash-forecast",
       "source": {
         "source": "local",
@@ -151,6 +129,28 @@
         "qonto",
         "referrals",
         "reviews"
+      ]
+    },
+    {
+      "name": "argentier-construction-france",
+      "source": {
+        "source": "local",
+        "path": "./community/argentier-construction-france"
+      },
+      "description": "Quote-to-cash for French building trades: compliant quotes (VAT 20, 10, 5.5 percent or reverse charge, ten-year insurance mention), then deposit, progress and final invoices linked to the quote, retention tracking and payment links. Nothing is sent: quotes unsent, invoices as drafts, each confirmed by the user.",
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Community",
+      "tags": [
+        "argentier",
+        "artisans",
+        "btp",
+        "community",
+        "construction",
+        "invoices",
+        "qonto",
+        "quotes"
       ]
     },
     {
@@ -280,10 +280,25 @@
       ]
     },
     {
-      "name": "cruscotto-fatture",
+      "name": "gdpr-register",
       "source": {
         "source": "local",
-        "path": "./community/cruscotto-fatture"
+        "path": "./community/gdpr-register"
+      },
+      "description": "GDPR Article 30 register drafted from a Qonto account's spending. Detects the SaaS tools that process personal data (CRM, email marketing, analytics, AI, cloud, payroll, support) in the debits, classifies them by processing activity (purpose, typical data categories, EU / non-EU vendor location)\u2026",
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Community",
+      "tags": [
+        "community"
+      ]
+    },
+    {
+      "name": "invoice-board-italy",
+      "source": {
+        "source": "local",
+        "path": "./community/invoice-board-italy"
       },
       "description": "Turns the issued and received invoices on Qonto into one clear page for Italian businesses: pick the year and the month, see the totals at the top, filter by status and search by name. Highlights overdue invoices and invoices stuck or rejected at the SdI. On request it prepares a new invoice as a draft for a client the user chooses, and issues it to the SdI only after explicit confirmation.",
       "policy": {
@@ -302,6 +317,21 @@
       ]
     },
     {
+      "name": "invoice-limitation-guard-france",
+      "source": {
+        "source": "local",
+        "path": "./community/invoice-limitation-guard-france"
+      },
+      "description": "Legal expiry radar for unpaid client invoices on Qonto accounts (France). Every unpaid invoice has a legal death date \u2014 5 years between businesses (art. L110-4 French Commercial Code), 2 years against a consumer (art. L218-2 French Consumer Code). The skill scans the full invoice history, qualifies\u2026",
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Community",
+      "tags": [
+        "community"
+      ]
+    },
+    {
       "name": "meet2invoice",
       "source": {
         "source": "local",
@@ -317,32 +347,10 @@
       ]
     },
     {
-      "name": "mpp-fin-exercice",
+      "name": "mpp-books-ready-check-france",
       "source": {
         "source": "local",
-        "path": "./community/mpp-fin-exercice"
-      },
-      "description": "For a French company at corporate tax (SAS, SASU, SARL, EURL), a few weeks before the fiscal year ends: estimates the year's result from Qonto, computes the corporate tax with official rates, then ranks the legal levers still open before closing (director pay vs dividends, current account interest, mileage allowance, equipment, cut-off), each with the amount at stake, the rule, its source and a date. Read-only on Qonto.",
-      "policy": {
-        "installation": "AVAILABLE"
-      },
-      "category": "Community",
-      "tags": [
-        "closing",
-        "cloture",
-        "community",
-        "corporate-tax",
-        "dividends",
-        "france",
-        "impot-societes",
-        "year-end"
-      ]
-    },
-    {
-      "name": "mpp-pre-compta",
-      "source": {
-        "source": "local",
-        "path": "./community/mpp-pre-compta"
+        "path": "./community/mpp-books-ready-check-france"
       },
       "description": "For a French business on Qonto, before handing a period or fiscal year to the books: audits what is missing (receipts, unmatched supplier invoices, bank balance tie-out, internal transfers, VAT figures to check), proposes a French chart of accounts (PCG 2026) entry for every transaction with its VAT split, confidence and reason, and writes a pre-journal in the 18-column FEC layout that any accounting software can import. Read-only on Qonto.",
       "policy": {
@@ -362,10 +370,10 @@
       ]
     },
     {
-      "name": "mpp-tva-autoliquidation",
+      "name": "mpp-reverse-charge-vat-france",
       "source": {
         "source": "local",
-        "path": "./community/mpp-tva-autoliquidation"
+        "path": "./community/mpp-reverse-charge-vat-france"
       },
       "description": "For a French VAT-registered company: finds the purchases from foreign suppliers in Qonto (SaaS, cloud, ads, EU goods, imports), sorts out which ones need French reverse-charge VAT (autoliquidation) and which do not (vendor already billed French VAT, foreign VAT billed by mistake), then gives the base and VAT per rate and the exact 3310-CA3 lines for the VAT due and the VAT deducted, with sources. Read-only on Qonto. Complements the CA3 preparer on the reverse-charge part.",
       "policy": {
@@ -382,6 +390,28 @@
         "saas",
         "tva",
         "vat"
+      ]
+    },
+    {
+      "name": "mpp-year-end-tax-prep-france",
+      "source": {
+        "source": "local",
+        "path": "./community/mpp-year-end-tax-prep-france"
+      },
+      "description": "For a French company at corporate tax (SAS, SASU, SARL, EURL), a few weeks before the fiscal year ends: estimates the year's result from Qonto, computes the corporate tax with official rates, then ranks the legal levers still open before closing (director pay vs dividends, current account interest, mileage allowance, equipment, cut-off), each with the amount at stake, the rule, its source and a date. Read-only on Qonto.",
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Community",
+      "tags": [
+        "closing",
+        "cloture",
+        "community",
+        "corporate-tax",
+        "dividends",
+        "france",
+        "impot-societes",
+        "year-end"
       ]
     },
     {
@@ -550,12 +580,12 @@
       ]
     },
     {
-      "name": "qonto-fisca-copilot",
+      "name": "qonto-fraud-sentinel",
       "source": {
         "source": "local",
-        "path": "./community/qonto-fisca-copilot"
+        "path": "./community/qonto-fraud-sentinel"
       },
-      "description": "Proactive tax co-pilot for a Qonto business account: detects the organization's country and legal form, scans a period's transactions and surfaces the tax reflexes a founder forgets (mileage, reverse-charge VAT on foreign SaaS, missing invoices, non-recoverable hotel VAT) plus under-used tax breaks, each with its source. Read-only on Qonto; writes the transactions to a local JSON file for its trigger script, reads receipts via get_attachment and optionally searches sanitized merchant names to resolve cities after user confirmation. Advisory only \u2014 not tax or financial advice.",
+      "description": "Morning bodyguard for Qonto accounts. Screens the latest transactions against a numbered baseline built from 3\u20136 months of history and flags what's unusual \u2014 never-seen beneficiary, amount 3\u00d7+ the counterparty's average, duplicate direct debit, odd hour or channel, bursts of small card debits\u2026 Optional: a Gmail draft of the daily digest.",
       "policy": {
         "installation": "AVAILABLE"
       },
@@ -640,21 +670,6 @@
       ]
     },
     {
-      "name": "qonto-prescription-guard",
-      "source": {
-        "source": "local",
-        "path": "./community/qonto-prescription-guard"
-      },
-      "description": "Legal expiry radar for unpaid client invoices on Qonto accounts (France). Every unpaid invoice has a legal death date \u2014 5 years between businesses (art. L110-4 French Commercial Code), 2 years against a consumer (art. L218-2 French Consumer Code). The skill scans the full invoice history, qualifies\u2026",
-      "policy": {
-        "installation": "AVAILABLE"
-      },
-      "category": "Community",
-      "tags": [
-        "community"
-      ]
-    },
-    {
       "name": "qonto-project-pnl",
       "source": {
         "source": "local",
@@ -691,21 +706,6 @@
         "path": "./community/qonto-reimburse-batch"
       },
       "description": "Batch expense reimbursement for teams on Qonto. Checks claims against a finance-controlled verified recipient list, receipts, duplicates and expense policy; prepares one pending grouped transfer request after explicit confirmation. Review every destination and amount in Qonto before SCA approval.",
-      "policy": {
-        "installation": "AVAILABLE"
-      },
-      "category": "Community",
-      "tags": [
-        "community"
-      ]
-    },
-    {
-      "name": "qonto-rgpd-register",
-      "source": {
-        "source": "local",
-        "path": "./community/qonto-rgpd-register"
-      },
-      "description": "GDPR Article 30 register drafted from a Qonto account's spending. Detects the SaaS tools that process personal data (CRM, email marketing, analytics, AI, cloud, payroll, support) in the debits, classifies them by processing activity (purpose, typical data categories, EU / non-EU vendor location)\u2026",
       "policy": {
         "installation": "AVAILABLE"
       },
@@ -865,24 +865,18 @@
       ]
     },
     {
-      "name": "qonto-working-cap-bfr",
+      "name": "tax-copilot",
       "source": {
         "source": "local",
-        "path": "./community/qonto-working-cap-bfr"
+        "path": "./community/tax-copilot"
       },
-      "description": "Cash-flow and working-capital (BFR) assessment for Qonto business owners. Categorises transactions into Qonto cash flow categories (even without Qonto invoicing), builds a 13-week forecast with stress scenarios, models Overdraft, Pay Later and the Flex card, and gives the owner an interactive cash simulator.",
+      "description": "Proactive tax co-pilot for a Qonto business account: detects the organization's country and legal form, scans a period's transactions and surfaces the tax reflexes a founder forgets (mileage, reverse-charge VAT on foreign SaaS, missing invoices, non-recoverable hotel VAT) plus under-used tax breaks, each with its source. Read-only on Qonto; writes the transactions to a local JSON file for its trigger script, reads receipts via get_attachment and optionally searches sanitized merchant names to resolve cities after user confirmation. Advisory only \u2014 not tax or financial advice.",
       "policy": {
         "installation": "AVAILABLE"
       },
       "category": "Community",
       "tags": [
-        "cash-flow",
-        "categorisation",
-        "community",
-        "financing",
-        "forecast",
-        "treasury",
-        "working-capital"
+        "community"
       ]
     },
     {
@@ -939,6 +933,27 @@
         "mrr",
         "runway",
         "well"
+      ]
+    },
+    {
+      "name": "working-capital",
+      "source": {
+        "source": "local",
+        "path": "./community/working-capital"
+      },
+      "description": "Cash-flow and working-capital (BFR) assessment for Qonto business owners. Categorises transactions into Qonto cash flow categories (even without Qonto invoicing), builds a 13-week forecast with stress scenarios, models Overdraft, Pay Later and the Flex card, and gives the owner an interactive cash simulator.",
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Community",
+      "tags": [
+        "cash-flow",
+        "categorisation",
+        "community",
+        "financing",
+        "forecast",
+        "treasury",
+        "working-capital"
       ]
     }
   ]

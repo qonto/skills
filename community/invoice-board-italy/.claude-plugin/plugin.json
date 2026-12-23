@@ -1,0 +1,20 @@
+{
+  "name": "invoice-board-italy",
+  "displayName": "Invoice board: issued and received, month by month (Italy)",
+  "version": "0.1.0",
+  "description": "Turns the issued and received invoices on Qonto into one clear page for Italian businesses: pick the year and the month, see the totals at the top, filter by status and search by name. Highlights overdue invoices and invoices stuck or rejected at the SdI. On request it prepares a new invoice as a draft for a client the user chooses, and issues it to the SdI only after explicit confirmation.",
+  "author": {
+    "name": "C&B Accounting & Consulting",
+    "url": "https://cbstudiocommerciale.com"
+  },
+  "license": "MIT",
+  "keywords": [
+    "italy",
+    "invoices",
+    "dashboard",
+    "receivables",
+    "payables",
+    "sdi",
+    "e-invoicing"
+  ]
+}
