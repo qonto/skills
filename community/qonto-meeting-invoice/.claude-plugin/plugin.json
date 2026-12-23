@@ -1,0 +1,11 @@
+{
+  "name": "qonto-meeting-invoice",
+  "displayName": "Sales call to quote",
+  "version": "0.1.0",
+  "description": "Turns a sales-call transcript into a Qonto quote or invoice. Extracts the negotiated terms (deliverables, quantities, prices, payment terms), matches them against the Qonto product catalog and client records, and creates the document as a draft. Nothing is sent until the user confirms again, once the line-by-line recap and the recipient have been shown.",
+  "author": {
+    "name": "seb",
+    "url": "https://github.com/SebDeNoocode"
+  },
+  "license": "MIT"
+}
