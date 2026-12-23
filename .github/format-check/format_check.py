@@ -12,6 +12,7 @@ behaviour are reviewed elsewhere; this gate only checks shape.
 from __future__ import annotations
 
 import argparse
+import ast
 import difflib
 import importlib.util
 import json
@@ -967,6 +968,109 @@ def check_manifest(rep: Report):
                 rep.add("fail", "manifest", f"{item.get('file')}: {err.get('message')}", file=str(item.get("file", "")))
 
 
+MARKETPLACE_SCRIPT = ".github/scripts/marketplace.py"
+README_RENAMES = "Renamed skills"
+
+
+def renames_in(source: str) -> dict:
+    """The `RENAMES` literal of a marketplace.py source, read without running it. Empty when absent or not a literal."""
+    try:
+        tree = ast.parse(source)
+    except SyntaxError:
+        return {}
+    for node in tree.body:
+        targets = node.targets if isinstance(node, ast.Assign) else [node.target] if isinstance(node, ast.AnnAssign) else []
+        if any(isinstance(t, ast.Name) and t.id == "RENAMES" for t in targets) and node.value is not None:
+            try:
+                value = ast.literal_eval(node.value)
+            except (ValueError, TypeError):
+                return {}
+            return value if isinstance(value, dict) and all(isinstance(k, str) for k in value) else {}
+    return {}
+
+
+def plugin_names_at(ref: str) -> set[str]:
+    paths = git_paths("ls-tree", "-r", "-z", "--name-only", ref, "--", *PLUGIN_ROOTS)
+    return {p.split("/")[1] for p in paths if p.count("/") == 3 and p.endswith("/.claude-plugin/plugin.json")}
+
+
+def file_at(ref: str, path: str) -> str:
+    """The committed content of a file, empty when the ref has no such file."""
+    try:
+        return git("show", f"{ref}:{path}")
+    except subprocess.CalledProcessError:
+        return ""
+
+
+def renamed_in_readme(readme: str) -> set[str]:
+    """The names in backticks under the README's `Renamed skills` heading."""
+    section = re.search(rf"^## {README_RENAMES}[ \t]*\n(.*?)(?=^## |\Z)", readme, re.M | re.S)
+    return set(re.findall(r"`([^`\n]+)`", section.group(1))) if section else set()
+
+
+def rename_end(name: str, renames: dict, plugins: set[str]) -> tuple[bool, str | None]:
+    """Follow a former name to the end of its chain: (True, plugin), (True, None) when removed, (False, None) when broken."""
+    seen = set()
+    while name in renames:
+        if name in seen:
+            return False, None
+        seen.add(name)
+        name = renames[name]
+        if name is None:
+            return True, None
+        if not isinstance(name, str):
+            return False, None
+    return (True, name) if name in plugins else (False, None)
+
+
+def check_renames(base: str, head: str, rep: Report):
+    """A plugin that leaves the marketplace keeps an entry in `RENAMES`, so Claude Code moves its installs, and a
+    renamed one is listed in the README, because Codex and the other agents move nothing."""
+    # In CI the worktree holds main's .github/, so the pull request's own map is only in the head commit. The merge
+    # base keeps plugins that main gained after a local branch forked from looking removed.
+    fork = git("merge-base", base, head).strip()
+    rename_findings(plugin_names_at(fork), plugin_names_at(head), renames_in(file_at(fork, MARKETPLACE_SCRIPT)),
+                    renames_in(file_at(head, MARKETPLACE_SCRIPT)), renamed_in_readme(file_at(head, "README.md")), rep)
+
+
+def rename_findings(before: set[str], after: set[str], old_map: dict, new_map: dict, readme_names: set[str], rep: Report):
+    fix_where = f"in `RENAMES` in `{MARKETPLACE_SCRIPT}`"
+    for name in sorted(before - after):
+        if name not in new_map:
+            rep.add("fail", "rename", f"Plugin `{name}` leaves the marketplace without an entry in `RENAMES`.",
+                    file=MARKETPLACE_SCRIPT,
+                    fix=f'Keep the name and change `displayName` if only the wording changes. Otherwise a maintainer adds '
+                        f'`"{name}": "<new-name>"` {fix_where} in this pull request, or `"{name}": None` if the plugin '
+                        "is removed. Claude Code then moves existing installs to the new name.")
+        if new_map.get(name, "") is not None and name not in readme_names:
+            rep.add("fail", "rename", f"Renamed plugin `{name}` is not listed under `{README_RENAMES}` in the README.",
+                    file="README.md",
+                    fix=f"Add `{name}` and its new name under `## {README_RENAMES}`. Codex, Copilot CLI and skills CLI "
+                        "installs do not move: their users remove the old name and install the new one themselves.")
+    for name, target in sorted(old_map.items()):
+        if name not in new_map:
+            rep.add("fail", "rename", f"`RENAMES` entry `{name}` was removed.", file=MARKETPLACE_SCRIPT,
+                    fix=f"Keep it {fix_where}: users who refresh the marketplace late still need every former name.")
+        elif new_map[name] != target:
+            if target is None:
+                rep.add("fail", "rename", f"`RENAMES` entry `{name}` was changed from `None` to `{new_map[name]}`.",
+                        file=MARKETPLACE_SCRIPT,
+                        fix=f'Keep `"{name}": None` {fix_where}: the plugin was removed. List the new plugin on its own.')
+            elif target not in new_map or rename_end(name, new_map, after) != rename_end(target, new_map, after):
+                rep.add("fail", "rename", f"`RENAMES` entry `{name}` was changed from `{target}` to `{new_map[name]}`.",
+                        file=MARKETPLACE_SCRIPT,
+                        fix=f'Keep `"{name}": "{target}"` and add `"{target}": "<newer-name>"` {fix_where} instead.')
+    for name in sorted(new_map):
+        if name in after:
+            rep.add("fail", "rename", f"Plugin name `{name}` is a former name listed in `RENAMES`.",
+                    file=f"{CONTRIB_ROOT}/{name}" if (ROOT / CONTRIB_ROOT / name).is_dir() else MARKETPLACE_SCRIPT,
+                    fix="Former names stay retired so installs keep resolving. Pick another name.")
+        elif not rename_end(name, new_map, after)[0]:
+            rep.add("fail", "rename", f"`RENAMES` entry `{name}` does not lead to a plugin in the marketplace.",
+                    file=MARKETPLACE_SCRIPT,
+                    fix=f"Point it {fix_where} at an existing plugin, at another former name, or at `None` if removed.")
+
+
 def check_plugin(name: str, rep: Report):
     pdir = ROOT / name   # <tier>/<plugin>
     if not pdir.is_dir():
@@ -1080,6 +1184,8 @@ def main() -> int:
     for name in rep.plugins:
         check_plugin(name, rep)
     check_manifest(rep)
+    if BASE:
+        check_renames(BASE, args.head, rep)
 
     md = markdown(rep)
     if args.annotations:
