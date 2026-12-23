@@ -737,6 +737,27 @@
       "license": "MIT"
     },
     {
+      "name": "qonto-shareholder-current-account",
+      "source": "./community/qonto-shareholder-current-account",
+      "description": "Builds the shareholder current account (compte courant d'associ\u00e9) ledger of a French company from its Qonto account: advances by each associate, repayments, closing and weighted-average balance, evidence for the accountant. Read-only.",
+      "version": "0.1.0",
+      "category": "Community",
+      "tags": [
+        "accountant",
+        "associate",
+        "community",
+        "compte courant d'associ\u00e9",
+        "founder",
+        "qonto",
+        "shareholder loan"
+      ],
+      "author": {
+        "name": "Syed Tashfin",
+        "url": "https://github.com/SyedTashfin"
+      },
+      "license": "MIT"
+    },
+    {
       "name": "qonto-shopify-bridge",
       "source": "./community/qonto-shopify-bridge",
       "description": "E-commerce payout reconciliation for Qonto accounts. Matches Shopify/Stripe/PayPal payouts against the money that actually lands on the Qonto account \u2014 missing or late payouts, effective fee rate vs announced, refunds and chargebacks not passed through, and the true net margin per period. Works\u2026",
