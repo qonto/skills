@@ -1,6 +1,6 @@
 ---
 name: soglia-forfettario
-description: For Italian sole traders and freelancers in the regime forfettario - adds up what was actually collected in the year on Qonto (cash basis), shows how far the 85,000 and 100,000 euro limits are, projects the month in which each would be crossed at the current pace, and lists the credits to confirm before counting them. Optional tax estimate from figures the user provides. Read-only. Use for "soglia forfettario", "quanto manca agli 85.000", "rischio di uscire dal forfettario", "quanto ho incassato quest'anno", "supero i 100.000", "flat-rate regime threshold", "how close am I to the forfettario limit".
+description: For Italian sole traders and freelancers in the regime forfettario - adds up what was actually collected in the year on Qonto (cash basis), shows how far the 85,000 and 100,000 euro limits are, projects the month in which each would be crossed at the current pace, and lists the credits to confirm before counting them and the credits left out of the total. Optional tax estimate from figures the user provides. Read-only. Use for "soglia forfettario", "quanto manca agli 85.000", "rischio di uscire dal forfettario", "quanto ho incassato quest'anno", "supero i 100.000", "flat-rate regime threshold", "how close am I to the forfettario limit".
 permissions:
   mcp:
     qonto: [list_bank_accounts, list_client_invoices, list_transactions]
@@ -18,7 +18,7 @@ In the Italian regime forfettario what counts is the money collected in the cale
 1. How much have I collected so far this year?
 2. How far am I from the limits?
 3. At this pace, in which month would I cross them?
-4. Which credits should I confirm before trusting the figure?
+4. Which credits should I confirm before trusting the figure, and which ones were left out?
 
 ## What this never does
 
@@ -74,7 +74,12 @@ Fields needed: `amount`, `settled_at`, `label`, `reference`, `operation_type`, `
 
 **Counted** - payments from clients for the activity: incoming transfers and other collections from third parties.
 
-**Not counted** - money that is not revenue: transfers from the user's other accounts, including sub-accounts; card refunds and chargebacks; refunds from suppliers; reversed transactions.
+**Not counted** - money that is not revenue, in two sub-groups that are handled differently:
+
+- Own transfers: credits coming from one of the user's own accounts read in step 2, including sub-accounts, recognised by the IBAN and not by the label. These are left out and reported only as one line with their count and total.
+- Other exclusions: card refunds and chargebacks, refunds from suppliers, reversed transactions, and any other credit left out for what its label or reference says. These are never dropped silently: every one of them is listed for the user with date, payer, amount and the reason it was excluded, with the total of the group. A client payment with a misleading label must stay visible, because this figure is used to watch a tax threshold.
+
+A credit goes into "Other exclusions" only when the label, the reference or the operation type makes the reason evident. If the only reason is a guess, it goes to "To confirm".
 
 **To confirm** - anything that could be either: credits from the user's own name, round amounts with no reference, credits described as loans, capital, reimbursements or tax refunds, and any credit whose nature is not clear from the label and the reference. Do not count these in the main figure. Show their total separately and what the figure would be if all of them were revenue.
 
@@ -95,7 +100,7 @@ Also list the invoices still `unpaid`: they are money that may still arrive befo
 - Monthly pace = collected to date divided by the number of months elapsed in the year, counting the current month as the fraction of days elapsed.
 - Projection at 31 December = collected to date plus monthly pace multiplied by the months remaining.
 - Crossing month for each limit = the first month in which the cumulative projection exceeds it, or "not within the year".
-- Worst case = projection plus all unpaid invoices plus the "To confirm" total.
+- Worst case = projection plus all unpaid invoices plus the "To confirm" total plus the "Other exclusions" total.
 
 ### 7. Optional tax estimate
 
@@ -111,7 +116,9 @@ Then: taxable income = collected to date multiplied by the coefficient, minus co
 
 - First line: the position in one sentence (for example "Collected 61.300,00 € so far: 23.700,00 € below the 85.000 limit").
 - A table with: collected to date, distance from 85,000, distance from 100,000, projection at 31 December, crossing month for each limit, worst case.
-- The "To confirm" credits as a short table: date, payer, amount, why it is in doubt.
+- The "To confirm" credits as a short table: date, payer, amount, why it is in doubt, with the total.
+- The "Not counted" credits other than own transfers as a short table: date, payer, amount, why it was excluded, with the total, and one sentence asking the user to say if any of them is in fact a client payment. If the user says so, move it to "Counted" and recompute. If there are none, say so in one line.
+- One line with the count and total of the transfers between the user's own accounts that were left out.
 - One line on the cross-check with paid invoices and one line on unpaid invoices.
 - The closing note, always, in the user's language: "Figure based on the money received on Qonto in the year. Collections on other accounts or in cash are included only if you told me the amount. The limits shown are those for 2026."
 - No preamble, no explanation of the method, no unrequested advice.
