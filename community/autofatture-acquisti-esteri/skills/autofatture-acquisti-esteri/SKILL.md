@@ -1,6 +1,6 @@
 ---
 name: autofatture-acquisti-esteri
-description: For Italian businesses on Qonto - finds purchases from foreign suppliers that still need an Italian self-invoice (autofattura or integrazione, document types TD17, TD18, TD19), skips the ones already done, and prepares a data sheet for each with a proposed document type and the date by which to send it. It does not create or send any document. Read-only. Use for "autofatture da fare", "acquisti esteri", "fatture estere da integrare", "reverse charge", "TD17", "devo fare l'autofattura per Google", "which foreign invoices need a self-invoice", "foreign purchases to integrate".
+description: For Italian businesses on Qonto - finds purchases from foreign suppliers that may still need an Italian self-invoice (autofattura or integrazione, document types TD17, TD18, TD19), skips the ones already recorded in Qonto, and prepares a data sheet for each potentially missing one with a proposed document type and the date by which to send it. It does not create or send any document. Read-only. Use for "autofatture da fare", "acquisti esteri", "fatture estere da integrare", "reverse charge", "TD17", "devo fare l'autofattura per Google", "which foreign invoices need a self-invoice", "foreign purchases to integrate".
 permissions:
   mcp:
     qonto: [list_bank_accounts, list_supplier_invoices, list_transactions]
@@ -18,10 +18,12 @@ When an Italian business buys from a supplier established abroad, the supplier's
 This skill reads the received invoices and the outgoing payments on Qonto and answers three questions:
 
 1. Which foreign purchases already have their self-invoice?
-2. Which ones are still missing it, and by when should it be sent?
+2. Which ones are potentially missing it, and by when should it be sent?
 3. Which payments have no invoice at all and might be foreign purchases?
 
-For each missing one it prepares a data sheet the user can copy when creating the document.
+For each potentially missing one it prepares a data sheet the user can copy when creating the document.
+
+"Potentially" is deliberate. Qonto only knows the self-invoices created in Qonto: an empty `self_invoice_id` does not prove that no self-invoice exists, because it may have been issued with another invoicing tool or by the user's accountant. The skill therefore never says a self-invoice is missing, only that Qonto has no record of one.
 
 ## What this never does
 
@@ -70,14 +72,23 @@ Call `list_supplier_invoices`, 100 rows per page, every page until `meta.next_pa
 
 Fields needed: `invoice_number`, `supplier_name`, `issue_date`, `created_at`, `status`, `attachment_category`, `is_einvoice`, `is_credit_note`, `self_invoice_id`, `total_amount`, `total_amount_excluding_taxes`, `total_tax_amount`, `matched_transactions`, and from `seller`: the country code of the address and the VAT number.
 
-Keep only documents whose `attachment_category` is `INVOICE` and whose status is not `rejected` or `discarded`.
+Keep the documents whose `attachment_category` is `INVOICE` or `CREDIT_NOTE` and whose status is not `rejected` or `discarded`. Leave every other category out.
+
+Separate credit notes first. A document is a credit note when its `attachment_category` is `CREDIT_NOTE` or `is_credit_note` is `true`; the flag is read as well as the category because a credit note can be uploaded or categorised as an invoice. A credit note is a refund, never a purchase:
+
+- it is never classified as "Potentially missing" and never gets a purchase data sheet;
+- its amount is never added to the purchases;
+- if its supplier is foreign by the rule below, it goes under "To check" with the reason "credit note from a foreign supplier: it may require its own document to adjust the self-invoice already sent, to confirm with the accountant";
+- if its supplier is Italian, it is ignored.
+
+The classification below applies only to the remaining documents, which are purchases.
 
 A document is a foreign purchase when the seller's country code is present and is not `IT`. If the country is missing, a VAT number that carries a country prefix other than `IT` counts as foreign; with no country and no prefix, put the document under "To check", not under foreign.
 
 Then:
 
-- `self_invoice_id` filled: already done. Count it, do not list it in detail.
-- `self_invoice_id` empty and no Italian VAT on the document (`total_tax_amount` equal to zero): self-invoice missing.
+- `self_invoice_id` filled: a self-invoice is recorded in Qonto. Count it, do not list it in detail.
+- `self_invoice_id` empty and no Italian VAT on the document (`total_tax_amount` equal to zero): potentially missing. Qonto has no self-invoice linked to it; whether one was issued elsewhere is for the user to verify.
 - `self_invoice_id` empty but Italian VAT charged: the supplier has probably invoiced with Italian VAT through a local registration. Put it under "To check".
 
 Electronic invoices from San Marino arrive through the SdI (`is_einvoice: true`) and can still need integration when issued without VAT: treat them like the other foreign documents and say so in the note.
@@ -96,7 +107,7 @@ A payment is a candidate when it is not matched to any received invoice from ste
 
 These are candidates, not findings. The transaction data carries no supplier country: present the list as "payments with no invoice received, possibly foreign" and ask the user to confirm the supplier for the ones they recognise. Exclude taxes, fees, payroll, transfers between the user's own accounts and cash withdrawals when the label or the operation type makes them evident.
 
-### 4. Build the data sheet for each missing self-invoice
+### 4. Build the data sheet for each potentially missing self-invoice
 
 One block per document:
 
@@ -106,18 +117,19 @@ One block per document:
 - Taxable amount in euro
 - VAT: "rate and amount to be set by the user or the accountant"
 - Send by: the date from the rule above, "to confirm with the accountant"
-- Note: anything unusual (credit note, San Marino, amount in foreign currency, date missing)
+- Note: anything unusual (San Marino, amount in foreign currency, date missing, a credit note from the same supplier listed under "To check")
+- Before issuing: "check that this self-invoice was not already issued outside Qonto"
 
 If the supplier's invoice has no date, use the upload date, say so, and do not compute a deadline from it without flagging it.
 
 ## Output format
 
-- First line: the count and the nearest deadline in one sentence (for example "Three foreign purchases still need a self-invoice; the first is due by 15/01/2027").
-- "Missing": the data sheets, nearest deadline first.
+- First line: the count and the nearest deadline in one sentence (for example "Three foreign purchases have no self-invoice recorded in Qonto; the first would be due by 15/01/2027").
+- "Potentially missing": the data sheets, nearest deadline first.
 - "To check": a short table - date, supplier, amount, why it is in doubt.
 - "Payments with no invoice received, possibly foreign": a short table - date, label, amount, original currency if different.
-- "Already done": one line with the count.
-- The closing note, always, in the user's language: "Proposed document types and dates are to be confirmed with your accountant. This list covers only what is on Qonto: purchases paid from other accounts are not included."
+- "Recorded in Qonto": one line with the count.
+- The closing note, always, in the user's language: "Proposed document types and dates are to be confirmed with your accountant. This list covers only what is on Qonto: purchases paid from other accounts are not included. Before issuing any self-invoice from this list, check with your accountant or in your other invoicing tool that it was not already issued outside Qonto: issuing it twice creates a duplicate."
 - No preamble, no explanation of the method, no unrequested advice.
 
 ## Example prompts
