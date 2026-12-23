@@ -730,6 +730,27 @@
       ]
     },
     {
+      "name": "qonto-shareholder-current-account",
+      "source": {
+        "source": "local",
+        "path": "./community/qonto-shareholder-current-account"
+      },
+      "description": "Builds the shareholder current account (compte courant d'associ\u00e9) ledger of a French company from its Qonto account: advances by each associate, repayments, closing and weighted-average balance, evidence for the accountant. Read-only.",
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Community",
+      "tags": [
+        "accountant",
+        "associate",
+        "community",
+        "compte courant d'associ\u00e9",
+        "founder",
+        "qonto",
+        "shareholder loan"
+      ]
+    },
+    {
       "name": "qonto-shopify-bridge",
       "source": {
         "source": "local",
