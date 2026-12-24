@@ -5,7 +5,11 @@
 > is an angle to discuss with a qualified accountant or tax advisor, who decides.
 >
 > Loaded when `regime_fiscal == "IR-réel"` **and** `regime_social == "TNS"`.
-> Fact-checked 10 July 2026 against official sources — see Verification notes at the bottom. Advisory; confirm with your accountant.
+> Fact-checked 24 December 2026 (2027 values where enacted) — see Verification notes and the
+> **Changelog — 2027 update** at the bottom. Advisory; confirm with your accountant.
+>
+> **LF 2027 status (24 Dec 2026):** PLF 2027 definitively adopted by Parliament on 18 Dec 2026 (texte n° 413, three 49.3), referred to the Conseil constitutionnel on 21 Dec 2026 (n° 2026-919 DC), **not yet promulgated / published in the JO** as of 24 Dec 2026 → under the two-source rule every LF 2027 / LFSS 2027 measure is tagged `⚠️ pending (voted 18 Dec 2026, not promulgated)` until the promulgated text is read — a voted bill, even read on senat.fr, is **not** "adopted" for this pack. Same status for the LFSS 2027 (adopted 18 Dec 2026). Sources: https://www.legifiscal.fr/actualites-fiscales/4798-budget-2027-definitivement-adopte-dernieres-motions-rejetees-calendrier-complet-plf.html · https://hayot-expertise.fr/blog/loi-de-finances-2027-mesures-cles-pme
+> *Independent check 24 Dec 2026:* referral confirmed (6 saisines, legifiscal 4801); no Conseil constitutionnel decision (latest published: n° 2026-916 DC of 17 Dec 2026; /decision/2026/2026919DC.htm → 404), no JO publication. LF 2027 content checked on the Sénat texts n° 155 / T.A. 40 / n° 283 (= texte n° 413): https://www.senat.fr/leg/pjl26-283.html
 >
 > At the **réel**, actual expenses **are** deductible, so the baseline transaction nudges apply.
 > But the business is **à l'IR** (transparent: profit = the entrepreneur's taxable income), so
@@ -32,7 +36,13 @@
 ### R1 — 26 % TNS social abatement · confidence: high · ✅ confirmed
 - 2026 reform: social base = income minus a **26 % flat abatement** (replaces the old
   cotisation-deduction model). Applies to the EURL-IR gérant / EI (TNS).
-- **Source**: https://www.urssaf.fr/accueil/independant/comprendre-payer-cotisations/reforme-cotisations-independants.html
+- **2027**: ✅ still in force; no TNS-contribution measure identified in the LFSS 2027 adopted on
+  18 Dec 2026 (⚠️ not promulgated; ✅ independent check 24 Dec 2026: no « L. 131-6 » in Sénat texts
+  n° 138 / n° 281; 26 % confirmed on urssaf.fr). Contribution brackets follow **PASS 2027 = €48,900**
+  (arrêté 18 Nov 2026, JO 28 Nov 2026 — ✅ service-public A15386) — use the URSSAF simulator for the
+  exact 2027 rates.
+- **Sources**: https://www.urssaf.fr/accueil/independant/comprendre-payer-cotisations/reforme-cotisations-independants.html ·
+  https://www.service-public.gouv.fr/entreprendre/actualites/A15386
 
 ### R2 — Owner draws: no article 62 remuneration allowance · confidence: high
 - In EURL-IR / EI au réel, the owner's draw is a share of business profit, not
@@ -55,7 +65,11 @@
 
 ### R4 — CVAE · confidence: high · ✅ confirmed
 - Register at **€152 500** turnover; **no payment below €500 000**. (Same rule as a société.)
-- **Source**: https://bofip.impots.gouv.fr/bofip/839-PGP.html (BOI-CVAE-LIQ-10 updated 2025-11-19)
+- **2027**: ✅ maximum rate **0.28 %**, nil below €500 000 turnover (LF 2025 n° 2025-127 art. 62
+  schedule; no LF 2027 change identified). ✅ Independent check 24 Dec 2026 on BOI-CVAE-LIQ-10 (19 Nov
+  2025) §30/§60: 0.28 % for 2026 **and 2027**, then 0.19 % (2028), 0.09 % (2029), abolition 2030.
+- **Sources**: https://bofip.impots.gouv.fr/bofip/839-PGP.html (BOI-CVAE-LIQ-10 updated 2025-11-19) ·
+  https://hayot-expertise.fr/blog/loi-de-finances-2027-mesures-cles-pme
 
 ### R5 — IS option (EURL / EI) · confidence: high · ✅ confirmed
 - An EURL-IR (or an EI) can **opt for IS**: **3-month** filing window, **5-year** revocation
@@ -72,11 +86,34 @@
 ### R7 — Micro <-> réel thresholds · confidence: high · ✅ confirmed
 - Above **€203 100** (commerce) / **€83 600** (services/BNC) for **2 consecutive years** →
   the micro option is lost (réel becomes mandatory). Below, a switch to micro may be simpler.
-  Valid for 2026, 2027, and 2028.
+  Valid for 2026, 2027, and 2028 (✅ unchanged for 2027, service-public page verified 13 May 2026;
+  ✅ re-read 24 Dec 2026, independent check).
 - **Source**: https://entreprendre.service-public.gouv.fr/vosdroits/F23267
 
+### R8 — TVA : fin du régime simplifié (CA12) au 1er janvier 2027 · confidence: high · ✅ adopted
+- An EI / EURL-IR previously under the **régime simplifié d'imposition** (annual CA12 + July/Dec
+  instalments) is switched **automatically** by the DGFiP to the **réel normal** from 1 Jan 2027
+  (LF 2025 art. 38): **quarterly CA3** if turnover N-1 ≤ €1 M (€1.1 M in-year), monthly above or on
+  option; last CA12 for FY closed 31 Dec 2026 due **4 May 2027**; no July/Dec 2027 instalments for
+  calendar-year firms. The franchise en base is unaffected; farmers (RSA) are excluded. The
+  **profit** regime (réel simplifié BIC/BNC) is not touched.
+- **E-invoicing**: reception mandatory since **1 Sep 2026**; **emission + e-reporting from 1 Sep 2027**
+  for PME/micro (loi 2023-1322 art. 91 III: a decree may defer to 1 Dec 2027 at the latest — none issued as of
+  24 Dec 2026; Légifrance JORFARTI000048727444 · impots.gouv.fr « Je passe à la facturation électronique »).
+- ✅ Independent check 24 Dec 2026: every figure above (1 M€ / 1,1 M€, CA3 trimestrielle/mensuelle, CA12
+  4 May 2027, no July/Dec 2027 instalments for calendar-year firms, e-reporting 1 Sep 2027) re-read on
+  the impots.gouv.fr page (published 22 Sep 2026).
+- **Source**: https://www.impots.gouv.fr/actualite/le-regime-simplifie-dimposition-la-tva-est-supprime-compter-du-1er-janvier-2027
+
 ## ⚠️ To verify
-- Exact **mileage barème** and **PER (TNS) ceiling** for 2026 (see the baseline `rules-fr-is-tns.md`).
+- Exact **mileage barème** and **PER (TNS) ceiling** (see the baseline `rules-fr-is-tns.md`): as of
+  24 Dec 2026 the 2027 barème is **not published** (2023 arrêté still the only BOFiP table; the +10 %
+  floor voted at the Assembly fell on 4 Nov 2026); the PER ceiling follows the PASS N-1 rule — **€37,680 for 2026
+  contributions, €38,448 for 2027 contributions** (impots.gouv.fr + BOI-IR-BASE-20-50-20 § 80 — ✅ verified 24 Dec
+  2026, independent check); €39,120 only in 2028.
+- **ACRE** for an EI / EURL-IR created from **1 Jan 2026**: exemption capped at **25 %**, request within
+  60 days (LFSS 2026 art. 23, décret n° 2026-69 du 6 Feb 2026).
+  → https://entreprendre.service-public.gouv.fr/actualites/A18795
 
 ## Verification notes (10 July 2026)
 
@@ -109,3 +146,20 @@
 10% remuneration allowance in the IR-réel pack. The cited source limits that treatment
 to qualifying remuneration, including EURL opting for IS. R2 now excludes owner draws,
 and baseline C10 is explicitly dropped; the July claim of confirmation was incorrect.
+
+## Changelog — 2027 update (24 Dec 2026)
+
+| Item | 2026 → 2027 | Status | Source |
+|---|---|---|---|
+| Header | LF 2027 / LFSS 2027 status banner (adopted 18 Dec 2026, not promulgated) — verified 24 Dec 2026 (independent check): no CC decision, no JO | pending (voted 18 Dec 2026, not promulgated) | assemblee-nationale.fr dossier PLF 2027 · legifiscal.fr/actualites-fiscales/4798 · 4801 · conseil-constitutionnel.fr |
+| R1 26 % abatement | in force 2027; PASS 2027 €48,900 — verified 24 Dec 2026 on urssaf.fr + entreprendre.service-public F23890 (8 Oct 2026); PASS on A15386 + legisocial 8273 | unchanged / adopted (PASS) | urssaf.fr · F23890 · A15386 · legisocial 8273 |
+| R3 CSG | still ⚠️ no firm rate (no new official guidance found) | pending | — |
+| R4 CVAE | 2027 max rate 0.28 %, nil < €500 k added — verified 24 Dec 2026 (independent check) on BOI-CVAE-LIQ-10 §60 | adopted (LF 2025 art. 62) | BOI-CVAE-LIQ-10 · hayot-expertise.fr |
+| R7 micro thresholds | €203 100 / €83 600 unchanged (2026–2028) — verified 24 Dec 2026 on BOI-BAREME-000044 (19 Aug 2026) + impots.gouv.fr FAQ (14 Oct 2026) | unchanged | BOI-BAREME-000044 · impots.gouv.fr · F23267 |
+| R8 (new) | RSI TVA abolished 1 Jan 2027 → CA3; last CA12 4 May 2027; e-invoicing 1 Sep 2027 — verified 24 Dec 2026 | adopted (LF 2025 art. 38; loi 2023-1322 art. 91 III) | impots.gouv.fr actualité 22 Sep 2026 · hayot-expertise.fr · Légifrance JORFARTI000048727444 |
+| To verify | barème km 2027 not published; PER corrected to PASS N-1 rule (€37,680 for 2026, €38,448 for 2027); ACRE 25 % cap — verified 24 Dec 2026 (independent check): BOI-BAREME-000001 v. 20/07/2023 still live, no barème provision in LF 2027 texts; A18795 + urssaf.fr for ACRE | pending / adopted | BOI-BAREME-000001 · legifiscal 4691 · A18795 |
+
+**Re-confirmed unchanged on an official page (24 Dec 2026):** 26 % abatement (F23890); CVAE 0,28 % (BOI-CVAE-LIQ-10);
+micro thresholds (BOI-BAREME-000044); RSI TVA abolition (impots.gouv.fr); e-invoicing calendar (impots.gouv.fr + Légifrance).
+**Not confirmed for 2027:** CSG deductible fraction (R3), barème kilométrique 2027, exact 2027 TNS contribution rates
+(URSSAF simulator). **Already wrong for 2026 (fixed):** the "PER 2027 €39,120" line — the ceiling uses PASS N-1.

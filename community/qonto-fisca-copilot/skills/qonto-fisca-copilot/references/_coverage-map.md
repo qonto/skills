@@ -6,10 +6,13 @@ regime. This map ensures **every legal form is explicitly accounted for**: each 
 SME/freelancer account). The regime router (SKILL.md) picks `rules-<cc>-<regime>.md`.
 
 Status: ✅ covered by a pack · 🔵 mapped to another pack · ⬜ out of scope (rare / phase-2).
-Pack verification: FR packs = hand-built + sourced, load-bearing figures human-checked (Opus,
-11 Jul 2026). Non-FR packs = auto-generated DRAFT whose **load-bearing figures are human-checked
-(Opus, 11 Jul 2026)** but whose long tail is only machine-checked — each still needs local
-professional review before being treated as authoritative (see each file's banner).
+Pack verification: all 18 packs re-sourced for **2027** on 24 Dec 2026 — each 2027 figure carries an
+official source plus an independent one, every pack was then checked a second time by an independent
+reviewer (see each file's "Changelog — 2027 update" and its `verified … (independent check)` marks).
+Figures whose 2027 value was not yet published or whose law was voted but not promulgated on that date
+(FR LF/LFSS 2027, IT legge di bilancio 2027, PT OE 2027, DE income-tax reform, ES Orden de cotización)
+keep their 2026 value flagged `⚠️ to verify`. FR packs = hand-built core; non-FR packs = DRAFT that still
+need local professional review before being treated as authoritative (see each file's banner).
 
 ---
 
