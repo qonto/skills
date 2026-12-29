@@ -94,8 +94,8 @@ provided, that the final page/item totals agree with the retrieved pages.
 Deduplicate identical rows by transaction id.
 
 - The query only requests completed transactions: pending, declined and
-  reversed rows are outside its scope; Qonto MCP does not expose pending
-  rows. State "not queried" for their counts, not zero. If any are unexpectedly returned, exclude them and report only
+  reversed rows are outside its scope. State "not queried" for their counts,
+  not zero. If any are unexpectedly returned, exclude them and report only
   the observed count.
 - Check every returned row's status, settled date, id, amount, currency and
   side before including it. Missing, unknown or inconsistent required data
