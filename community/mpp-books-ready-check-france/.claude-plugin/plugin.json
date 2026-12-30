@@ -1,7 +1,7 @@
 {
   "name": "mpp-books-ready-check-france",
   "displayName": "Books-ready check",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "For a French business on Qonto, before handing a period or fiscal year to the books: audits what is missing (receipts, unmatched supplier invoices, bank balance tie-out, internal transfers, VAT figures to check), proposes a French chart of accounts (PCG 2026) entry for every transaction with its VAT split, confidence and reason, and writes a pre-journal in the 18-column FEC layout that any accounting software can import. Read-only on Qonto.",
   "author": {
     "name": "Ma Ptite Paperasse",
