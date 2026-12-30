@@ -1,7 +1,7 @@
 # Demo seed plan — sandbox org (fully de-identified)
 
 Goal: seed the Qonto **sandbox** with fabricated transactions so the
-`tax-copilot` demo triggers **every nudge (N1–N10) + the mileage wow**, on
+`forgotten-tax-check` demo triggers **every nudge (N1–N10) + the mileage wow**, on
 **public-safe, non-identifying data**.
 
 - Mirror of `demo/demo-transactions.json` (used to test the scripts locally).

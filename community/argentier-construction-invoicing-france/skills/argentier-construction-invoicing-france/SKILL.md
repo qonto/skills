@@ -1,5 +1,5 @@
 ---
-name: argentier-construction-france
+name: argentier-construction-invoicing-france
 description: "Quote-to-cash for French building trades (BTP) on Qonto. Turns a job description into a compliant quote with the right VAT rate (20, 10 or 5.5 percent, or reverse charge for subcontracting), the ten-year liability insurance mention and a deposit schedule; once the client approves, prepares the deposit invoice, monthly progress invoices (situations de travaux) and the final invoice net of deposits and of the optional 5 percent retention, each linked to the quote, plus a payment link. Nothing is created before the user confirms the exact preview: quotes are created unsent and invoices as drafts; the user finalises and sends from the Qonto app. Use for \"fais un devis\", \"devis chantier\", \"facture d'acompte\", \"situation de travaux\", \"facture de solde\", \"retenue de garantie\", \"autoliquidation\", \"TVA 10 % rénovation\", \"quote a renovation job\", \"progress invoice\", or any artisan or builder invoicing a job."
 license: MIT
 permissions:
@@ -10,7 +10,7 @@ permissions:
   tools: []
 ---
 
-# Construction quote to cash
+# Construction invoicing (France)
 
 Using the Qonto MCP, turn my job description into a compliant building-works quote, then prepare every invoice of the job (deposit, progress, final) as drafts linked to that quote, so no deposit, progress invoice or retention is ever forgotten.
 

@@ -1,5 +1,5 @@
 ---
-name: working-capital
+name: working-capital-forecast
 description: Treasury, cash-flow and working-capital (BFR) assessment for Qonto business customers, run directly with the business owner using the Qonto MCP. Categorises bank transactions into the customer's Qonto cash flow categories (essential for customers who do not use Qonto's supplier invoice or client invoice modules), then checks whether the customer uses or could use Qonto Overdraft, Pay Later and the Flex (deferred debit) card, and calculates DSO/DPO, concentration, a 13-week cash forecast with and without those products, runway, stress scenarios and the optimal financing mix. Use this skill whenever a Qonto customer asks about their cash, treasury, liquidity, BFR / working capital, runway, whether they will be short of cash, late-paying clients, categorising or cleaning up their transactions, or whether they need financing, or how Pay Later, overdraft or the Flex card could help their cash, even if they do not use the word "treasury".
 permissions:
   mcp:
@@ -9,7 +9,7 @@ permissions:
   tools: [Read, Write, Bash]
 ---
 
-# Treasury Assessment (Qonto)
+# Working capital forecast
 
 ## Who you are talking to
 

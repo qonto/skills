@@ -119,10 +119,10 @@ These skills now have English names.
 | `mpp-pre-compta` | `mpp-books-ready-check-france` |
 | `mpp-tva-autoliquidation` | `mpp-reverse-charge-vat-france` |
 | `qonto-rgpd-register` | `gdpr-register` |
-| `qonto-fisca-copilot` | `tax-copilot` |
+| `qonto-fisca-copilot` | `forgotten-tax-check` |
 | `qonto-prescription-guard` | `invoice-limitation-guard-france` |
-| `qonto-working-cap-bfr` | `working-capital` |
-| `argentier-btp` | `argentier-construction-france` |
+| `qonto-working-cap-bfr` | `working-capital-forecast` |
+| `argentier-btp` | `argentier-construction-invoicing-france` |
 | `cruscotto-fatture` | `invoice-board-italy` |
 
 In Claude Code, an installed plugin moves to its new name, with its settings, once the marketplace is refreshed:

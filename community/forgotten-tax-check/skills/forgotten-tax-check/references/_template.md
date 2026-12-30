@@ -1,4 +1,4 @@
-# Template — adding a country to `tax-copilot`
+# Template — adding a country to `forgotten-tax-check`
 
 The skill detects the organization's country via `get_organization` → `legal_country`
 (e.g. `FR`, `DE`, `IT`, `ES`) and loads `references/rules-<cc>-<regime>.md` (lowercase country

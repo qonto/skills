@@ -132,10 +132,10 @@
       ]
     },
     {
-      "name": "argentier-construction-france",
+      "name": "argentier-construction-invoicing-france",
       "source": {
         "source": "local",
-        "path": "./community/argentier-construction-france"
+        "path": "./community/argentier-construction-invoicing-france"
       },
       "description": "Quote-to-cash for French building trades: compliant quotes (VAT 20, 10, 5.5 percent or reverse charge, ten-year insurance mention), then deposit, progress and final invoices linked to the quote, retention tracking and payment links. Nothing is sent: quotes unsent, invoices as drafts, each confirmed by the user.",
       "policy": {
@@ -277,6 +277,21 @@
         "qonto",
         "upsell",
         "ventes additionnelles"
+      ]
+    },
+    {
+      "name": "forgotten-tax-check",
+      "source": {
+        "source": "local",
+        "path": "./community/forgotten-tax-check"
+      },
+      "description": "Proactive tax co-pilot for a Qonto business account: detects the organization's country and legal form, scans a period's transactions and surfaces the tax reflexes a founder forgets (mileage, reverse-charge VAT on foreign SaaS, missing invoices, non-recoverable hotel VAT) plus under-used tax breaks, each with its source. Read-only on Qonto; writes the transactions to a local JSON file for its trigger script, reads receipts via get_attachment and optionally searches sanitized merchant names to resolve cities after user confirmation. Advisory only \u2014 not tax or financial advice.",
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Community",
+      "tags": [
+        "community"
       ]
     },
     {
@@ -595,21 +610,6 @@
       ]
     },
     {
-      "name": "qonto-fraud-sentinel",
-      "source": {
-        "source": "local",
-        "path": "./community/qonto-fraud-sentinel"
-      },
-      "description": "Morning bodyguard for Qonto accounts. Screens the latest transactions against a numbered baseline built from 3\u20136 months of history and flags what's unusual \u2014 never-seen beneficiary, amount 3\u00d7+ the counterparty's average, duplicate direct debit, odd hour or channel, bursts of small card debits\u2026 Optional: a Gmail draft of the daily digest.",
-      "policy": {
-        "installation": "AVAILABLE"
-      },
-      "category": "Community",
-      "tags": [
-        "community"
-      ]
-    },
-    {
       "name": "qonto-grant-scout",
       "source": {
         "source": "local",
@@ -727,6 +727,27 @@
       "category": "Community",
       "tags": [
         "community"
+      ]
+    },
+    {
+      "name": "qonto-shareholder-current-account",
+      "source": {
+        "source": "local",
+        "path": "./community/qonto-shareholder-current-account"
+      },
+      "description": "Builds the shareholder current account (compte courant d'associ\u00e9) ledger of a French company from its Qonto account: advances by each associate, repayments, closing and weighted-average balance, evidence for the accountant. Read-only.",
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Community",
+      "tags": [
+        "accountant",
+        "associate",
+        "community",
+        "compte courant d'associ\u00e9",
+        "founder",
+        "qonto",
+        "shareholder loan"
       ]
     },
     {
@@ -865,21 +886,6 @@
       ]
     },
     {
-      "name": "tax-copilot",
-      "source": {
-        "source": "local",
-        "path": "./community/tax-copilot"
-      },
-      "description": "Proactive tax co-pilot for a Qonto business account: detects the organization's country and legal form, scans a period's transactions and surfaces the tax reflexes a founder forgets (mileage, reverse-charge VAT on foreign SaaS, missing invoices, non-recoverable hotel VAT) plus under-used tax breaks, each with its source. Read-only on Qonto; writes the transactions to a local JSON file for its trigger script, reads receipts via get_attachment and optionally searches sanitized merchant names to resolve cities after user confirmation. Advisory only \u2014 not tax or financial advice.",
-      "policy": {
-        "installation": "AVAILABLE"
-      },
-      "category": "Community",
-      "tags": [
-        "community"
-      ]
-    },
-    {
       "name": "veto",
       "source": {
         "source": "local",
@@ -936,10 +942,10 @@
       ]
     },
     {
-      "name": "working-capital",
+      "name": "working-capital-forecast",
       "source": {
         "source": "local",
-        "path": "./community/working-capital"
+        "path": "./community/working-capital-forecast"
       },
       "description": "Cash-flow and working-capital (BFR) assessment for Qonto business owners. Categorises transactions into Qonto cash flow categories (even without Qonto invoicing), builds a 13-week forecast with stress scenarios, models Overdraft, Pay Later and the Flex card, and gives the owner an interactive cash simulator.",
       "policy": {
