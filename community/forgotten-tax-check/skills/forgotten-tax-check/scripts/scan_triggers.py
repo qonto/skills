@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Classify Qonto transactions into tax-nudge trigger buckets.
 
-Deterministic first pass for the tax-copilot skill: it tags each
+Deterministic first pass for the forgotten-tax-check skill: it tags each
 transaction with the trigger categories it may hit, so Claude reasons over a
 clean shortlist instead of eyeballing raw JSON. Claude still does the judgement
 (business vs personal, city lookup, phrasing) — this only surfaces candidates.

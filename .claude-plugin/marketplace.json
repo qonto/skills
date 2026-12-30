@@ -10,7 +10,7 @@
       "name": "alphacor-micro-urssaf",
       "source": "./community/alphacor-micro-urssaf",
       "description": "Prepares a French micro-entrepreneur's URSSAF declaration from cash actually received: amounts per activity box, card refunds and own-account transfers excluded, possible personal top-ups, loans and client refunds listed to confirm, estimated contributions, deadline, and the micro-enterprise and VAT franchise thresholds with the projected crossing month. Read-only.",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "category": "Community",
       "tags": [
         "auto-entrepreneur",
@@ -136,8 +136,8 @@
       "license": "MIT"
     },
     {
-      "name": "argentier-construction-france",
-      "source": "./community/argentier-construction-france",
+      "name": "argentier-construction-invoicing-france",
+      "source": "./community/argentier-construction-invoicing-france",
       "description": "Quote-to-cash for French building trades: compliant quotes (VAT 20, 10, 5.5 percent or reverse charge, ten-year insurance mention), then deposit, progress and final invoices linked to the quote, retention tracking and payment links. Nothing is sent: quotes unsent, invoices as drafts, each confirmed by the user.",
       "version": "0.1.1",
       "category": "Community",
@@ -280,6 +280,21 @@
       "author": {
         "name": "Kevin MAMERI",
         "url": "https://github.com/kevinMPO"
+      },
+      "license": "MIT"
+    },
+    {
+      "name": "forgotten-tax-check",
+      "source": "./community/forgotten-tax-check",
+      "description": "Proactive tax co-pilot for a Qonto business account: detects the organization's country and legal form, scans a period's transactions and surfaces the tax reflexes a founder forgets (mileage, reverse-charge VAT on foreign SaaS, missing invoices, non-recoverable hotel VAT) plus under-used tax breaks, each with its source. Read-only on Qonto; writes the transactions to a local JSON file for its trigger script, reads receipts via get_attachment and optionally searches sanitized merchant names to resolve cities after user confirmation. Advisory only \u2014 not tax or financial advice.",
+      "version": "0.1.2",
+      "category": "Community",
+      "tags": [
+        "community"
+      ],
+      "author": {
+        "name": "Fran\u00e7ois Guerlez (FRANSYS)",
+        "url": "https://github.com/fransys-code"
       },
       "license": "MIT"
     },
@@ -602,21 +617,6 @@
       "license": "MIT"
     },
     {
-      "name": "qonto-fraud-sentinel",
-      "source": "./community/qonto-fraud-sentinel",
-      "description": "Morning bodyguard for Qonto accounts. Screens the latest transactions against a numbered baseline built from 3\u20136 months of history and flags what's unusual \u2014 never-seen beneficiary, amount 3\u00d7+ the counterparty's average, duplicate direct debit, odd hour or channel, bursts of small card debits\u2026 Optional: a Gmail draft of the daily digest.",
-      "version": "0.1.0",
-      "category": "Community",
-      "tags": [
-        "community"
-      ],
-      "author": {
-        "name": "seb",
-        "url": "https://github.com/SebDeNoocode"
-      },
-      "license": "MIT"
-    },
-    {
       "name": "qonto-grant-scout",
       "source": "./community/qonto-grant-scout",
       "description": "Public-funding scout for Qonto accounts. Builds the company's real profile from the account \u2014 sector, location, size, actual spending structure (training, equipment, digital, hiring, export, energy) \u2014 then cross-references it with French public aid referentials on data.gouv.fr (via the Datagouv MCP\u2026",
@@ -733,6 +733,27 @@
       "author": {
         "name": "seb",
         "url": "https://github.com/SebDeNoocode"
+      },
+      "license": "MIT"
+    },
+    {
+      "name": "qonto-shareholder-current-account",
+      "source": "./community/qonto-shareholder-current-account",
+      "description": "Builds the shareholder current account (compte courant d'associ\u00e9) ledger of a French company from its Qonto account: advances by each associate, repayments, closing and weighted-average balance, evidence for the accountant. Read-only.",
+      "version": "0.1.0",
+      "category": "Community",
+      "tags": [
+        "accountant",
+        "associate",
+        "community",
+        "compte courant d'associ\u00e9",
+        "founder",
+        "qonto",
+        "shareholder loan"
+      ],
+      "author": {
+        "name": "Syed Tashfin",
+        "url": "https://github.com/SyedTashfin"
       },
       "license": "MIT"
     },
@@ -872,21 +893,6 @@
       "license": "MIT"
     },
     {
-      "name": "tax-copilot",
-      "source": "./community/tax-copilot",
-      "description": "Proactive tax co-pilot for a Qonto business account: detects the organization's country and legal form, scans a period's transactions and surfaces the tax reflexes a founder forgets (mileage, reverse-charge VAT on foreign SaaS, missing invoices, non-recoverable hotel VAT) plus under-used tax breaks, each with its source. Read-only on Qonto; writes the transactions to a local JSON file for its trigger script, reads receipts via get_attachment and optionally searches sanitized merchant names to resolve cities after user confirmation. Advisory only \u2014 not tax or financial advice.",
-      "version": "0.1.2",
-      "category": "Community",
-      "tags": [
-        "community"
-      ],
-      "author": {
-        "name": "Fran\u00e7ois Guerlez (FRANSYS)",
-        "url": "https://github.com/fransys-code"
-      },
-      "license": "MIT"
-    },
-    {
       "name": "veto",
       "source": "./community/veto",
       "description": "Manages guarded accounts receivable in Qonto for French businesses. Audits client readiness, verifies French and EU business identity, prepares compliant invoices and quotes, creates invoice-linked payment pages, drafts contextual invoice emails, checks payments, and prepares overdue reminders. Use\u2026",
@@ -944,8 +950,8 @@
       "license": "MIT"
     },
     {
-      "name": "working-capital",
-      "source": "./community/working-capital",
+      "name": "working-capital-forecast",
+      "source": "./community/working-capital-forecast",
       "description": "Cash-flow and working-capital (BFR) assessment for Qonto business owners. Categorises transactions into Qonto cash flow categories (even without Qonto invoicing), builds a 13-week forecast with stress scenarios, models Overdraft, Pay Later and the Flex card, and gives the owner an interactive cash simulator.",
       "version": "0.1.3",
       "category": "Community",
@@ -970,10 +976,10 @@
     "mpp-pre-compta": "mpp-books-ready-check-france",
     "mpp-tva-autoliquidation": "mpp-reverse-charge-vat-france",
     "qonto-rgpd-register": "gdpr-register",
-    "qonto-fisca-copilot": "tax-copilot",
+    "qonto-fisca-copilot": "forgotten-tax-check",
     "qonto-prescription-guard": "invoice-limitation-guard-france",
-    "qonto-working-cap-bfr": "working-capital",
-    "argentier-btp": "argentier-construction-france",
+    "qonto-working-cap-bfr": "working-capital-forecast",
+    "argentier-btp": "argentier-construction-invoicing-france",
     "cruscotto-fatture": "invoice-board-italy"
   }
 }

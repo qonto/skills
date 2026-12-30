@@ -1,6 +1,6 @@
-# Example prompts: argentier-construction-france
+# Example prompts: argentier-construction-invoicing-france
 
-Invoke with `/argentier-construction-france` or ask in plain language.
+Invoke with `/argentier-construction-invoicing-france` or ask in plain language.
 
 ## En français
 - "Fais un devis pour la rénovation d'une salle de bain dans une maison de 1985 : dépose, plomberie, carrelage, 3 jours à deux."

@@ -8,7 +8,7 @@
 > **and** `regime_social == "TNS"` (the most common société case). Sibling packs:
 > `rules-fr-micro.md` (auto-entrepreneur), `rules-fr-ir-reel.md` (EURL-IR/EI), and
 > `rules-fr-is-assimile.md` (SASU/SAS). See the SKILL.md regime router.
-> Knowledge base for the `tax-copilot` skill. Sourced (BOFIP,
+> Knowledge base for the `forgotten-tax-check` skill. Sourced (BOFIP,
 > impots.gouv.fr, URSSAF). **Every suggestion must be presented as "to be confirmed
 > with the accountant."** Confidence: `high` / `medium` / `⚠️ to verify`.
 > 2026 values unless stated otherwise — figures change, keep the sources.

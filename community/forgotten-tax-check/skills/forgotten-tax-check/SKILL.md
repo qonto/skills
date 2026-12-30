@@ -1,5 +1,5 @@
 ---
-name: tax-copilot
+name: forgotten-tax-check
 description: >-
   Proactive tax co-pilot for a Qonto business account. Detects the organization's
   country and legal form, scans a period's transactions and surfaces the tax reflexes
@@ -19,7 +19,7 @@ permissions:
   tools: [Read, Write, Bash, WebSearch]
 ---
 
-# Qonto fisca co-pilot
+# Forgotten tax check
 
 "The accountant that thinks for you." Scans a month of Qonto activity and surfaces
 **what an entrepreneur forgets** on the tax/legal side — plus the **under-used tax

@@ -1,4 +1,4 @@
-# Qonto Fisca Co-pilot — a proactive tax co-pilot on Qonto MCP
+# Forgotten tax check
 
 > Submission for the **Qonto × Anthropic MCP Hackathon** (July 2026).
 > One read-only Claude skill built on the [Qonto MCP server](https://docs.qonto.com/mcp/overview).
@@ -158,7 +158,7 @@ one rules file (see `references/_template.md`).
 ## Included in this submission
 
 ```
-tax-copilot/     # proactive tax co-pilot
+forgotten-tax-check/     # proactive tax co-pilot
   SKILL.md
   references/            # 4 France packs (verified) + 14 country packs (DE/IT/ES/AT/BE/NL/PT ×2, draft),
                          #   _coverage-map.md, profile.example.md, _template.md

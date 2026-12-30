@@ -1,4 +1,4 @@
-# Cash and working-capital check
+# Working capital forecast
 
 A treasury assessment for Qonto business owners. It answers four questions: what is happening to my cash, why, when could I run short, and what can I do about it.
 
