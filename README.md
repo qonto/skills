@@ -1,5 +1,8 @@
 # Qonto AI Skills
 
+> **Already installed a skill?** We've renamed nine community skills.
+> [Find your skill's new name and how to update it](#renamed-skills).
+
 A marketplace of [Agent Skills](https://agentskills.io) for [Qonto](https://qonto.com), packaged as plugins for
 Claude, Codex, GitHub Copilot and other agents.
 
