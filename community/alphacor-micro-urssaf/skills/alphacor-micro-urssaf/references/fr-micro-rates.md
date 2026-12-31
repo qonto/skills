@@ -62,3 +62,12 @@ thresholds published on urssaf.fr and impots.gouv.fr. The figure the user reads 
 - Quarterly: 30 April, 31 July, 31 October and 31 January.
 - First declaration: its period and deadline differ; use those shown in the URSSAF account.
 - A declaration is due even when revenue is zero.
+
+## Rounding of declared amounts
+
+- Revenue is declared in whole euros, one amount per box. Each box is rounded to the nearest euro and a fraction of
+  0.50 counts as 1: article L133-10 of the Code de la sécurité sociale, in force since 1 January 2015, which covers
+  the contributions and their declared bases. 1 234.49 EUR gives 1 234 EUR; 1 234.50 EUR gives 1 235 EUR.
+- Round once per box, on the exact sum of the period (excluding VAT), never payment by payment.
+- The public pages of autoentrepreneur.urssaf.fr do not state this rule (checked December 2026). If the form
+  refuses an amount or shows another rule, the form wins.
