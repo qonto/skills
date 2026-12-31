@@ -1,4 +1,4 @@
-# Regenerates the marketplace manifests from the plugin directories after every merge to main, validates the
+# Regenerates the marketplace manifests and README rename table after every merge to main, validates the
 # result, and proposes it in a pull request, since the main ruleset refuses a direct push.
 # Contributors never edit .claude-plugin/marketplace.json or .agents/plugins/marketplace.json.
 name: marketplace
@@ -10,6 +10,7 @@ on:
       - "featured/**"
       - "community/**"
       - ".github/scripts/marketplace.py"
+      - "README.md"
   workflow_dispatch:
 
 permissions:
@@ -37,10 +38,10 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Rebuild the manifests
+      - name: Rebuild the manifests and README rename table
         run: python3 .github/scripts/marketplace.py
 
-      - name: Validate them with the plugin validator (pinned)
+      - name: Validate the manifests with the plugin validator (pinned)
         # --strict turns warnings into errors, and an empty marketplace is a warning: skip until the first plugin lands.
         run: |
           count=$(python3 -c 'import json; print(len(json.load(open(".claude-plugin/marketplace.json"))["plugins"]))')
@@ -57,12 +58,12 @@ jobs:
         # A pull request opened with GITHUB_TOKEN starts no pull_request run, so dispatch the trusted main workflow.
         # A maintainer approves and merges; the next merge to main rebuilds the branch from scratch.
         run: |
-          files=(.claude-plugin/marketplace.json .agents/plugins/marketplace.json)
+          files=(.claude-plugin/marketplace.json .agents/plugins/marketplace.json README.md)
           pr=$(gh pr list --head "$BRANCH" --base main --state open --json number --jq '.[0].number // empty')
           if git diff --quiet -- "${files[@]}"; then
-            echo "manifests already up to date"
+            echo "marketplace and README already up to date"
             if [ -n "$pr" ]; then
-              gh pr close "$pr" --delete-branch --comment "Main already has these manifests, nothing to regenerate."
+              gh pr close "$pr" --delete-branch --comment "The marketplace and README are up to date."
             fi
             exit 0
           fi
@@ -70,11 +71,11 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$BRANCH"
           git add "${files[@]}"
-          git commit -m "chore(marketplace): regenerate the manifests"
+          git commit -m "chore(marketplace): regenerate the manifests and rename table"
           git push --force origin "$BRANCH"
           if [ -z "$pr" ]; then
-            url=$(gh pr create --base main --head "$BRANCH" --title "chore(marketplace): regenerate the manifests" \
-              --body "Rendered by \`.github/scripts/marketplace.py\` from the plugin directories on main at ${GITHUB_SHA}. Review the diff and merge, and the new plugins become installable.")
+            url=$(gh pr create --base main --head "$BRANCH" --title "chore(marketplace): regenerate the manifests and rename table" \
+              --body "Rendered by \`.github/scripts/marketplace.py\` from the plugin directories and rename map on main at ${GITHUB_SHA}.")
             pr=${url##*/}
           fi
           gh workflow run format-check.yml --ref main -f pr="$pr"

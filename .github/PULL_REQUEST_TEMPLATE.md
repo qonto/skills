@@ -37,9 +37,9 @@ everything in it. Please read the checklist before submitting.
 - [ ] `python3 .github/format-check/format_check.py --base origin/main` passes
 - [ ] When updating a plugin that is already merged, `version` in `.claude-plugin/plugin.json` is bumped
       (the marketplace is generated, nothing to add there)
-- [ ] A plugin that is already merged keeps its `name`; wording changes go in `displayName`. If it must be renamed or
-      removed, a maintainer adds the former name to `RENAMES` in `.github/scripts/marketplace.py` in this pull request,
-      and a rename is also listed under "Renamed skills" in the README, because Codex installs don't move by themselves
+- [ ] Keep a published plugin's `name` and use `displayName` for wording changes. For a rename or removal, a maintainer
+      adds the old name to `RENAMES` in `.github/scripts/marketplace.py` in this PR. Use the new name as the value
+      or `None` for a removal. The marketplace workflow generates the README table after merge.
 
 ## Nothing private in this pull request
 

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Build the marketplace manifests from the plugin directories.
+"""Build the marketplace manifests and the README rename table.
 
-    python3 .github/scripts/marketplace.py            # rewrite the two manifests
+    python3 .github/scripts/marketplace.py            # regenerate all three outputs
     python3 .github/scripts/marketplace.py --check    # exit 1 if they are out of date
 
 Every directory under featured/ and community/ that carries .claude-plugin/plugin.json is one
-entry. The tier is the top-level folder. Contributors never edit the manifests: a workflow on main
-regenerates them after each merge.
+entry. The tier is the top-level folder. The marketplace workflow regenerates the manifests and
+the README table on main.
 """
 from __future__ import annotations
 
@@ -41,6 +41,8 @@ RENAMES: dict[str, str | None] = {
 
 CLAUDE_OUT = ROOT / ".claude-plugin" / "marketplace.json"
 CODEX_OUT = ROOT / ".agents" / "plugins" / "marketplace.json"
+README = ROOT / "README.md"
+README_START, README_END = "<!-- renames:start -->", "<!-- renames:end -->"
 
 
 def plugins() -> list[tuple[str, Path, dict]]:
@@ -96,23 +98,43 @@ def render() -> tuple[str, str]:
     return json.dumps(claude, indent=2) + "\n", json.dumps(codex, indent=2) + "\n"
 
 
+def render_readme(text: str) -> str:
+    before, _, rest = text.partition(README_START)
+    _, end, after = rest.partition(README_END)
+    if not end or text.count(README_START) != 1 or text.count(README_END) != 1:
+        raise ValueError(f"README.md must contain one ordered pair of {README_START} and {README_END}")
+
+    rows = ["| Old name | New name |", "|---|---|"]
+    for old, current in RENAMES.items():
+        seen = {old}
+        while current in RENAMES:
+            if current in seen:
+                raise ValueError(f"Cycle in RENAMES for {old}")
+            seen.add(current)
+            current = RENAMES[current]
+        if current is not None:
+            rows.append(f"| `{old}` | `{current}` |")
+
+    return before + README_START + "\n\n" + "\n".join(rows) + "\n\n" + README_END + after
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--check", action="store_true", help="verify the committed manifests match the plugin directories")
+    ap.add_argument("--check", action="store_true", help="check the manifests and README rename table")
     args = ap.parse_args()
     claude, codex = render()
+    readme = render_readme(README.read_text(encoding="utf-8"))
+    outputs = {CLAUDE_OUT: claude, CODEX_OUT: codex, README: readme}
     if args.check:
-        stale = [p for p, want in ((CLAUDE_OUT, claude), (CODEX_OUT, codex))
+        stale = [p for p, want in outputs.items()
                  if not p.is_file() or p.read_text(encoding="utf-8") != want]
         for p in stale:
             print(f"out of date: {p.relative_to(ROOT).as_posix()}")
         return 1 if stale else 0
-    CLAUDE_OUT.parent.mkdir(parents=True, exist_ok=True)
-    CODEX_OUT.parent.mkdir(parents=True, exist_ok=True)
-    CLAUDE_OUT.write_text(claude, encoding="utf-8")
-    CODEX_OUT.write_text(codex, encoding="utf-8")
-    n = len(plugins())
-    print(f"{n} plugin(s): wrote {CLAUDE_OUT.relative_to(ROOT).as_posix()}, {CODEX_OUT.relative_to(ROOT).as_posix()}")
+    for path, content in outputs.items():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(content, encoding="utf-8")
+    print("Wrote " + ", ".join(str(p.relative_to(ROOT)) for p in outputs))
     return 0
 
 

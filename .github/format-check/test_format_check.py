@@ -308,6 +308,41 @@ class GeneratedFileTests(unittest.TestCase):
     def test_regenerated_manifests_pass_for_any_author(self):
         self.assertFalse(self.check().failed)
 
+    def test_readme_shows_latest_names_and_omits_removals(self):
+        market = fc.load_marketplace()
+        market.RENAMES = {"old": "mid", "mid": "new", "gone": None, "earlier": "gone"}
+        start = "Before\n<!-- renames:start -->\n\n"
+        end = "\n\n<!-- renames:end -->\nAfter\n"
+        table = "| Old name | New name |\n|---|---|\n| `old` | `new` |\n| `mid` | `new` |"
+        result = market.render_readme(start + "outdated" + end)
+        self.assertEqual(result, start + table + end)
+        self.assertEqual(market.render_readme(result), result)
+
+    def test_readme_rejects_missing_duplicate_or_reversed_markers(self):
+        market = fc.load_marketplace()
+        start, end = market.README_START, market.README_END
+        for text in ("", start, end, start + start + end, start + end + end, end + start):
+            with self.subTest(text=text), self.assertRaises(ValueError):
+                market.render_readme(text)
+
+    def test_readme_rejects_rename_cycles(self):
+        market = fc.load_marketplace()
+        market.RENAMES = {"first": "second", "second": "first"}
+        with self.assertRaisesRegex(ValueError, "Cycle"):
+            market.render_readme(market.README_START + market.README_END)
+
+    def test_marketplace_check_detects_stale_table_without_writing(self):
+        market = fc.load_marketplace()
+        stale = "Intro\n<!-- renames:start -->\nold table\n<!-- renames:end -->\n"
+        market.README.write_text(stale)
+        with mock.patch.object(sys, "argv", ["marketplace.py", "--check"]), mock.patch("builtins.print") as output:
+            self.assertEqual(market.main(), 1)
+            output.assert_called_once_with("out of date: README.md")
+            self.assertEqual(market.README.read_text(), stale)
+            with mock.patch.object(sys, "argv", ["marketplace.py"]):
+                self.assertEqual(market.main(), 0)
+            self.assertEqual(market.main(), 0)
+
     def test_hand_edited_manifest_is_still_protected(self):
         (self.root / fc.GENERATED_FILES[0]).write_text("{}\n")
         report = self.check()
@@ -389,23 +424,17 @@ class PackageExecutionTests(unittest.TestCase):
 
 
 class RenameTests(unittest.TestCase):
-    def findings(self, before, after, old_map, new_map, readme=None):
+    def findings(self, before, after, old_map, new_map):
         report = fc.Report()
-        listed = set(before) if readme is None else set(readme)
-        fc.rename_findings(set(before), set(after), old_map, new_map, listed, report)
+        fc.rename_findings(set(before), set(after), old_map, new_map, report)
         return [f.message for f in report.findings if f.check == "rename"]
 
     def test_renamed_plugin_needs_an_entry(self):
         self.assertEqual(len(self.findings({"old"}, {"new"}, {}, {})), 1)
         self.assertEqual(self.findings({"old"}, {"new"}, {}, {"old": "new"}), [])
 
-    def test_renamed_plugin_needs_a_readme_line(self):
-        found = self.findings({"old"}, {"new"}, {}, {"old": "new"}, readme=set())
-        self.assertEqual(len(found), 1)
-        self.assertIn("README", found[0])
-
-    def test_removed_plugin_can_map_to_none_without_a_readme_line(self):
-        self.assertEqual(self.findings({"old"}, set(), {}, {"old": None}, readme=set()), [])
+    def test_removed_plugin_can_map_to_none(self):
+        self.assertEqual(self.findings({"old"}, set(), {}, {"old": None}), [])
 
     def test_entries_cannot_be_dropped_or_repointed(self):
         self.assertEqual(len(self.findings(set(), {"new"}, {"old": "new"}, {})), 1)
@@ -417,7 +446,7 @@ class RenameTests(unittest.TestCase):
 
     def test_removed_entry_cannot_be_revived(self):
         report = fc.Report()
-        fc.rename_findings(set(), {"new"}, {"old": None}, {"old": "new"}, set(), report)
+        fc.rename_findings(set(), {"new"}, {"old": None}, {"old": "new"}, report)
         self.assertEqual(len(report.findings), 1)
         self.assertNotIn('"None"', report.findings[0].fix)
 
@@ -438,11 +467,6 @@ class RenameTests(unittest.TestCase):
         self.assertEqual(fc.renames_in("RENAMES = {'a': 'b'}"), {"a": "b"})
         self.assertEqual(fc.renames_in("RENAMES = build()"), {})
         self.assertEqual(fc.renames_in("X = 1"), {})
-
-    def test_readme_names_come_from_the_renamed_section_only(self):
-        readme = "## Install\n`before`\n\n## Renamed skills\n\n| `old` | `new` |\n\n## Contribute\n`after`\n"
-        self.assertEqual(fc.renamed_in_readme(readme), {"old", "new"})
-        self.assertEqual(fc.renamed_in_readme("## Install\n`old`\n"), set())
 
 
 class RenameRepoTests(unittest.TestCase):
@@ -477,7 +501,6 @@ class RenameRepoTests(unittest.TestCase):
 
     def rename(self, entry):
         self.git("mv", "community/old", "community/new")
-        self.write("README.md", "## Renamed skills\n\n| `old` | `new` |\n")
         if entry:
             self.write(".github/scripts/marketplace.py", 'RENAMES = {"old": "new"}\n')
         self.commit("rename")
@@ -497,7 +520,7 @@ class RenameRepoTests(unittest.TestCase):
         self.assertEqual((self.root / ".github/scripts/marketplace.py").read_text(), "RENAMES = {}\n")
         return self.check(base)
 
-    def test_ci_checkout_sees_the_entry_added_by_the_pull_request(self):
+    def test_ci_accepts_a_rename_with_only_the_map_updated(self):
         self.rename(entry=True)
         self.assertEqual(self.check_like_ci(), [])
 
