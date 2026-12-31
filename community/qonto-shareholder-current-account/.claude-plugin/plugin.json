@@ -1,7 +1,7 @@
 {
   "name": "qonto-shareholder-current-account",
   "displayName": "Shareholder current account",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Builds the shareholder current account (compte courant d'associé) ledger of a French company from its Qonto account: advances by each associate, repayments, closing and weighted-average balance, evidence for the accountant. Read-only.",
   "author": {
     "name": "Syed Tashfin",
