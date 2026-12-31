@@ -1,6 +1,6 @@
 # Qonto AI Skills
 
-> **Already installed a skill?** We've renamed nine community skills.
+> **Already installed a skill?** Some skills have new names.
 > [Find your skill's new name and how to update it](#renamed-skills).
 
 A marketplace of [Agent Skills](https://agentskills.io) for [Qonto](https://qonto.com), packaged as plugins for
@@ -111,7 +111,9 @@ project. Needs Node.js 22.20 or later.
 
 ## Renamed skills
 
-These skills now have English names.
+Find the name you installed in the first column and its current name in the second.
+
+<!-- renames:start -->
 
 | Old name | New name |
 |---|---|
@@ -124,6 +126,8 @@ These skills now have English names.
 | `qonto-working-cap-bfr` | `working-capital-forecast` |
 | `argentier-btp` | `argentier-construction-invoicing-france` |
 | `cruscotto-fatture` | `invoice-board-italy` |
+
+<!-- renames:end -->
 
 In Claude Code, an installed plugin moves to its new name, with its settings, once the marketplace is refreshed:
 with auto-update on, or by running `/plugin marketplace update qonto`.

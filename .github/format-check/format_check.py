@@ -969,7 +969,6 @@ def check_manifest(rep: Report):
 
 
 MARKETPLACE_SCRIPT = ".github/scripts/marketplace.py"
-README_RENAMES = "Renamed skills"
 
 
 def renames_in(source: str) -> dict:
@@ -1002,12 +1001,6 @@ def file_at(ref: str, path: str) -> str:
         return ""
 
 
-def renamed_in_readme(readme: str) -> set[str]:
-    """The names in backticks under the README's `Renamed skills` heading."""
-    section = re.search(rf"^## {README_RENAMES}[ \t]*\n(.*?)(?=^## |\Z)", readme, re.M | re.S)
-    return set(re.findall(r"`([^`\n]+)`", section.group(1))) if section else set()
-
-
 def rename_end(name: str, renames: dict, plugins: set[str]) -> tuple[bool, str | None]:
     """Follow a former name to the end of its chain: (True, plugin), (True, None) when removed, (False, None) when broken."""
     seen = set()
@@ -1024,16 +1017,14 @@ def rename_end(name: str, renames: dict, plugins: set[str]) -> tuple[bool, str |
 
 
 def check_renames(base: str, head: str, rep: Report):
-    """A plugin that leaves the marketplace keeps an entry in `RENAMES`, so Claude Code moves its installs, and a
-    renamed one is listed in the README, because Codex and the other agents move nothing."""
     # In CI the worktree holds main's .github/, so the pull request's own map is only in the head commit. The merge
     # base keeps plugins that main gained after a local branch forked from looking removed.
     fork = git("merge-base", base, head).strip()
     rename_findings(plugin_names_at(fork), plugin_names_at(head), renames_in(file_at(fork, MARKETPLACE_SCRIPT)),
-                    renames_in(file_at(head, MARKETPLACE_SCRIPT)), renamed_in_readme(file_at(head, "README.md")), rep)
+                    renames_in(file_at(head, MARKETPLACE_SCRIPT)), rep)
 
 
-def rename_findings(before: set[str], after: set[str], old_map: dict, new_map: dict, readme_names: set[str], rep: Report):
+def rename_findings(before: set[str], after: set[str], old_map: dict, new_map: dict, rep: Report):
     fix_where = f"in `RENAMES` in `{MARKETPLACE_SCRIPT}`"
     for name in sorted(before - after):
         if name not in new_map:
@@ -1042,11 +1033,6 @@ def rename_findings(before: set[str], after: set[str], old_map: dict, new_map: d
                     fix=f'Keep the name and change `displayName` if only the wording changes. Otherwise a maintainer adds '
                         f'`"{name}": "<new-name>"` {fix_where} in this pull request, or `"{name}": None` if the plugin '
                         "is removed. Claude Code then moves existing installs to the new name.")
-        if new_map.get(name, "") is not None and name not in readme_names:
-            rep.add("fail", "rename", f"Renamed plugin `{name}` is not listed under `{README_RENAMES}` in the README.",
-                    file="README.md",
-                    fix=f"Add `{name}` and its new name under `## {README_RENAMES}`. Codex, Copilot CLI and skills CLI "
-                        "installs do not move: their users remove the old name and install the new one themselves.")
     for name, target in sorted(old_map.items()):
         if name not in new_map:
             rep.add("fail", "rename", f"`RENAMES` entry `{name}` was removed.", file=MARKETPLACE_SCRIPT,
